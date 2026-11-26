@@ -1,0 +1,37 @@
+export const siteConfig = {
+  name: "Zaki Tours & Adventures",
+  shortName: "Zaki Tours",
+  location: "Aït Bougmez (High Atlas) & Marrakech, Morocco",
+  email: "hello@zakitours.ma",
+  phoneDisplay: "+212 6 00 00 00 00",
+  whatsappRaw: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+212600000000",
+  instagram: "https://instagram.com",
+  facebook: "https://facebook.com",
+  colors: {
+    forest: "#173D32",
+    forestDark: "#102B23",
+    gold: "#D5B46D",
+    goldLight: "#E5C989",
+    sand: "#E9DEC8",
+    sandSoft: "#F5EFE3",
+    white: "#FFFFFF",
+  },
+} as const;
+
+export function normalizeMoroccanPhone(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.startsWith("00212")) return digits.slice(2);
+  if (digits.startsWith("212")) return digits;
+  if (digits.startsWith("0") && digits.length === 10) {
+    return `212${digits.slice(1)}`;
+  }
+  return digits;
+}
+
+export function getWhatsAppUrl(message?: string): string {
+  const phone = normalizeMoroccanPhone(siteConfig.whatsappRaw);
+  const text =
+    message ||
+    "Salam Zaki Tours! I would like to plan an excursion or private trip in Morocco.";
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+}

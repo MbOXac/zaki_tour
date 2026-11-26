@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #173D32;
+  --color-forest-deep: #102B23;
+  --color-forest-soft: #214F41;
+  --color-gold: #D5B46D;
+  --color-gold-light: #E6CA8C;
+  --color-gold-dark: #B59249;
+  --color-sand: #E9DEC8;
+  --color-sand-soft: #F6F1E7;
+  --color-ink: #173D32;
+  --color-muted: #55665F;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, Cambria, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #173d32;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #d5b46d;
+  color: #173d32;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleZoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.45s ease-out both;
+}
+
+.animate-hero-zoom {
+  animation: gentleZoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
