@@ -1,6 +1,9 @@
 import {
+  getExperiencePillarBySlug,
   getLocalizedExcursions,
+  isValidCategorySlug,
   type ExcursionItem,
+  type ExcursionItineraryStep,
   type ExperienceCategorySlug,
 } from "@/data/excursions";
 import {
@@ -10,7 +13,66 @@ import {
 import type { Locale } from "@/lib/i18n/config";
 import { getAdminDb } from "@/lib/firebaseAdmin";
 
-export async function getExcursions(locale: Locale = "en"): Promise<ExcursionItem[]> {
+function readLocalizedString(
+  field: unknown,
+  locale: Locale,
+  fallbackVal = ""
+): string {
+  if (typeof field === "string") {
+    return field;
+  }
+  if (field && typeof field === "object") {
+    const rec = field as Record<string, unknown>;
+    const localized = rec[locale] ?? rec.en;
+    if (typeof localized === "string") return localized;
+  }
+  return fallbackVal;
+}
+
+function readLocalizedStringList(
+  field: unknown,
+  locale: Locale,
+  fallbackList: string[]
+): string[] {
+  if (Array.isArray(field)) {
+    return field.map(String).filter(Boolean);
+  }
+  if (field && typeof field === "object") {
+    const rec = field as Record<string, unknown>;
+    const localized = rec[locale] ?? rec.en;
+    if (Array.isArray(localized)) {
+      return localized.map(String).filter(Boolean);
+    }
+  }
+  return fallbackList;
+}
+
+function readLocalizedItinerary(
+  field: unknown,
+  locale: Locale,
+  fallbackItinerary: ExcursionItineraryStep[]
+): ExcursionItineraryStep[] {
+  if (Array.isArray(field)) {
+    return field as ExcursionItineraryStep[];
+  }
+  if (field && typeof field === "object") {
+    const rec = field as Record<string, unknown>;
+    const localized = rec[locale] ?? rec.en;
+    if (Array.isArray(localized)) {
+      return localized as ExcursionItineraryStep[];
+    }
+  }
+  return fallbackItinerary;
+}
+
+/**
+ * Loads live excursions from Cloud Firestore without requiring composite indexes,
+ * supporting both multilingual seeded tours and newly added single-language /admin tours.
+ * Falls back gracefully to static catalog if Firestore has no documents yet or is unconfigured.
+ */
+export async function getExcursions(
+  locale: Locale = "en"
+): Promise<ExcursionItem[]> {
   const fallback = getLocalizedExcursions(locale);
   const db = getAdminDb();
   if (!db) {
@@ -18,50 +80,117 @@ export async function getExcursions(locale: Locale = "en"): Promise<ExcursionIte
   }
 
   try {
-    const snap = await db
-      .collection("excursions")
-      .where("active", "==", true)
-      .orderBy("order", "asc")
-      .get();
+    // Simple collection read avoids Firestore composite-index errors on fresh databases
+    const snap = await db.collection("excursions").get();
 
     if (snap.empty) {
       return fallback;
     }
 
-    return snap.docs.map((doc) => {
-      const data = doc.data();
-      const locField = (field: unknown, defaultVal = "") => {
-        if (field && typeof field === "object" && locale in (field as Record<string, unknown>)) {
-          return String((field as Record<string, unknown>)[locale] || defaultVal);
-        }
-        return typeof field === "string" ? field : defaultVal;
-      };
+    const defaultTemplate = fallback[0];
 
-      const matchingFallback = fallback.find((f) => f.slug === data.slug) || fallback[0];
+    const mapped = snap.docs
+      .map((doc) => {
+        const data = doc.data();
+        const isActive = data.active !== false;
+        const order = typeof data.order === "number" ? data.order : 999;
 
-      return {
-        id: doc.id,
-        slug: String(data.slug || doc.id),
-        title: locField(data.title, matchingFallback.title),
-        category: (data.category as ExperienceCategorySlug) || "atlas-hiking",
-        categoryLabel: locField(data.categoryLabel, matchingFallback.categoryLabel),
-        duration: locField(data.duration, matchingFallback.duration),
-        location: locField(data.location, matchingFallback.location),
-        groupType: locField(data.groupType, matchingFallback.groupType),
-        difficulty: locField(data.difficulty, matchingFallback.difficulty),
-        priceEur: Number(data.priceEur || matchingFallback.priceEur),
-        image: String(data.image || matchingFallback.image),
-        summary: locField(data.summary, matchingFallback.summary),
-        seoDescription: locField(data.seoDescription, matchingFallback.seoDescription),
-        highlights: Array.isArray(data.highlights)
-          ? data.highlights.map(String)
-          : matchingFallback.highlights,
-        itinerary: matchingFallback.itinerary,
-        included: matchingFallback.included,
-        excluded: matchingFallback.excluded,
-        featured: Boolean(data.featured),
-      } satisfies ExcursionItem;
-    });
+        const slug = String(data.slug || doc.id);
+        const rawCategory = String(data.category || "atlas-hiking");
+        const category: ExperienceCategorySlug = isValidCategorySlug(rawCategory)
+          ? rawCategory
+          : "atlas-hiking";
+        const pillar = getExperiencePillarBySlug(category, locale);
+
+        const matchedFallback = fallback.find((f) => f.slug === slug);
+
+        const title = readLocalizedString(
+          data.title,
+          locale,
+          matchedFallback?.title || "Morocco Excursion"
+        );
+        const summary = readLocalizedString(
+          data.summary,
+          locale,
+          matchedFallback?.summary || ""
+        );
+
+        const defaultStepsForCustom: ExcursionItineraryStep[] =
+          matchedFallback?.itinerary || [
+            {
+              step: readLocalizedString(data.duration, locale, "Full Trip"),
+              title,
+              detail:
+                summary ||
+                "Private guided departure tailored around your dates and travel pace with our local Amazigh team.",
+            },
+          ];
+
+        const item: ExcursionItem = {
+          id: doc.id,
+          slug,
+          title,
+          category,
+          categoryLabel: pillar.title,
+          duration: readLocalizedString(
+            data.duration,
+            locale,
+            matchedFallback?.duration || "1 Full Day"
+          ),
+          location: readLocalizedString(
+            data.location,
+            locale,
+            matchedFallback?.location || "High Atlas, Morocco"
+          ),
+          groupType: readLocalizedString(
+            data.groupType,
+            locale,
+            matchedFallback?.groupType || "Private"
+          ),
+          difficulty: readLocalizedString(
+            data.difficulty,
+            locale,
+            matchedFallback?.difficulty || "Moderate"
+          ),
+          priceEur: Number(data.priceEur ?? matchedFallback?.priceEur ?? 0),
+          image: String(
+            data.image || matchedFallback?.image || "/images/atlas-hiking.jpg"
+          ),
+          summary,
+          seoDescription: summary || title,
+          highlights: readLocalizedStringList(
+            data.highlights,
+            locale,
+            matchedFallback?.highlights || []
+          ),
+          itinerary: readLocalizedItinerary(
+            data.itinerary,
+            locale,
+            defaultStepsForCustom
+          ),
+          included: readLocalizedStringList(
+            data.included,
+            locale,
+            matchedFallback?.included || defaultTemplate.included
+          ),
+          excluded: readLocalizedStringList(
+            data.excluded,
+            locale,
+            matchedFallback?.excluded || defaultTemplate.excluded
+          ),
+          featured: Boolean(data.featured),
+        };
+
+        return { isActive, order, createdAt: String(data.createdAt || ""), item };
+      })
+      .filter((entry) => entry.isActive)
+      .sort((a, b) => {
+        if (a.order !== b.order) return a.order - b.order;
+        return b.createdAt.localeCompare(a.createdAt);
+      })
+      .map((entry) => entry.item);
+
+    return mapped;
   } catch (error) {
     console.warn("[excursionsRepo] Firestore fallback triggered:", error);
     return fallback;
@@ -86,28 +215,29 @@ export async function getTestimonials(
   }
 
   try {
-    const snap = await db
-      .collection("testimonials")
-      .where("published", "==", true)
-      .limit(6)
-      .get();
+    const snap = await db.collection("testimonials").get();
 
     if (snap.empty) {
       return fallback;
     }
 
-    return snap.docs.map((doc) => {
-      const data = doc.data();
-      return {
-        id: doc.id,
-        author: String(data.author || "Guest"),
-        country: String(data.country || ""),
-        tourTaken: String(data.tourTaken || "Morocco Tour"),
-        rating: Number(data.rating || 5),
-        quote: String(data.quote || ""),
-        dateLabel: String(data.dateLabel || ""),
-      } satisfies TestimonialItem;
-    });
+    const published = snap.docs
+      .filter((doc) => doc.data().published !== false)
+      .slice(0, 6)
+      .map((doc) => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          author: String(data.author || "Guest"),
+          country: String(data.country || ""),
+          tourTaken: String(data.tourTaken || "Morocco Tour"),
+          rating: Number(data.rating || 5),
+          quote: String(data.quote || ""),
+          dateLabel: String(data.dateLabel || ""),
+        } satisfies TestimonialItem;
+      });
+
+    return published.length > 0 ? published : fallback;
   } catch (error) {
     console.warn("[excursionsRepo] Testimonials fallback triggered:", error);
     return fallback;

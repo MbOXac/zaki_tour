@@ -1,0 +1,223 @@
+import { revalidatePath } from "next/cache";
+import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin, requireDb } from "@/lib/adminAuth";
+
+function revalidatePublicCatalog() {
+  // Revalidate entire localized site tree (home, /excursions, /experiences/*, /excursions/*)
+  revalidatePath("/", "layout");
+}
+
+function toAdminString(value: unknown, fallback = ""): string {
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object") {
+    const rec = value as Record<string, unknown>;
+    if (typeof rec.en === "string") return rec.en;
+  }
+  return fallback;
+}
+
+function toAdminStringArray(value: unknown): string[] {
+  if (Array.isArray(value)) return value.map(String).filter(Boolean);
+  if (value && typeof value === "object") {
+    const rec = value as Record<string, unknown>;
+    if (Array.isArray(rec.en)) return rec.en.map(String).filter(Boolean);
+  }
+  return [];
+}
+
+export async function GET(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
+  const db = requireDb();
+  if (!db) {
+    return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
+  }
+
+  try {
+    const snap = await db.collection("excursions").get();
+    const items = snap.docs
+      .map((doc) => {
+        const d = doc.data();
+        return {
+          id: doc.id,
+          slug: String(d.slug || doc.id),
+          title: toAdminString(d.title, doc.id),
+          category: String(d.category || "atlas-hiking"),
+          categoryLabel: toAdminString(d.categoryLabel, "Atlas Hiking & Trekking"),
+          duration: toAdminString(d.duration, "1 Full Day"),
+          location: toAdminString(d.location, "High Atlas, Morocco"),
+          groupType: toAdminString(d.groupType, "Private"),
+          difficulty: toAdminString(d.difficulty, "Moderate"),
+          priceEur: Number(d.priceEur || 0),
+          image: String(d.image || "/images/atlas-hiking.jpg"),
+          summary: toAdminString(d.summary, ""),
+          highlights: toAdminStringArray(d.highlights),
+          active: d.active !== false,
+          featured: Boolean(d.featured),
+          order: typeof d.order === "number" ? d.order : 99,
+          createdAt: String(d.createdAt || ""),
+        };
+      })
+      .sort((a, b) => {
+        if (a.order !== b.order) return a.order - b.order;
+        return b.createdAt.localeCompare(a.createdAt);
+      });
+
+    return NextResponse.json({ items });
+  } catch (error) {
+    console.error("[api/admin/excursions] GET error:", error);
+    return NextResponse.json(
+      { error: "Failed to load excursions." },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
+  const db = requireDb();
+  if (!db) {
+    return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
+  }
+
+  try {
+    const body = (await request.json()) as Record<string, unknown>;
+    const title = String(body.title || "").trim();
+    if (!title) {
+      return NextResponse.json({ error: "Title is required." }, { status: 400 });
+    }
+
+    const rawSlug = String(body.slug || title)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+
+    const docRef = rawSlug
+      ? db.collection("excursions").doc(rawSlug)
+      : db.collection("excursions").doc();
+    const record = {
+      slug: rawSlug || docRef.id,
+      title,
+      category: String(body.category || "atlas-hiking"),
+      categoryLabel: String(body.categoryLabel || "Atlas Hiking & Trekking"),
+      duration: String(body.duration || "1 Full Day").trim(),
+      location: String(body.location || "High Atlas, Morocco").trim(),
+      groupType: String(body.groupType || "Private").trim(),
+      difficulty: String(body.difficulty || "Moderate").trim(),
+      priceEur: Math.max(0, Number(body.priceEur || 0)),
+      image: String(body.image || "/images/atlas-hiking.jpg").trim(),
+      summary: String(body.summary || "").trim(),
+      highlights: Array.isArray(body.highlights)
+        ? body.highlights.map(String).filter(Boolean)
+        : String(body.highlights || "")
+            .split("\n")
+            .map((s) => s.trim())
+            .filter(Boolean),
+      active: body.active !== false,
+      featured: body.featured !== false,
+      order: Number(body.order ?? 0),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    await docRef.set(record);
+    revalidatePublicCatalog();
+
+    return NextResponse.json(
+      { ok: true, item: { id: docRef.id, ...record } },
+      { status: 201 }
+    );
+  } catch (error) {
+    console.error("[api/admin/excursions] POST error:", error);
+    return NextResponse.json(
+      { error: "Failed to save excursion." },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
+  const db = requireDb();
+  if (!db) {
+    return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
+  }
+
+  try {
+    const body = (await request.json()) as Record<string, unknown>;
+    const id = String(body.id || "").trim();
+    if (!id) {
+      return NextResponse.json({ error: "Missing excursion ID." }, { status: 400 });
+    }
+
+    const update: Record<string, unknown> = {
+      updatedAt: new Date().toISOString(),
+    };
+
+    const fields = [
+      "title",
+      "category",
+      "categoryLabel",
+      "duration",
+      "location",
+      "groupType",
+      "difficulty",
+      "image",
+      "summary",
+    ];
+    for (const key of fields) {
+      if (typeof body[key] === "string") {
+        update[key] = (body[key] as string).trim();
+      }
+    }
+    if (body.priceEur !== undefined) update.priceEur = Math.max(0, Number(body.priceEur));
+    if (body.order !== undefined) update.order = Number(body.order);
+    if (typeof body.active === "boolean") update.active = body.active;
+    if (typeof body.featured === "boolean") update.featured = body.featured;
+    if (Array.isArray(body.highlights)) {
+      update.highlights = body.highlights.map(String).filter(Boolean);
+    }
+
+    await db.collection("excursions").doc(id).set(update, { merge: true });
+    revalidatePublicCatalog();
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("[api/admin/excursions] PATCH error:", error);
+    return NextResponse.json(
+      { error: "Failed to update excursion." },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
+  const db = requireDb();
+  if (!db) {
+    return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
+  }
+
+  const id = request.nextUrl.searchParams.get("id");
+  if (!id) {
+    return NextResponse.json({ error: "Missing excursion ID." }, { status: 400 });
+  }
+
+  try {
+    await db.collection("excursions").doc(id).delete();
+    revalidatePublicCatalog();
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("[api/admin/excursions] DELETE error:", error);
+    return NextResponse.json(
+      { error: "Failed to delete excursion." },
+      { status: 500 }
+    );
+  }
+}

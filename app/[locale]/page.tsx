@@ -58,7 +58,7 @@ export default async function LocalizedHomePage({
     getTestimonials(locale),
   ]);
 
-  const featuredList = excursions.filter((item) => item.featured).slice(0, 6);
+  const featuredList = excursions.filter((item) => item.featured).slice(0, 9);
 
   return (
     <>

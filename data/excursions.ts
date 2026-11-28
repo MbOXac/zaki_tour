@@ -1022,3 +1022,33 @@ export function getLocalizedExcursions(locale: Locale): ExcursionItem[] {
 export function getAllExcursionSlugs(): string[] {
   return rawExcursions.map((e) => e.slug);
 }
+
+/**
+ * Returns full multilingual Firestore seed documents for the starter catalog
+ * so they can be managed directly in /admin without losing 5-language support.
+ */
+export function getSeedExcursionDocs() {
+  const pillarsEn = getExperiencePillars("en");
+  const labelMap = new Map(pillarsEn.map((p) => [p.slug, p.title]));
+
+  return rawExcursions.map((item, idx) => ({
+    slug: item.slug,
+    title: item.title,
+    category: item.category,
+    categoryLabel: labelMap.get(item.category) || item.category,
+    duration: item.duration,
+    location: item.location,
+    groupType: item.groupType,
+    difficulty: item.difficulty,
+    priceEur: item.priceEur,
+    image: item.image,
+    summary: item.summary,
+    highlights: item.highlights,
+    itinerary: item.itinerary,
+    included: item.included,
+    excluded: item.excluded,
+    active: true,
+    featured: Boolean(item.featured),
+    order: idx + 1,
+  }));
+}

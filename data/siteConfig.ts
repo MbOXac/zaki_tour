@@ -2,9 +2,9 @@ export const siteConfig = {
   name: "Zaki Tours & Adventures",
   shortName: "Zaki Tours",
   location: "Aït Bougmez (High Atlas) & Marrakech, Morocco",
-  email: "hello@zakitours.ma",
-  phoneDisplay: "+212 6 00 00 00 00",
-  whatsappRaw: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+212600000000",
+  email: "Zakitour02@gmail.com",
+  phoneDisplay: "+212 6 59 39 98 91",
+  whatsappRaw: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+212659399891",
   instagram: "https://instagram.com",
   facebook: "https://facebook.com",
   colors: {

@@ -38,11 +38,15 @@ export async function sendInquiryNotification(
     secure: Number(process.env.SMTP_PORT || 465) === 465,
     auth: {
       user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
+      pass: (process.env.SMTP_PASS || "").replace(/\s+/g, ""),
     },
   });
 
-  const toAddress = process.env.NOTIFY_EMAIL || process.env.SMTP_USER;
+  const rawRecipients = process.env.NOTIFY_EMAIL || process.env.SMTP_USER || "";
+  const toAddresses = rawRecipients
+    .split(",")
+    .map((addr) => addr.trim())
+    .filter(Boolean);
 
   const html = `
     <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #E9DEC8; border-radius: 12px; overflow: hidden;">
@@ -74,9 +78,9 @@ export async function sendInquiryNotification(
 
   await transporter.sendMail({
     from: `"Zaki Tours & Adventures" <${process.env.SMTP_USER}>`,
-    to: toAddress,
+    to: toAddresses,
     replyTo: payload.email,
-    subject: `[Zaki Tours] New Inquiry ${payload.reference} — ${payload.fullName}`,
+    subject: `[Zaki Tours] New Inquiry ${payload.reference} - ${payload.fullName}`,
     html,
   });
 
