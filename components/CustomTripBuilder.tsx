@@ -233,7 +233,7 @@ export default function CustomTripBuilder({ dict }: CustomTripBuilderProps) {
 
   if (success) {
     return (
-      <div className="mx-auto max-w-3xl rounded-3xl border border-sand bg-white p-8 text-center shadow-2xl shadow-forest/10 sm:p-14">
+      <div className="mx-auto max-w-3xl rounded-3xl border border-sand bg-white p-6 text-center shadow-2xl shadow-forest/10 sm:p-14">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-forest/10 text-forest">
           <CheckCircle2 className="h-9 w-9 text-forest" />
         </div>
@@ -303,7 +303,7 @@ export default function CustomTripBuilder({ dict }: CustomTripBuilderProps) {
                   setStep(s.num);
                 }
               }}
-              className={`flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-left transition ${
+              className={`flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-left transition sm:gap-2.5 sm:px-4 sm:py-3 ${
                 isCurrent
                   ? "border-forest bg-forest text-white shadow-lg shadow-forest/15"
                   : isDone
@@ -339,9 +339,9 @@ export default function CustomTripBuilder({ dict }: CustomTripBuilderProps) {
       {/* Main Card */}
       <div className="overflow-hidden rounded-3xl border border-sand bg-white shadow-2xl shadow-forest/10">
         {/* Live Price Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gold/25 bg-forest-deep px-6 py-4 text-white sm:px-10">
-          <div className="flex items-center gap-2.5 text-xs text-sand/90">
-            <Sparkles className="h-4 w-4 text-gold" />
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gold/25 bg-forest-deep px-4 py-3.5 text-white sm:gap-4 sm:px-10 sm:py-4">
+          <div className="flex items-center gap-2 text-xs text-sand/90 sm:gap-2.5">
+            <Sparkles className="h-4 w-4 shrink-0 text-gold" />
             <span>
               <strong className="text-white">
                 {durationDays} {t.daysUnit}
@@ -350,7 +350,7 @@ export default function CustomTripBuilder({ dict }: CustomTripBuilderProps) {
               {adults + children} {dict.bookingPortal.travelersLabel}
             </span>
           </div>
-          <div className="text-right">
+          <div className="text-left sm:text-right">
             <span className="block text-[10px] font-semibold uppercase tracking-widest text-gold">
               {t.estimateLabel}
             </span>
@@ -364,7 +364,7 @@ export default function CustomTripBuilder({ dict }: CustomTripBuilderProps) {
           </div>
         </div>
 
-        <div className="p-6 sm:p-10">
+        <div className="p-4 sm:p-10">
           {/* STEP 1: REGIONS & DURATION */}
           {step === 1 && (
             <div className="space-y-8">
@@ -731,11 +731,11 @@ export default function CustomTripBuilder({ dict }: CustomTripBuilderProps) {
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sand pt-6">
+              <div className="flex flex-col-reverse gap-3 border-t border-sand pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <button
                   type="button"
                   onClick={goBack}
-                  className="inline-flex items-center gap-2 rounded-full border border-sand px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition hover:border-forest"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-sand px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition hover:border-forest sm:w-auto"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   {t.back}
@@ -743,7 +743,7 @@ export default function CustomTripBuilder({ dict }: CustomTripBuilderProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-full bg-forest px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold shadow-lg shadow-forest/20 transition hover:bg-forest-deep disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold shadow-lg shadow-forest/20 transition hover:bg-forest-deep disabled:opacity-60 sm:w-auto"
                 >
                   <Send className="h-4 w-4" />
                   {submitting ? t.submitLoading : t.submitIdle}

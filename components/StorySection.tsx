@@ -11,7 +11,7 @@ interface StorySectionProps {
 
 export default function StorySection({ locale, dict }: StorySectionProps) {
   return (
-    <section id="story" className="bg-white py-24 sm:py-32">
+    <section id="story" className="overflow-x-clip bg-white py-14 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Editorial framed photography */}
@@ -29,7 +29,7 @@ export default function StorySection({ locale, dict }: StorySectionProps) {
             </div>
 
             {/* Tribute pull-quote card */}
-            <div className="mt-5 rounded-2xl border border-gold/35 bg-forest p-6 text-white shadow-xl sm:absolute sm:-right-6 sm:-bottom-8 sm:mt-0 sm:max-w-sm">
+            <div className="mt-5 rounded-2xl border border-gold/35 bg-forest p-5 text-white shadow-xl sm:p-6 lg:absolute lg:-right-6 lg:-bottom-8 lg:mt-0 lg:max-w-sm">
               <p className="font-serif text-xl italic leading-snug text-gold-light">
                 “{dict.story.pullQuote}”
               </p>

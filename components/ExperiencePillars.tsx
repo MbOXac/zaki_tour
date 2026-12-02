@@ -19,7 +19,7 @@ export default function ExperiencePillars({
   pillars,
 }: ExperiencePillarsProps) {
   return (
-    <section id="experiences" className="bg-white py-24 sm:py-32">
+    <section id="experiences" className="bg-white py-14 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-dark">
@@ -34,7 +34,7 @@ export default function ExperiencePillars({
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-16 sm:gap-8 md:grid-cols-2 lg:grid-cols-4">
           {pillars.map((pillar, index) => (
             <Link
               key={pillar.slug}
@@ -42,7 +42,7 @@ export default function ExperiencePillars({
               className="group flex flex-col overflow-hidden rounded-2xl border border-sand bg-sand-soft/45 transition duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-2xl hover:shadow-forest/10"
             >
               {/* Tall editorial frame */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-forest">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-forest sm:aspect-[4/5]">
                 <FallbackImage
                   src={pillar.image}
                   alt={pillar.title}

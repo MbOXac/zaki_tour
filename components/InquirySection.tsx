@@ -107,13 +107,13 @@ export default function InquirySection({
   return (
     <section
       id="inquire"
-      className={`bg-white ${compact ? "py-14 sm:py-20" : "py-24 sm:py-32"}`}
+      className={`bg-white ${compact ? "py-10 sm:py-16 lg:py-20" : "py-14 sm:py-24 lg:py-32"}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-sand bg-forest shadow-2xl shadow-forest/15">
+        <div className="overflow-hidden rounded-2xl border border-sand bg-forest shadow-2xl shadow-forest/15 sm:rounded-3xl">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Info Panel */}
-            <div className="flex flex-col justify-between bg-forest-deep p-8 text-white sm:p-12 lg:col-span-5">
+            <div className="flex flex-col justify-between bg-forest-deep p-5 text-white sm:p-10 lg:col-span-5 lg:p-12">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold">
                   {dict.inquiry.eyebrow}
@@ -225,7 +225,7 @@ export default function InquirySection({
             </div>
 
             {/* Right Interactive Form */}
-            <div className="bg-white p-8 sm:p-12 lg:col-span-7">
+            <div className="bg-white p-5 sm:p-10 lg:col-span-7 lg:p-12">
               {success ? (
                 <div className="flex h-full flex-col items-center justify-center py-10 text-center">
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-forest/10 text-forest">

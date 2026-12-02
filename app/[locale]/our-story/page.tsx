@@ -65,10 +65,10 @@ export default async function OurStoryPage({
       />
 
       {/* Main Editorial Letter / Family Story */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-14 sm:py-28">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-dark">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark sm:tracking-[0.28em]">
               {dict.story.pullQuoteAuthor}
             </p>
             <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-forest sm:text-5xl">
@@ -80,13 +80,13 @@ export default async function OurStoryPage({
             <AmazighDivider className="my-7" />
           </div>
 
-          <div className="mx-auto mt-10 max-w-3xl space-y-6 font-serif text-xl leading-relaxed text-forest/90 sm:text-2xl sm:leading-relaxed">
+          <div className="mx-auto mt-8 max-w-3xl space-y-5 font-serif text-lg leading-relaxed text-forest/90 sm:mt-10 sm:space-y-6 sm:text-2xl sm:leading-relaxed">
             {dict.story.paragraphs.map((paragraph, idx) => (
               <p
                 key={idx}
                 className={
                   idx === 0
-                    ? "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-gold-dark"
+                    ? "first-letter:float-left first-letter:mr-2.5 first-letter:font-serif first-letter:text-5xl first-letter:leading-[0.85] first-letter:text-gold-dark sm:first-letter:mr-3 sm:first-letter:text-6xl"
                     : ""
                 }
               >
@@ -96,14 +96,14 @@ export default async function OurStoryPage({
           </div>
 
           {/* Closing Three-Line Family Motto */}
-          <div className="mt-14 rounded-3xl border border-gold/40 bg-forest px-8 py-12 text-center text-white shadow-2xl shadow-forest/15 sm:px-14">
+          <div className="mt-10 rounded-3xl border border-gold/40 bg-forest px-5 py-9 text-center text-white shadow-2xl shadow-forest/15 sm:mt-14 sm:px-14 sm:py-12">
             <AmazighDivider className="mb-6" />
-            <div className="space-y-2 font-serif text-2xl italic text-gold-light sm:text-4xl">
+            <div className="space-y-2 font-serif text-xl italic text-gold-light sm:text-4xl">
               {dict.story.closingMotto.map((line) => (
                 <p key={line}>{line}</p>
               ))}
             </div>
-            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.26em] text-sand/80">
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-sand/80 sm:tracking-[0.26em]">
               {dict.story.pullQuoteAuthor}
             </p>
           </div>
@@ -111,7 +111,7 @@ export default async function OurStoryPage({
       </section>
 
       {/* Aït Bougmez Valley Editorial Split */}
-      <section className="border-y border-sand bg-sand-soft py-20 sm:py-28">
+      <section className="border-y border-sand bg-sand-soft py-14 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -171,7 +171,7 @@ export default async function OurStoryPage({
       <TestimonialsSection dict={dict} testimonials={testimonials} />
 
       {/* Warm CTA Banner */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-14 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl font-medium text-forest sm:text-5xl">
             {dict.story.ctaTitle}
@@ -179,17 +179,17 @@ export default async function OurStoryPage({
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted">
             {dict.story.ctaSubtitle}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               href={`/${locale}/contact`}
-              className="group inline-flex items-center gap-2.5 rounded-full bg-forest px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold transition hover:bg-forest-deep"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-forest px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold transition hover:bg-forest-deep sm:px-8 sm:tracking-[0.16em]"
             >
               {dict.story.ctaButton}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               href={`/${locale}/excursions`}
-              className="inline-flex items-center rounded-full border border-sand px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition hover:border-forest"
+              className="inline-flex items-center justify-center rounded-full border border-sand px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition hover:border-forest sm:tracking-[0.16em]"
             >
               {dict.hero.primaryCta}
             </Link>

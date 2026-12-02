@@ -50,7 +50,7 @@ export default async function LocaleLayout({
 
   return (
     <CurrencyProvider>
-      <div className="relative flex min-h-screen flex-col">
+      <div className="relative flex min-h-screen flex-col overflow-x-clip">
         <LocaleHtmlSync locale={locale} />
         <script
           type="application/ld+json"

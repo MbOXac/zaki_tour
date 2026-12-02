@@ -118,7 +118,7 @@ export default async function ExcursionDetailPage({
       />
 
       {/* Editorial Trip Hero */}
-      <section className="relative overflow-hidden bg-forest pt-32 pb-16 text-white sm:pt-40 sm:pb-24">
+      <section className="relative overflow-hidden bg-forest pt-24 pb-12 text-white sm:pt-40 sm:pb-24">
         <div className="absolute inset-0">
           <FallbackImage
             src={excursion.image}
@@ -144,10 +144,10 @@ export default async function ExcursionDetailPage({
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold">
               {excursion.categoryLabel}
             </p>
-            <h1 className="mt-3 font-serif text-4xl font-medium leading-tight text-white sm:text-6xl">
+            <h1 className="mt-3 font-serif text-3xl font-medium leading-tight text-white sm:text-5xl lg:text-6xl">
               {excursion.title}
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand/90 sm:text-lg">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-sand/90 sm:mt-5 sm:text-lg">
               {excursion.summary}
             </p>
 
@@ -247,7 +247,7 @@ export default async function ExcursionDetailPage({
       </section>
 
       {/* Editorial Body: Highlights, Itinerary & Inclusions */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
             {/* Left Main Narrative */}

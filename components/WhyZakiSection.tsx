@@ -10,7 +10,7 @@ const icons = [MountainSnow, Compass, HeartHandshake, ShieldCheck];
 
 export default function WhyZakiSection({ dict }: WhyZakiSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-forest py-24 text-white sm:py-32">
+    <section className="relative overflow-hidden bg-forest py-14 text-white sm:py-24 lg:py-32">
       <div
         className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-gold/10 blur-3xl"
         aria-hidden="true"

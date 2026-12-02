@@ -16,7 +16,7 @@ export default function Footer({ locale, dict, pillars }: FooterProps) {
 
   return (
     <footer className="border-t border-gold/25 bg-forest text-sand">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Logo Column */}
           <div className="lg:col-span-4">

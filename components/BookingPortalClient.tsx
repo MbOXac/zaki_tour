@@ -135,16 +135,16 @@ export default function BookingPortalClient({
   // LOCKED STATE: PIN VERIFICATION GATE
   if (!booking) {
     return (
-      <div className="mx-auto max-w-lg px-4 pt-36 pb-24 sm:pt-44">
+      <div className="mx-auto max-w-lg px-4 pt-24 pb-16 sm:pt-44 sm:pb-24">
         <div className="overflow-hidden rounded-3xl border border-sand bg-white shadow-2xl shadow-forest/12">
-          <div className="bg-forest px-8 py-8 text-center text-white">
+          <div className="bg-forest px-5 py-7 text-center text-white sm:px-8 sm:py-8">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold">
               <KeyRound className="h-6 w-6" />
             </div>
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-gold">
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold sm:tracking-[0.26em]">
               {t.eyebrow}
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-medium">
+            <h1 className="mt-2 font-serif text-2xl font-medium sm:text-3xl">
               {t.unlockTitle}
             </h1>
             <p className="mt-2.5 text-xs leading-relaxed text-sand/85">
@@ -152,7 +152,7 @@ export default function BookingPortalClient({
             </p>
           </div>
 
-          <form onSubmit={handleUnlock} className="space-y-5 p-8">
+          <form onSubmit={handleUnlock} className="space-y-5 p-5 sm:p-8">
             <div className="rounded-2xl border border-sand bg-sand-soft/60 px-4 py-3 text-center">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
                 {t.bookingCodeLabel}
@@ -251,7 +251,7 @@ export default function BookingPortalClient({
       : booking.startDate || "Flexible";
 
   return (
-    <div className="booking-portal-root bg-sand-soft/50 pt-28 pb-24 sm:pt-36 print:bg-white print:pt-0 print:pb-0">
+    <div className="booking-portal-root bg-sand-soft/50 pt-24 pb-16 sm:pt-36 sm:pb-24 print:bg-white print:pt-0 print:pb-0">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 print:max-w-none print:px-0">
         {/* Print-Only Official Voucher Masthead */}
         <div className="mb-6 hidden items-center justify-between border-b-2 border-forest pb-4 print:flex">

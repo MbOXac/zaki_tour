@@ -55,7 +55,7 @@ export default function ExcursionsShowcase({
   return (
     <section
       id="excursions"
-      className="relative border-y border-sand bg-sand-soft py-24 sm:py-32"
+      className="relative border-y border-sand bg-sand-soft py-14 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {!hideHeader && (
@@ -124,7 +124,7 @@ export default function ExcursionsShowcase({
             >
               <Link
                 href={`/${locale}/excursions/${item.slug}`}
-                className="relative block h-60 w-full overflow-hidden bg-forest"
+                className="relative block h-52 w-full overflow-hidden bg-forest sm:h-60"
               >
                 <FallbackImage
                   src={item.image}
@@ -216,7 +216,7 @@ export default function ExcursionsShowcase({
                   ))}
                 </ul>
 
-                <div className="mt-6 flex items-center gap-2.5 pt-2">
+                <div className="mt-6 flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center">
                   <Link
                     href={`/${locale}/excursions/${item.slug}`}
                     className="group/btn inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold transition hover:bg-forest-deep"

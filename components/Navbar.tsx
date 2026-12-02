@@ -99,32 +99,32 @@ export default function Navbar({ locale, dict }: NavbarProps) {
       <div
         className={`transition-all duration-300 ${
           scrolled || menuOpen
-            ? "border-b border-gold/20 bg-forest/95 py-2.5 shadow-xl shadow-black/20 backdrop-blur-md"
-            : "bg-gradient-to-b from-forest/85 via-forest/45 to-transparent py-3.5"
+            ? "border-b border-gold/20 bg-forest/95 py-2 shadow-xl shadow-black/20 backdrop-blur-md sm:py-2.5"
+            : "bg-gradient-to-b from-forest/90 via-forest/55 to-transparent py-2.5 sm:py-3.5"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
           <Link
             href={`/${locale}`}
-            className="group flex shrink-0 items-center gap-3 focus:outline-none"
+            className="group flex min-w-0 shrink-0 items-center gap-2 focus:outline-none sm:gap-3"
             aria-label={siteConfig.name}
           >
-            <div className="relative h-10 w-13 shrink-0 sm:h-11 sm:w-14">
+            <div className="relative h-9 w-11 shrink-0 sm:h-11 sm:w-14">
               <Image
                 src="/images/zaki-emblem.png"
                 alt="Zaki Tours & Adventures"
                 fill
-                sizes="56px"
+                sizes="(max-width: 640px) 44px, 56px"
                 className="object-contain transition-transform duration-300 group-hover:scale-105"
                 priority
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-serif text-xl font-semibold leading-none tracking-[0.18em] text-gold sm:text-2xl">
+              <span className="font-serif text-lg font-semibold leading-none tracking-[0.16em] text-gold sm:text-2xl sm:tracking-[0.18em]">
                 ZAKI
               </span>
-              <span className="mt-0.5 whitespace-nowrap text-[9.5px] font-medium uppercase tracking-[0.2em] text-sand/90">
+              <span className="mt-0.5 hidden whitespace-nowrap text-[9.5px] font-medium uppercase tracking-[0.2em] text-sand/90 sm:block">
                 Tours &amp; Adventures
               </span>
             </div>
@@ -167,13 +167,13 @@ export default function Navbar({ locale, dict }: NavbarProps) {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-1.5 lg:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
             <CurrencySwitcher label={dict.nav.currencyLabel} />
             <LanguageSwitcher locale={locale} label={dict.nav.languageLabel} />
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 text-gold transition hover:bg-white/10"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/35 text-gold transition hover:bg-white/10"
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
             >
@@ -189,7 +189,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
 
       {/* Mobile Slide-Down Drawer */}
       {menuOpen && (
-        <div className="border-b border-gold/20 bg-forest px-6 pb-6 pt-4 shadow-2xl lg:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-gold/20 bg-forest px-5 pb-6 pt-4 shadow-2xl lg:hidden">
           <nav className="flex flex-col gap-1.5">
             {navItems.map((link) => (
               <Link

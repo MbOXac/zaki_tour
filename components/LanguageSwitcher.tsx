@@ -57,7 +57,7 @@ export default function LanguageSwitcher({
         className={
           variant === "minimal"
             ? "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-medium tracking-wider text-sand/90 transition hover:bg-white/10 hover:text-gold"
-            : "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gold/35 bg-white/5 px-2.5 py-1.5 text-xs font-medium tracking-wider text-sand transition hover:border-gold hover:bg-gold/15 hover:text-white"
+            : "inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-gold/35 bg-white/5 px-2 py-1.5 text-[11px] font-medium tracking-wider text-sand transition hover:border-gold hover:bg-gold/15 hover:text-white sm:gap-1.5 sm:px-2.5 sm:text-xs"
         }
       >
         <Globe className="h-3.5 w-3.5 text-gold" />

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { siteConfig } from "@/data/siteConfig";
 import { getSiteUrl } from "@/lib/i18n/config";
@@ -18,6 +18,14 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: "#173D32",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: `${siteConfig.name} | Atlas Trekking, Sahara Desert & Amazigh Experiences`,
@@ -31,8 +39,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
-      <body className="min-h-screen bg-white text-forest antialiased">
+    <html
+      lang="en"
+      className={`${inter.variable} ${cormorant.variable} overflow-x-clip`}
+    >
+      <body className="min-h-screen overflow-x-clip bg-white text-forest antialiased">
         {children}
       </body>
     </html>

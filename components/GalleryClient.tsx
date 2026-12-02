@@ -107,7 +107,7 @@ export default function GalleryClient({
                 setActiveCategory("all");
                 setLightboxIndex(null);
               }}
-              className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition ${
+              className={`rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.14em] ${
                 activeCategory === "all"
                   ? "bg-forest text-gold shadow-md shadow-forest/15"
                   : "border border-sand bg-white text-forest/85 hover:border-gold hover:text-forest"
@@ -129,7 +129,7 @@ export default function GalleryClient({
                     setActiveCategory(pillar.slug);
                     setLightboxIndex(null);
                   }}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition ${
+                  className={`rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.14em] ${
                     selected
                       ? "bg-forest text-gold shadow-md shadow-forest/15"
                       : "border border-sand bg-white text-forest/85 hover:border-gold hover:text-forest"

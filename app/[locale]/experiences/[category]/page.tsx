@@ -86,14 +86,14 @@ export default async function ExperienceCategoryPage({
       />
 
       {/* Pillar Highlights Strip */}
-      <section className="border-b border-sand bg-white py-10">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-4 px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-sand bg-white py-7 sm:py-10">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-2.5 px-4 sm:gap-4 sm:px-6 lg:px-8">
           {pillar.highlights.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-2 rounded-full border border-sand bg-sand-soft px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+              className="inline-flex items-center gap-2 rounded-full border border-sand bg-sand-soft px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-forest sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.14em]"
             >
-              <Check className="h-3.5 w-3.5 text-gold-dark" />
+              <Check className="h-3.5 w-3.5 shrink-0 text-gold-dark" />
               {item}
             </span>
           ))}
