@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/types";
+import { clientFeaturesDicts } from "@/lib/i18n/clientFeatures";
 
 export const de: Dictionary = {
   meta: {
@@ -20,11 +21,15 @@ export const de: Dictionary = {
     home: "Startseite",
     excursions: "Ausflüge",
     experiences: "Erlebnisse",
+    gallery: "Galerie",
     ourStory: "Unsere Geschichte",
     contact: "Kontakt",
     whatsapp: "WhatsApp",
+    gmail: "Gmail",
+    customTrip: "Wunschreise",
     planTrip: "Reise Planen",
     languageLabel: "Sprache",
+    currencyLabel: "Währung",
   },
   hero: {
     eyebrow: "Aït Bougmez · Hoher Atlas · Sahara",
@@ -60,6 +65,7 @@ export const de: Dictionary = {
     itineraryTitle: "Reiseverlauf",
     includedTitle: "Inklusive",
     excludedTitle: "Nicht Enthalten",
+    goodToKnowTitle: "Wichtige Hinweise",
     relatedTitle: "Weitere Passende Touren",
     durationLabel: "Dauer",
     locationLabel: "Region",
@@ -162,8 +168,10 @@ export const de: Dictionary = {
     basedInValue: "Aït Bougmez (Hoher Atlas) & Marrakesch, Marokko",
     phoneLabel: "Telefon & WhatsApp",
     emailLabel: "E-Mail",
-    instantChatPrompt: "Möchten Sie uns lieber direkt per WhatsApp schreiben?",
+    instantChatPrompt:
+      "Möchten Sie uns lieber direkt per WhatsApp oder Gmail schreiben?",
     instantChatCta: "Auf WhatsApp Schreiben",
+    instantGmailCta: "Per Gmail Schreiben",
     selectedExcursionLabel: "Ausgewählte Tour",
     fullNameLabel: "Vollständiger Name *",
     fullNamePlaceholder: "z. B. Lukas Weber",
@@ -202,6 +210,7 @@ export const de: Dictionary = {
     exploreHeading: "Seiten",
     contactHeading: "Kontakt",
     whatsappConcierge: "Auf WhatsApp Schreiben",
+    gmailConcierge: "Per Gmail Schreiben",
     rightsReserved: "Alle Rechte vorbehalten.",
     bottomTagline: "Aït Bougmez · Hoher Atlas · Sahara",
   },
@@ -209,4 +218,9 @@ export const de: Dictionary = {
     label: "WhatsApp",
     ariaLabel: "Zaki Tours & Adventures auf WhatsApp schreiben",
   },
+  floatingGmail: {
+    label: "Gmail",
+    ariaLabel: "Zaki Tours & Adventures per Gmail schreiben",
+  },
+  ...clientFeaturesDicts.de,
 };

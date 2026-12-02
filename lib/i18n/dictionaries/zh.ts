@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/types";
+import { clientFeaturesDicts } from "@/lib/i18n/clientFeatures";
 
 export const zh: Dictionary = {
   meta: {
@@ -20,11 +21,15 @@ export const zh: Dictionary = {
     home: "首页",
     excursions: "精选行程",
     experiences: "主题体验",
+    gallery: "实拍图库",
     ourStory: "我们的故事",
     contact: "联系我们",
     whatsapp: "WhatsApp",
+    gmail: "Gmail",
+    customTrip: "私人定制",
     planTrip: "定制行程",
     languageLabel: "语言",
+    currencyLabel: "货币",
   },
   hero: {
     eyebrow: "艾特布格梅兹 · 高阿特拉斯 · 撒哈拉",
@@ -60,6 +65,7 @@ export const zh: Dictionary = {
     itineraryTitle: "行程安排",
     includedTitle: "费用包含",
     excludedTitle: "费用不含",
+    goodToKnowTitle: "出行须知",
     relatedTitle: "更多推荐行程",
     durationLabel: "时长",
     locationLabel: "地区",
@@ -162,8 +168,9 @@ export const zh: Dictionary = {
     basedInValue: "摩洛哥高阿特拉斯·艾特布格梅兹 & 马拉喀什",
     phoneLabel: "电话与 WhatsApp",
     emailLabel: "电子邮箱",
-    instantChatPrompt: "希望直接通过 WhatsApp 与我们的向导沟通？",
+    instantChatPrompt: "希望直接通过 WhatsApp 或 Gmail 与我们的向导沟通？",
     instantChatCta: "通过 WhatsApp 联系",
+    instantGmailCta: "通过 Gmail 联系",
     selectedExcursionLabel: "已选行程",
     fullNameLabel: "您的姓名 *",
     fullNamePlaceholder: "例如：林思远",
@@ -202,6 +209,7 @@ export const zh: Dictionary = {
     exploreHeading: "网站导航",
     contactHeading: "联系方式",
     whatsappConcierge: "WhatsApp 咨询",
+    gmailConcierge: "Gmail 联系",
     rightsReserved: "保留所有权利。",
     bottomTagline: "艾特布格梅兹 · 高阿特拉斯 · 撒哈拉",
   },
@@ -209,4 +217,9 @@ export const zh: Dictionary = {
     label: "WhatsApp",
     ariaLabel: "通过 WhatsApp 联系 Zaki Tours & Adventures",
   },
+  floatingGmail: {
+    label: "Gmail",
+    ariaLabel: "通过 Gmail 联系 Zaki Tours & Adventures",
+  },
+  ...clientFeaturesDicts.zh,
 };

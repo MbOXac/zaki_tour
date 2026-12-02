@@ -15,6 +15,7 @@ import ExcursionsShowcase from "@/components/ExcursionsShowcase";
 import WhyZakiSection from "@/components/WhyZakiSection";
 import StorySection from "@/components/StorySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import CustomTripBanner from "@/components/CustomTripBanner";
 import InquirySection from "@/components/InquirySection";
 
 export const revalidate = 300;
@@ -72,6 +73,7 @@ export default async function LocalizedHomePage({
         showFilters={true}
         showViewAllButton={true}
       />
+      <CustomTripBanner locale={locale} dict={dict} />
       <WhyZakiSection dict={dict} />
       <StorySection locale={locale} dict={dict} />
       <TestimonialsSection dict={dict} testimonials={testimonials} />

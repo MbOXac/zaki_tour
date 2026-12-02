@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Coffee, Compass, MapPin, Mountain, Sun } from "lucide-react";
 import type { ExperienceCategorySlug, ExperiencePillar } from "@/data/excursions";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import FallbackImage from "@/components/FallbackImage";
+import HeroCinematicLoop from "@/components/HeroCinematicLoop";
 
 interface HeroSectionProps {
   locale: Locale;
@@ -27,19 +27,8 @@ export default function HeroSection({
       id="top"
       className="relative flex min-h-[94vh] flex-col justify-between overflow-hidden bg-forest pt-28 pb-10 sm:pt-36"
     >
-      {/* Full-bleed editorial background */}
-      <div className="absolute inset-0">
-        <FallbackImage
-          src="/images/hero-atlas-sahara.jpg"
-          alt="Golden hour over the High Atlas Mountains and Berber valleys in Morocco"
-          fill
-          priority
-          sizes="100vw"
-          className="animate-hero-zoom object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest/92 via-forest/65 to-forest/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/15 to-forest/60" />
-      </div>
+      {/* Full-bleed continuous cinematic Ken Burns loop */}
+      <HeroCinematicLoop />
 
       {/* Main luxury editorial hero copy */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">

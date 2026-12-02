@@ -11,6 +11,7 @@ import {
 } from "@/lib/i18n";
 import PageHero from "@/components/PageHero";
 import ExcursionsShowcase from "@/components/ExcursionsShowcase";
+import CustomTripBanner from "@/components/CustomTripBanner";
 import InquirySection from "@/components/InquirySection";
 
 export const revalidate = 300;
@@ -68,6 +69,7 @@ export default async function ExcursionsPage({
         showFilters={true}
         hideHeader={true}
       />
+      <CustomTripBanner locale={locale} dict={dict} />
       <InquirySection dict={dict} pillars={pillars} />
     </>
   );

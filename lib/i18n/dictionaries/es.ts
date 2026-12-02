@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/types";
+import { clientFeaturesDicts } from "@/lib/i18n/clientFeatures";
 
 export const es: Dictionary = {
   meta: {
@@ -20,11 +21,15 @@ export const es: Dictionary = {
     home: "Inicio",
     excursions: "Excursiones",
     experiences: "Experiencias",
+    gallery: "Galería",
     ourStory: "Nuestra Historia",
     contact: "Contacto",
     whatsapp: "WhatsApp",
+    gmail: "Gmail",
+    customTrip: "A Medida",
     planTrip: "Planificar Viaje",
     languageLabel: "Idioma",
+    currencyLabel: "Moneda",
   },
   hero: {
     eyebrow: "Aït Bougmez · Alto Atlas · Sáhara",
@@ -60,6 +65,7 @@ export const es: Dictionary = {
     itineraryTitle: "Cómo Transcurre el Viaje",
     includedTitle: "Qué Incluye",
     excludedTitle: "No Incluye",
+    goodToKnowTitle: "Información Útil",
     relatedTitle: "Otros Viajes Que Te Pueden Gustar",
     durationLabel: "Duración",
     locationLabel: "Región",
@@ -162,8 +168,10 @@ export const es: Dictionary = {
     basedInValue: "Aït Bougmez (Alto Atlas) y Marrakech, Marruecos",
     phoneLabel: "Teléfono y WhatsApp",
     emailLabel: "Correo Electrónico",
-    instantChatPrompt: "¿Prefieres escribirnos directamente por WhatsApp?",
+    instantChatPrompt:
+      "¿Prefieres escribirnos directamente por WhatsApp o Gmail?",
     instantChatCta: "Escribir por WhatsApp",
+    instantGmailCta: "Escribir por Gmail",
     selectedExcursionLabel: "Excursión Seleccionada",
     fullNameLabel: "Nombre Completo *",
     fullNamePlaceholder: "ej. Sofía Martínez",
@@ -202,6 +210,7 @@ export const es: Dictionary = {
     exploreHeading: "Páginas",
     contactHeading: "Contacto",
     whatsappConcierge: "Escribir por WhatsApp",
+    gmailConcierge: "Escribir por Gmail",
     rightsReserved: "Todos los derechos reservados.",
     bottomTagline: "Aït Bougmez · Alto Atlas · Sáhara",
   },
@@ -209,4 +218,9 @@ export const es: Dictionary = {
     label: "WhatsApp",
     ariaLabel: "Escribir a Zaki Tours & Adventures por WhatsApp",
   },
+  floatingGmail: {
+    label: "Gmail",
+    ariaLabel: "Escribir a Zaki Tours & Adventures por Gmail",
+  },
+  ...clientFeaturesDicts.es,
 };

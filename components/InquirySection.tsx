@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import type { ExperiencePillar } from "@/data/excursions";
-import { getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
+import { getGmailUrl, getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import type { Dictionary } from "@/lib/i18n";
 import AmazighDivider from "@/components/AmazighDivider";
 
@@ -149,9 +149,12 @@ export default function InquirySection({
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-gold">
                         {dict.inquiry.phoneLabel}
                       </p>
-                      <p className="text-sm text-sand">
+                      <a
+                        href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, "")}`}
+                        className="text-sm text-sand transition hover:text-gold"
+                      >
                         {siteConfig.phoneDisplay}
-                      </p>
+                      </a>
                     </div>
                   </div>
 
@@ -163,7 +166,21 @@ export default function InquirySection({
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-gold">
                         {dict.inquiry.emailLabel}
                       </p>
-                      <p className="text-sm text-sand">{siteConfig.email}</p>
+                      <a
+                        href={getGmailUrl(
+                          selectedTitle
+                            ? `Inquiry: ${selectedTitle} — Zaki Tours`
+                            : undefined,
+                          selectedTitle
+                            ? `Salam Zaki Tours! I would like to inquire about: ${selectedTitle}.`
+                            : undefined
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-sand transition hover:text-gold"
+                      >
+                        {siteConfig.email}
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -173,15 +190,37 @@ export default function InquirySection({
                 <p className="text-xs font-medium text-sand/85">
                   {dict.inquiry.instantChatPrompt}
                 </p>
-                <a
-                  href={getWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold bg-gold/10 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold transition hover:bg-gold hover:text-forest"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {dict.inquiry.instantChatCta}
-                </a>
+                <div className="mt-3 flex flex-col gap-2.5">
+                  <a
+                    href={getWhatsAppUrl(
+                      selectedTitle
+                        ? `Salam Zaki Tours! I would like to inquire about: ${selectedTitle}.`
+                        : undefined
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold bg-gold/10 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold transition hover:bg-gold hover:text-forest"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    {dict.inquiry.instantChatCta}
+                  </a>
+                  <a
+                    href={getGmailUrl(
+                      selectedTitle
+                        ? `Inquiry: ${selectedTitle} — Zaki Tours`
+                        : undefined,
+                      selectedTitle
+                        ? `Salam Zaki Tours! I would like to inquire about: ${selectedTitle}.`
+                        : undefined
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold/45 bg-white/[0.06] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-sand transition hover:border-gold hover:bg-gold hover:text-forest"
+                  >
+                    <Mail className="h-4 w-4" />
+                    {dict.inquiry.instantGmailCta}
+                  </a>
+                </div>
               </div>
             </div>
 

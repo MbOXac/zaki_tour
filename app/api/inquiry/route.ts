@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getWhatsAppUrl } from "@/data/siteConfig";
 import { getAdminDb } from "@/lib/firebaseAdmin";
-import { sendInquiryNotification } from "@/lib/mailer";
+import { sendInquiryNotification, type CustomTripSpec } from "@/lib/mailer";
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
@@ -85,6 +85,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    let customTripSpec: CustomTripSpec | undefined;
+    if (body.customTripSpec && typeof body.customTripSpec === "object") {
+      const raw = body.customTripSpec as Record<string, unknown>;
+      const regions = Array.isArray(raw.regions)
+        ? raw.regions.map(String).filter(Boolean).slice(0, 10)
+        : [];
+      if (regions.length > 0) {
+        customTripSpec = {
+          regions,
+          durationDays: Math.min(30, Math.max(1, Number(raw.durationDays || 4))),
+          travelMonth: String(raw.travelMonth || preferredDate || "Flexible").trim(),
+          pace: String(raw.pace || "moderate").trim(),
+          accommodation: String(raw.accommodation || "mixed-comfort").trim(),
+          adults: Math.min(30, Math.max(1, Number(raw.adults || travelers))),
+          children: Math.min(20, Math.max(0, Number(raw.children || 0))),
+          estimatedMinEur: Math.max(0, Number(raw.estimatedMinEur || 0)),
+          estimatedMaxEur: Math.max(0, Number(raw.estimatedMaxEur || 0)),
+        };
+      }
+    }
+
     const reference = generateReference();
     const inquiryDoc = {
       reference,
@@ -97,7 +118,8 @@ export async function POST(request: NextRequest) {
       travelers,
       message,
       status: "new",
-      source: "landing-page",
+      source: customTripSpec ? "custom-trip-builder" : "landing-page",
+      ...(customTripSpec ? { customTripSpec } : {}),
       createdAt: new Date().toISOString(),
     };
 
@@ -120,16 +142,29 @@ export async function POST(request: NextRequest) {
         travelers,
         preferredDate,
         message,
+        customTripSpec,
       });
     } catch (mailError) {
       console.warn("[api/inquiry] Email notification skipped:", mailError);
     }
 
-    const whatsappUrl = getWhatsAppUrl(
-      `Salam Zaki Tours! My inquiry ref is ${reference}. Name: ${fullName}, Interest: ${
-        excursionTitle || category
-      }, Travelers: ${travelers}, Date: ${preferredDate || "Flexible"}.`
-    );
+    const whatsappMessage = customTripSpec
+      ? `Salam Zaki Tours! Custom Trip Ref ${reference} — ${fullName}. Regions: ${customTripSpec.regions.join(
+          ", "
+        )} | ${customTripSpec.durationDays} days | Pace: ${
+          customTripSpec.pace
+        } | Stay: ${customTripSpec.accommodation} | Group: ${
+          customTripSpec.adults
+        } adults${
+          customTripSpec.children > 0 ? `, ${customTripSpec.children} children` : ""
+        } | Dates: ${preferredDate || "Flexible"} | Est: €${Math.round(
+          customTripSpec.estimatedMinEur
+        )}–€${Math.round(customTripSpec.estimatedMaxEur)}.`
+      : `Salam Zaki Tours! My inquiry ref is ${reference}. Name: ${fullName}, Interest: ${
+          excursionTitle || category
+        }, Travelers: ${travelers}, Date: ${preferredDate || "Flexible"}.`;
+
+    const whatsappUrl = getWhatsAppUrl(whatsappMessage);
 
     return NextResponse.json(
       {

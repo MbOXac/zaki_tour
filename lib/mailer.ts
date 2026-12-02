@@ -1,5 +1,17 @@
 import nodemailer from "nodemailer";
 
+export interface CustomTripSpec {
+  regions: string[];
+  durationDays: number;
+  travelMonth?: string;
+  pace: string;
+  accommodation: string;
+  adults: number;
+  children: number;
+  estimatedMinEur: number;
+  estimatedMaxEur: number;
+}
+
 export interface InquiryEmailPayload {
   reference: string;
   fullName: string;
@@ -10,6 +22,7 @@ export interface InquiryEmailPayload {
   travelers: number;
   preferredDate: string;
   message: string;
+  customTripSpec?: CustomTripSpec;
 }
 
 function escapeHtml(value: string): string {
@@ -68,6 +81,19 @@ export async function sendInquiryNotification(
           <tr><td style="padding: 8px 0; font-weight: 600;">Travelers:</td><td>${payload.travelers}</td></tr>
           <tr><td style="padding: 8px 0; font-weight: 600;">Preferred Date:</td><td>${escapeHtml(payload.preferredDate || "Flexible")}</td></tr>
         </table>
+        ${
+          payload.customTripSpec
+            ? `<div style="margin-top: 16px; padding: 14px 16px; background: #102B23; color: #F5EFE3; border-radius: 8px; font-size: 13px;">
+                <p style="margin: 0 0 8px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D5B46D;">Custom Trip Builder Specification</p>
+                <p style="margin: 4px 0;"><strong>Regions:</strong> ${escapeHtml(payload.customTripSpec.regions.join(", "))}</p>
+                <p style="margin: 4px 0;"><strong>Duration:</strong> ${payload.customTripSpec.durationDays} days</p>
+                <p style="margin: 4px 0;"><strong>Pace &amp; Altitude:</strong> ${escapeHtml(payload.customTripSpec.pace)}</p>
+                <p style="margin: 4px 0;"><strong>Accommodation:</strong> ${escapeHtml(payload.customTripSpec.accommodation)}</p>
+                <p style="margin: 4px 0;"><strong>Group:</strong> ${payload.customTripSpec.adults} adults, ${payload.customTripSpec.children} children</p>
+                <p style="margin: 4px 0;"><strong>Estimated Range:</strong> &euro;${Math.round(payload.customTripSpec.estimatedMinEur)} &ndash; &euro;${Math.round(payload.customTripSpec.estimatedMaxEur)} EUR</p>
+              </div>`
+            : ""
+        }
         <div style="margin-top: 16px; padding: 14px 16px; background: #F5EFE3; border-left: 3px solid #D5B46D; border-radius: 6px;">
           <p style="margin: 0 0 6px; font-weight: 600; font-size: 13px;">Message / Notes</p>
           <p style="margin: 0; white-space: pre-line; font-size: 14px;">${escapeHtml(payload.message || "No extra notes.")}</p>

@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Zaki Tours & Adventures",
   shortName: "Zaki Tours",
   location: "Aït Bougmez (High Atlas) & Marrakech, Morocco",
-  email: "Zakitour02@gmail.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "Zakitour02@gmail.com",
   phoneDisplay: "+212 6 59 39 98 91",
   whatsappRaw: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+212659399891",
   instagram: "https://instagram.com",
@@ -34,4 +34,15 @@ export function getWhatsAppUrl(message?: string): string {
     message ||
     "Salam Zaki Tours! I would like to plan an excursion or private trip in Morocco.";
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+}
+
+export function getGmailUrl(subject?: string, body?: string): string {
+  const to = siteConfig.email;
+  const su = subject || "Trip Inquiry — Zaki Tours & Adventures";
+  const text =
+    body ||
+    "Salam Zaki Tours! I would like to plan an excursion or private trip in Morocco.";
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    to
+  )}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(text)}`;
 }

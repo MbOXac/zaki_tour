@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { ExperiencePillar } from "@/data/excursions";
-import { getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
+import { getGmailUrl, getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 interface FooterProps {
@@ -79,6 +79,22 @@ export default function Footer({ locale, dict, pillars }: FooterProps) {
               </li>
               <li>
                 <Link
+                  href={`/${locale}/custom-trip`}
+                  className="text-sand/80 transition hover:text-gold"
+                >
+                  {dict.nav.customTrip}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/gallery`}
+                  className="text-sand/80 transition hover:text-gold"
+                >
+                  {dict.nav.gallery}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={`/${locale}/our-story`}
                   className="text-sand/80 transition hover:text-gold"
                 >
@@ -108,13 +124,25 @@ export default function Footer({ locale, dict, pillars }: FooterProps) {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-gold" />
-                <span>{siteConfig.phoneDisplay}</span>
+                <a
+                  href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, "")}`}
+                  className="transition hover:text-gold"
+                >
+                  {siteConfig.phoneDisplay}
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-gold" />
-                <span>{siteConfig.email}</span>
+                <a
+                  href={getGmailUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-gold"
+                >
+                  {siteConfig.email}
+                </a>
               </li>
-              <li className="pt-1">
+              <li className="flex flex-wrap gap-2 pt-1">
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
@@ -123,6 +151,15 @@ export default function Footer({ locale, dict, pillars }: FooterProps) {
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   {dict.footer.whatsappConcierge}
+                </a>
+                <a
+                  href={getGmailUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-gold transition hover:bg-gold hover:text-forest"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  {dict.footer.gmailConcierge}
                 </a>
               </li>
             </ul>

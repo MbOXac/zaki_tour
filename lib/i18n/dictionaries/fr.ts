@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/types";
+import { clientFeaturesDicts } from "@/lib/i18n/clientFeatures";
 
 export const fr: Dictionary = {
   meta: {
@@ -20,11 +21,15 @@ export const fr: Dictionary = {
     home: "Accueil",
     excursions: "Excursions",
     experiences: "Expériences",
+    gallery: "Galerie",
     ourStory: "Notre Histoire",
     contact: "Contact",
     whatsapp: "WhatsApp",
+    gmail: "Gmail",
+    customTrip: "Sur Mesure",
     planTrip: "Organiser Mon Voyage",
     languageLabel: "Langue",
+    currencyLabel: "Devise",
   },
   hero: {
     eyebrow: "Aït Bougmez · Haut Atlas · Sahara",
@@ -60,6 +65,7 @@ export const fr: Dictionary = {
     itineraryTitle: "Déroulement du Voyage",
     includedTitle: "Ce Qui Est Inclus",
     excludedTitle: "Non Inclus",
+    goodToKnowTitle: "Bon à Savoir",
     relatedTitle: "Autres Idées de Voyage",
     durationLabel: "Durée",
     locationLabel: "Région",
@@ -162,8 +168,10 @@ export const fr: Dictionary = {
     basedInValue: "Aït Bougmez (Haut Atlas) & Marrakech, Maroc",
     phoneLabel: "Téléphone & WhatsApp",
     emailLabel: "E-mail",
-    instantChatPrompt: "Vous préférez nous écrire directement sur WhatsApp ?",
+    instantChatPrompt:
+      "Vous préférez nous écrire directement sur WhatsApp ou Gmail ?",
     instantChatCta: "Écrire sur WhatsApp",
+    instantGmailCta: "Écrire sur Gmail",
     selectedExcursionLabel: "Excursion Sélectionnée",
     fullNameLabel: "Nom Complet *",
     fullNamePlaceholder: "ex. Claire Moreau",
@@ -202,6 +210,7 @@ export const fr: Dictionary = {
     exploreHeading: "Pages",
     contactHeading: "Contact",
     whatsappConcierge: "Écrire sur WhatsApp",
+    gmailConcierge: "Écrire sur Gmail",
     rightsReserved: "Tous droits réservés.",
     bottomTagline: "Aït Bougmez · Haut Atlas · Sahara",
   },
@@ -209,4 +218,9 @@ export const fr: Dictionary = {
     label: "WhatsApp",
     ariaLabel: "Contacter Zaki Tours & Adventures sur WhatsApp",
   },
+  floatingGmail: {
+    label: "Gmail",
+    ariaLabel: "Contacter Zaki Tours & Adventures par Gmail",
+  },
+  ...clientFeaturesDicts.fr,
 };

@@ -1,4 +1,12 @@
 import type { Locale } from "@/lib/i18n/config";
+import {
+  EXCURSION_READINESS_BY_SLUG,
+  getDefaultGearChecklist,
+  normalizeDifficultyLevel,
+  normalizeSeasons,
+  type DifficultyLevel,
+  type SeasonKey,
+} from "@/lib/readiness";
 
 export type ExperienceCategorySlug =
   | "atlas-hiking"
@@ -63,6 +71,10 @@ export interface ExcursionItem {
   location: string;
   groupType: string;
   difficulty: string;
+  difficultyLevel: DifficultyLevel;
+  maxAltitudeMeters?: number;
+  bestSeasons: SeasonKey[];
+  gearChecklist?: string[];
   priceEur: number;
   image: string;
   summary: string;
@@ -71,6 +83,7 @@ export interface ExcursionItem {
   itinerary: ExcursionItineraryStep[];
   included: string[];
   excluded: string[];
+  goodToKnow?: string[];
   featured?: boolean;
 }
 
@@ -103,6 +116,8 @@ interface RawExcursion {
   itinerary: Record<Locale, ExcursionItineraryStep[]>;
   included: LocalizedList;
   excluded: LocalizedList;
+  goodToKnow?: LocalizedList;
+  gearChecklist?: LocalizedList;
 }
 
 const rawPillars: RawPillar[] = [
@@ -367,7 +382,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "ait-bougmez-happy-valley-trek",
     category: "atlas-hiking",
     priceEur: 145,
-    image: "/images/hero-atlas-sahara.jpg",
+    image: "/images/excursions/ait-bougmez-happy-valley-trek.jpg",
     featured: true,
     title: {
       en: "Aït Bougmez “Happy Valley” & Mountain Villages Trek",
@@ -468,7 +483,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "imlil-high-atlas-valleys-trek",
     category: "atlas-hiking",
     priceEur: 65,
-    image: "/images/atlas-hiking.jpg",
+    image: "/images/excursions/imlil-high-atlas-valleys-trek.jpg",
     featured: true,
     title: {
       en: "Imlil & Three Valleys Day Trek",
@@ -549,7 +564,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "agafay-stone-desert-sunset-dinner",
     category: "desert-adventures",
     priceEur: 75,
-    image: "/images/zaki-story.jpg",
+    image: "/images/excursions/agafay-stone-desert-sunset-dinner.jpg",
     featured: true,
     title: {
       en: "Agafay Desert Sunset Camel Ride & Dinner",
@@ -630,7 +645,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "merzouga-erg-chebbi-luxury-camp",
     category: "desert-adventures",
     priceEur: 340,
-    image: "/images/desert-adventures.jpg",
+    image: "/images/excursions/merzouga-erg-chebbi-luxury-camp.jpg",
     featured: true,
     title: {
       en: "Merzouga Erg Chebbi Sahara & Desert Camp",
@@ -716,7 +731,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "amazigh-village-immersion-cooking",
     category: "amazigh-culture",
     priceEur: 70,
-    image: "/images/amazigh-culture.jpg",
+    image: "/images/excursions/amazigh-village-immersion-cooking.jpg",
     featured: true,
     title: {
       en: "Amazigh Village Immersion & Family Cooking",
@@ -797,7 +812,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "marrakech-kasbahs-dades-sahara-4-days",
     category: "multiday-tours",
     priceEur: 490,
-    image: "/images/multiday-tours.jpg",
+    image: "/images/excursions/marrakech-kasbahs-dades-sahara-4-days.jpg",
     featured: true,
     title: {
       en: "Kasbahs, Valleys & Sahara Private Circuit",
@@ -888,7 +903,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "grand-morocco-private-expedition-8-days",
     category: "multiday-tours",
     priceEur: 1150,
-    image: "/images/multiday-tours.jpg",
+    image: "/images/excursions/grand-morocco-private-expedition-8-days.jpg",
     featured: false,
     title: {
       en: "Grand Morocco Private Tour: Atlas, Sahara & Cities",
@@ -969,6 +984,443 @@ const rawExcursions: RawExcursion[] = [
     included: defaultIncluded,
     excluded: defaultExcluded,
   },
+  {
+    id: "marrakech-high-atlas-8-day-mountain-biking",
+    slug: "marrakech-high-atlas-8-day-mountain-biking",
+    category: "multiday-tours",
+    priceEur: 1050,
+    image: "/images/excursions/marrakech-high-atlas-8-day-mountain-biking.jpg",
+    featured: true,
+    title: {
+      en: "8-Day Marrakech & High Atlas Mountain Biking Tour",
+      fr: "Circuit VTT 8 Jours : Marrakech & Haut Atlas",
+      de: "8-tägige Mountainbike-Tour: Marrakesch & Hoher Atlas",
+      es: "Tour en Bicicleta de Montaña de 8 Días: Marrakech y Alto Atlas",
+      zh: "马拉喀什与高阿特拉斯8日山地骑行之旅",
+    },
+    duration: {
+      en: "8 Days",
+      fr: "8 Jours",
+      de: "8 Tage",
+      es: "8 Días",
+      zh: "8天",
+    },
+    location: {
+      en: "Marrakech · High Atlas & Aït Bougmez Valley",
+      fr: "Marrakech · Haut Atlas & Vallée d’Aït Bougmez",
+      de: "Marrakesch · Hoher Atlas & Aït-Bougmez-Tal",
+      es: "Marrakech · Alto Atlas y Valle de Aït Bougmez",
+      zh: "马拉喀什 · 高阿特拉斯与艾特布格梅兹山谷",
+    },
+    groupType: {
+      en: "Private · Customizable per Group Size",
+      fr: "Privé · Tarif Modulable Selon le Groupe",
+      de: "Privat · Anpassbar nach Gruppengröße",
+      es: "Privado · Personalizable según Grupo",
+      zh: "私人团 · 按人数灵活定制报价",
+    },
+    difficulty: {
+      en: "Challenging",
+      fr: "Soutenu",
+      de: "Anspruchsvoll",
+      es: "Exigente",
+      zh: "挑战级",
+    },
+    summary: {
+      en: "A guided 8-day mountain biking journey starting in Marrakech and crossing into the High Atlas and Aït Bougmez Valley. Ride mountain passes, rural tracks, and Amazigh village trails with local support, traditional mountain guesthouses (gîtes) or camps, and authentic Moroccan meals. Base rate is customizable per group size.",
+      fr: "Un itinéraire VTT guidé de 8 jours au départ de Marrakech vers le Haut Atlas et la vallée d’Aït Bougmez. Parcourez cols de montagne, pistes rurales et sentiers de villages amazighs avec encadrement local, nuits en gîtes de montagne ou bivouacs et repas marocains authentiques. Tarif de base modulable selon la taille du groupe.",
+      de: "Eine geführte 8-tägige Mountainbike-Reise ab Marrakesch in den Hohen Atlas und das Aït-Bougmez-Tal. Fahren Sie über Gebirgspässe, Naturpisten und Wege durch Amazigh-Dörfer mit lokaler Begleitung, Übernachtungen in traditionellen Berggîtes oder Camps sowie authentischer marokkanischer Küche. Basispreis flexibel je nach Gruppengröße.",
+      es: "Una travesía guiada de 8 días en bicicleta de montaña con salida desde Marrakech hacia el Alto Atlas y el valle de Aït Bougmez. Pedalea por puertos de montaña, pistas rurales y senderos entre aldeas amazigh con apoyo local, estancias en gîtes tradicionales o campamentos y comidas locales auténticas. Tarifa base personalizable según el tamaño del grupo.",
+      zh: "从马拉喀什出发、深入高阿特拉斯山脉与艾特布格梅兹山谷的8日向导山地骑行之旅。在本地团队保障下穿越高山山口、乡间土路与阿马齐格村落步道，入住传统山地旅舍（Gîtes）或营地并品尝地道摩洛哥餐食。基础价格可根据团队人数灵活定制。",
+    },
+    highlights: {
+      en: [
+        "Guided 8-day mountain biking expedition starting from Marrakech into the High Atlas and Aït Bougmez Valley",
+        "Ride scenic mountain passes, rural dirt tracks, and traditional Amazigh village trails with local route support",
+        "Stay in authentic mountain guesthouses (gîtes) or camps and enjoy freshly prepared Moroccan meals",
+        "Flexible private departure with pricing customizable according to your group size",
+      ],
+      fr: [
+        "Expédition VTT guidée de 8 jours au départ de Marrakech vers le Haut Atlas et la vallée d’Aït Bougmez",
+        "Parcours sur cols d’altitude, pistes rurales et sentiers de villages amazighs avec accompagnement local",
+        "Séjours en gîtes de montagne traditionnels ou campements avec repas locaux authentiques",
+        "Départ privé modulable avec tarif ajusté selon la taille de votre groupe",
+      ],
+      de: [
+        "Geführte 8-tägige Mountainbike-Expedition ab Marrakesch in den Hohen Atlas und das Aït-Bougmez-Tal",
+        "Abwechslungsreiche Gebirgspässe, ländliche Naturpisten und Pfade durch Amazigh-Dörfer mit lokalem Support",
+        "Übernachtungen in traditionellen Berggîtes oder Camps mit authentischen marokkanischen Mahlzeiten",
+        "Flexibler Privattermin mit individuell an die Gruppengröße angepasstem Preis",
+      ],
+      es: [
+        "Travesía guiada de 8 días en MTB desde Marrakech hacia el Alto Atlas y el valle de Aït Bougmez",
+        "Recorridos por puertos de montaña, pistas rurales y senderos entre pueblos amazigh con apoyo local",
+        "Alojamiento en gîtes tradicionales de montaña o campamentos con auténtica gastronomía local",
+        "Salida privada flexible con precio personalizable según el número de participantes",
+      ],
+      zh: [
+        "从马拉喀什启程、深入高阿特拉斯山与艾特布格梅兹山谷的8日向导山地骑行",
+        "在本地后勤保障下骑行高山山口、乡野土路与传统阿马齐格村落小径",
+        "入住原生态山地旅舍（Gîtes）或营地，享用新鲜烹制的地道摩洛哥料理",
+        "灵活私人成团，报价可根据您的团队人数定制调整",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          step: "Day 1",
+          title: "Arrival in Marrakech & Trip Briefing",
+          detail: "Meet our team in Marrakech for your welcome, route briefing, and bike and gear preparation ahead of the mountain stages.",
+        },
+        {
+          step: "Day 2",
+          title: "Transfer to High Atlas Foothills & Warm-Up Ride",
+          detail: "Leave Marrakech by vehicle toward the High Atlas foothills, unload bikes, and enjoy an initial warm-up ride on rural mountain tracks.",
+        },
+        {
+          step: "Day 3",
+          title: "Riding Across High Atlas Scenery Toward Aït Bougmez",
+          detail: "Climb and ride through sweeping High Atlas mountain landscapes along quiet tracks connecting toward the Aït Bougmez area.",
+        },
+        {
+          step: "Day 4",
+          title: "Aït Bougmez Valley Trails & Traditional Villages",
+          detail: "Spend a full day riding across the terraced tracks and earthen Amazigh villages of the Aït Bougmez Valley, with time for local tea and lunch.",
+        },
+        {
+          step: "Day 5",
+          title: "High-Altitude Pass & Panoramic Valley Loop",
+          detail: "Tackle a rewarding high-altitude pass and mountain valley loop offering wide panoramic views over the surrounding Atlas peaks.",
+        },
+        {
+          step: "Day 6",
+          title: "Rugged Mountain Terrain & Rural Settlements",
+          detail: "Continue along scenic off-road mountain stages winding through rugged highland terrain and remote rural settlements.",
+        },
+        {
+          step: "Day 7",
+          title: "Final Riding Stage & Return Transfer to Marrakech",
+          detail: "Complete your final riding stage through the Atlas foothills before transferring back by road to Marrakech for the evening.",
+        },
+        {
+          step: "Day 8",
+          title: "Departure or Onward Transfer from Marrakech",
+          detail: "Enjoy a relaxed morning in Marrakech followed by your departure or onward transfer as planned.",
+        },
+      ],
+      fr: [
+        {
+          step: "Jour 1",
+          title: "Arrivée à Marrakech & Briefing",
+          detail: "Accueil par notre équipe à Marrakech, présentation de l’itinéraire et préparation des vélos et de l’équipement avant le départ.",
+        },
+        {
+          step: "Jour 2",
+          title: "Transfert vers les Contreforts du Haut Atlas & Mise en Jambes",
+          detail: "Transfert routier depuis Marrakech vers les premiers reliefs du Haut Atlas, suivi d’une première sortie VTT d’échauffement sur pistes rurales.",
+        },
+        {
+          step: "Jour 3",
+          title: "Ascension dans le Haut Atlas vers Aït Bougmez",
+          detail: "Progression à VTT à travers les grands paysages de montagne du Haut Atlas en direction de la région d’Aït Bougmez.",
+        },
+        {
+          step: "Jour 4",
+          title: "Pistes & Villages Traditionnels d’Aït Bougmez",
+          detail: "Journée complète de VTT à la découverte des sentiers et villages amazighs traditionnels de la vallée d’Aït Bougmez.",
+        },
+        {
+          step: "Jour 5",
+          title: "Col d’Altitude & Boucle Panoramique",
+          detail: "Étape sportive sur un col d’altitude et une boucle de vallée offrant des panoramas ouverts sur les reliefs de l’Atlas.",
+        },
+        {
+          step: "Jour 6",
+          title: "Reliefs Montagneux & Hameaux Ruraux",
+          detail: "Continuation scénique à travers des terrains montagneux escarpés et des hameaux reculés sur pistes tout-terrain.",
+        },
+        {
+          step: "Jour 7",
+          title: "Dernière Étape VTT & Retour vers Marrakech",
+          detail: "Dernière sortie à vélo dans les contreforts de l’Atlas puis transfert retour par la route vers Marrakech.",
+        },
+        {
+          step: "Jour 8",
+          title: "Départ ou Transfert depuis Marrakech",
+          detail: "Matinée libre puis transfert de départ ou poursuite de votre séjour depuis Marrakech.",
+        },
+      ],
+      de: [
+        {
+          step: "Tag 1",
+          title: "Ankunft in Marrakesch & Briefing",
+          detail: "Begrüßung durch unser Team in Marrakesch, Tourenbesprechung sowie Vorbereitung von Bikes und Ausrüstung.",
+        },
+        {
+          step: "Tag 2",
+          title: "Transfer in die Ausläufer des Hohen Atlas & Einfahrtour",
+          detail: "Transfer von Marrakesch in die Ausläufer des Hohen Atlas und erste gemeinsame Warm-up-Etappe auf ländlichen Pisten.",
+        },
+        {
+          step: "Tag 3",
+          title: "Durch den Hohen Atlas Richtung Aït Bougmez",
+          detail: "Anspruchsvoller Anstieg und abwechslungsreiche Etappe durch eindrucksvolle Gebirgslandschaften Richtung Aït Bougmez.",
+        },
+        {
+          step: "Tag 4",
+          title: "Trails & Dörfer im Aït-Bougmez-Tal",
+          detail: "Ganztägige Mountainbike-Etappe über Pisten und Pfade durch die traditionellen Amazigh-Dörfer des Aït-Bougmez-Tals.",
+        },
+        {
+          step: "Tag 5",
+          title: "Hochgebirgspass & Panorama-Rundtour",
+          detail: "Fordernde Pass- und Talschleife mit weiten Panoramablicken über die umliegenden Gipfel des Hohen Atlas.",
+        },
+        {
+          step: "Tag 6",
+          title: "Schroffes Bergterrain & Ländliche Siedlungen",
+          detail: "Landschaftlich reizvolle Fortsetzung über raue Gebirgspisten und abgelegene Bergdörfer.",
+        },
+        {
+          step: "Tag 7",
+          title: "Abschlussetappe & Rücktransfer nach Marrakesch",
+          detail: "Letzte Fahretappe durch das Vorgebirge des Atlas, anschließend Rücktransfer auf der Straße nach Marrakesch.",
+        },
+        {
+          step: "Tag 8",
+          title: "Abreise oder Weiterreise ab Marrakesch",
+          detail: "Entspannter Ausklang in Marrakesch und geplanter Transfer zur Abreise oder Weiterreise.",
+        },
+      ],
+      es: [
+        {
+          step: "Día 1",
+          title: "Llegada a Marrakech y Sesión Informativa",
+          detail: "Encuentro con nuestro equipo en Marrakech, presentación de la ruta y preparación del equipo y las bicicletas.",
+        },
+        {
+          step: "Día 2",
+          title: "Traslado al Pie del Alto Atlas y Ruta Inicial",
+          detail: "Traslado por carretera desde Marrakech hacia las estribaciones del Alto Atlas y primera etapa de calentamiento por pistas rurales.",
+        },
+        {
+          step: "Día 3",
+          title: "Ascenso por el Alto Atlas hacia Aït Bougmez",
+          detail: "Jornada de ascenso y pedaleo entre amplios paisajes montañosos del Alto Atlas rumbo a la zona de Aït Bougmez.",
+        },
+        {
+          step: "Día 4",
+          title: "Senderos y Aldeas del Valle de Aït Bougmez",
+          detail: "Día completo recorriendo las pistas del valle de Aït Bougmez y sus aldeas amazigh tradicionales.",
+        },
+        {
+          step: "Día 5",
+          title: "Puerto de Altura y Ruta Circular Panorámica",
+          detail: "Etapa exigente por un paso de montaña y recorrido circular con amplias vistas panorámicas del Atlas.",
+        },
+        {
+          step: "Día 6",
+          title: "Terreno Montañoso y Poblados Rurales",
+          detail: "Continuación escénica atravesando terreno abrupto de montaña y tranquilos asentamientos rurales.",
+        },
+        {
+          step: "Día 7",
+          title: "Última Etapa y Regreso a Marrakech",
+          detail: "Última jornada de ciclismo de montaña seguida del traslado de vuelta por carretera hacia Marrakech.",
+        },
+        {
+          step: "Día 8",
+          title: "Salida o Traslado desde Marrakech",
+          detail: "Despedida y salida o traslado posterior desde Marrakech según tu itinerario.",
+        },
+      ],
+      zh: [
+        {
+          step: "第1天",
+          title: "抵达马拉喀什与行程说明",
+          detail: "在马拉喀什与本地向导团队会合，进行路线讲解、骑行装备检查与出发前准备。",
+        },
+        {
+          step: "第2天",
+          title: "乘车前往高阿特拉斯山麓与热身骑行",
+          detail: "乘车离开马拉喀什进入高阿特拉斯山麓，随后在乡间山地土路上开展首日热身骑行。",
+        },
+        {
+          step: "第3天",
+          title: "骑行穿越高阿特拉斯前往艾特布格梅兹方向",
+          detail: "沿静谧山道爬升骑行，穿梭于壮阔的高阿特拉斯山地风光中，逐步驶向艾特布格梅兹地区。",
+        },
+        {
+          step: "第4天",
+          title: "艾特布格梅兹山谷步道与传统村落骑行",
+          detail: "全天深入艾特布格梅兹山谷土路与传统阿马齐格夯土村落，途中享用当地薄荷茶与午餐。",
+        },
+        {
+          step: "第5天",
+          title: "高海拔山口与山谷全景环线",
+          detail: "挑战高海拔山口与山谷环线骑行，饱览高阿特拉斯连绵群峰的开阔全景。",
+        },
+        {
+          step: "第6天",
+          title: "崎岖山地路段与偏远乡野聚落",
+          detail: "继续沿风景壮丽的越野山道前行，穿行于崎岖高地与宁静的乡村聚落之间。",
+        },
+        {
+          step: "第7天",
+          title: "收官骑行赛段与乘车返回马拉喀什",
+          detail: "完成阿特拉斯山麓的最后一段骑行后，乘车沿公路返回马拉喀什休息。",
+        },
+        {
+          step: "第8天",
+          title: "马拉喀什送行或继续后续行程",
+          detail: "在马拉喀什轻松用完早餐后，按计划安排返程或前往下一站。",
+        },
+      ],
+    },
+    included: {
+      en: [
+        "Experienced local mountain biking & Atlas guide",
+        "Planned ground transfers from and back to Marrakech",
+        "Accommodations in traditional mountain guesthouses (gîtes) / camps during the tour",
+        "Meals specified in the itinerary package",
+      ],
+      fr: [
+        "Guide local expérimenté de montagne et VTT",
+        "Transferts routiers prévus au départ et au retour de Marrakech",
+        "Hébergements en gîtes de montagne traditionnels ou campements pendant le circuit",
+        "Repas prévus dans le programme",
+      ],
+      de: [
+        "Erfahrener lokaler Berg- und Mountainbike-Guide",
+        "Geplante Transfers ab und zurück nach Marrakesch",
+        "Übernachtungen in traditionellen Berggîtes oder Camps während der Tour",
+        "Im Paket enthaltene Mahlzeiten laut Reiseplan",
+      ],
+      es: [
+        "Guía local experimentado de montaña y MTB",
+        "Traslados terrestres planificados desde y hacia Marrakech",
+        "Alojamiento en gîtes tradicionales de montaña o campamentos durante el recorrido",
+        "Comidas especificadas en el paquete",
+      ],
+      zh: [
+        "经验丰富的本地高山与山地骑行向导",
+        "行程规划内的马拉喀什往返地面接送交通",
+        "行程期间的传统山地旅舍（Gîtes）或营地住宿",
+        "行程套餐内注明的餐饮安排",
+      ],
+    },
+    excluded: {
+      en: [
+        "International or domestic flights",
+        "Travel, medical, and mountain biking / off-road activity insurance",
+        "Personal expenses and gratuities / tips",
+        "Mountain bike rental and personal riding gear (unless explicitly arranged in your package)",
+      ],
+      fr: [
+        "Vols internationaux ou intérieurs",
+        "Assurance voyage, médicale et couverture VTT / sports de montagne",
+        "Dépenses personnelles et pourboires",
+        "Location de VTT et équipement cycliste personnel (sauf inclusion explicite sur demande)",
+      ],
+      de: [
+        "Internationale oder nationale Flüge",
+        "Reise-, Kranken- und Mountainbike-/Outdoor-Unfallversicherung",
+        "Persönliche Ausgaben und Trinkgelder",
+        "Mountainbike-Miete und persönliche Radausrüstung (sofern nicht ausdrücklich im Paket vereinbart)",
+      ],
+      es: [
+        "Vuelos internacionales o nacionales",
+        "Seguro de viaje, médico y de cobertura para ciclismo de montaña",
+        "Gastos personales y propinas",
+        "Alquiler de bicicleta de montaña y equipo personal (salvo que se incluya expresamente)",
+      ],
+      zh: [
+        "国际及摩洛哥境内航班机票",
+        "旅行保险、医疗保险及山地骑行/越野运动专项保险",
+        "个人消费及向导/后勤小费",
+        "山地自行车租赁与个人骑行装备（除非在定制方案中明确包含）",
+      ],
+    },
+    goodToKnow: {
+      en: [
+        "Good physical fitness and prior off-road / mountain biking experience are strongly recommended.",
+        "Weather and trail conditions in the High Atlas can change quickly at altitude; layered riding apparel is essential.",
+        "Base price shown is indicative and customizable per group size — contact us for a tailored quote or bike rental coordination.",
+      ],
+      fr: [
+        "Une bonne condition physique et une expérience préalable du VTT tout-terrain sont vivement recommandées.",
+        "La météo et l’état des pistes dans le Haut Atlas peuvent évoluer rapidement en altitude : prévoyez des vêtements en couches.",
+        "Le tarif de base affiché est indicatif et modulable selon la taille du groupe — contactez-nous pour un devis sur mesure ou la location de vélos.",
+      ],
+      de: [
+        "Gute körperliche Kondition sowie vorherige Offroad- bzw. Mountainbike-Erfahrung werden ausdrücklich empfohlen.",
+        "Wetter und Wegbedingungen im Hohen Atlas können sich in der Höhe rasch ändern – Funktionskleidung im Zwiebellook ist unerlässlich.",
+        "Der angegebene Basispreis ist ein Richtwert und richtet sich nach der Gruppengröße – kontaktieren Sie uns für ein individuelles Angebot oder Bike-Verleih.",
+      ],
+      es: [
+        "Se recomienda buena condición física y experiencia previa en ciclismo de montaña / terreno off-road.",
+        "El clima y el estado de las pistas en el Alto Atlas pueden cambiar con rapidez en altura; es imprescindible llevar ropa por capas.",
+        "El precio base es orientativo y personalizable según el tamaño del grupo; contáctanos para un presupuesto a medida o alquiler de bicicletas.",
+      ],
+      zh: [
+        "强烈建议具备良好的体能储备及越野/山地骑行经验。",
+        "高阿特拉斯山区海拔较高，天气与路况变化较快，请务必携带分层骑行防风保暖衣物。",
+        "所示基础价格为参考价，可根据团队人数灵活定制；如需团体报价或协调山地车租赁，欢迎直接联系我们。",
+      ],
+    },
+    gearChecklist: {
+      en: [
+        "Certified mountain biking helmet & full-finger MTB gloves",
+        "Padded cycling shorts and breathable moisture-wicking jerseys",
+        "Sturdy trail cycling shoes (flat or clipless per your pedals)",
+        "Lightweight windproof & rain shell plus warm fleece for cool mountain evenings",
+        "Hydration pack or water bottles (2L+ capacity)",
+        "UV cycling sunglasses, high-SPF sunscreen & lip balm",
+        "Personal spare tubes, multi-tool & energy snacks (if bringing your own bike)",
+        "Small personal first-aid kit & valid travel/MTB insurance details",
+      ],
+      fr: [
+        "Casque VTT homologué et gants longs de VTT",
+        "Cuissard rembourré et maillots techniques respirants",
+        "Chaussures VTT robustes adaptées à vos pédales",
+        "Veste coupe-vent/imperméable légère et polaire chaude pour les soirées en altitude",
+        "Sac d’hydratation ou bidons (capacité 2 L+)",
+        "Lunettes de soleil UV, crème solaire SPF 50+ et baume à lèvres",
+        "Chambres à air de rechange, multi-outil et barres énergétiques (si vélo personnel)",
+        "Petite trousse de secours personnelle et attestation d’assurance VTT",
+      ],
+      de: [
+        "Geprüfter Mountainbike-Helm & Langfinger-MTB-Handschuhe",
+        "Gepolsterte Radhosen und atmungsaktive Funktions-Trikots",
+        "Robuste MTB-Schuhe passend zu Ihren Pedalen",
+        "Leichte Wind-/Regenjacke sowie warmes Fleece für kühle Bergabende",
+        "Trinkrucksack oder Trinkflaschen (mind. 2 L)",
+        "UV-Sportbrille, Sonnencreme LSF 50+ & Lippenbalsam",
+        "Ersatzschläuche, Multitool & Energiesnacks (bei eigenem Bike)",
+        "Kleines Erste-Hilfe-Set & Nachweis der Reise-/MTB-Versicherung",
+      ],
+      es: [
+        "Casco homologado de MTB y guantes largos de ciclismo",
+        "Culote acolchado y maillots técnicos transpirables",
+        "Zapatillas resistentes de MTB acordes a tus pedales",
+        "Chaqueta ligera cortavientos/impermeable y forro polar para las tardes frescas",
+        "Mochila de hidratación o bidones (capacidad 2 L+)",
+        "Gafas deportivas UV, protector solar SPF 50+ y bálsamo labial",
+        "Cámaras de repuesto, multiherramienta y barritas energéticas (si traes tu bici)",
+        "Pequeño botiquín personal y documentación del seguro de viaje/MTB",
+      ],
+      zh: [
+        "认证山地骑行头盔与全指 MTB 骑行手套",
+        "带垫骑行短裤与透气速干骑行服",
+        "坚固耐穿的山地骑行鞋（适配您的脚踏）",
+        "轻便防风防雨外套与高山傍晚保暖抓绒衣",
+        "2L 以上容量水袋背包或水壶",
+        "防紫外线骑行墨镜、高倍防晒霜与润唇膏",
+        "个人备用内胎、便携组合工具及能量补给（若自带车辆）",
+        "个人常备急救包及旅行/山地骑行保险凭证",
+      ],
+    },
+  },
 ];
 
 export function getExperiencePillars(locale: Locale): ExperiencePillar[] {
@@ -997,26 +1449,39 @@ export function getLocalizedExcursions(locale: Locale): ExcursionItem[] {
   const pillars = getExperiencePillars(locale);
   const labelMap = new Map(pillars.map((p) => [p.slug, p.title]));
 
-  return rawExcursions.map((item) => ({
-    id: item.id,
-    slug: item.slug,
-    category: item.category,
-    categoryLabel: labelMap.get(item.category) || item.category,
-    priceEur: item.priceEur,
-    image: item.image,
-    featured: item.featured,
-    title: item.title[locale],
-    duration: item.duration[locale],
-    location: item.location[locale],
-    groupType: item.groupType[locale],
-    difficulty: item.difficulty[locale],
-    summary: item.summary[locale],
-    seoDescription: item.summary[locale],
-    highlights: item.highlights[locale],
-    itinerary: item.itinerary[locale],
-    included: item.included[locale],
-    excluded: item.excluded[locale],
-  }));
+  return rawExcursions.map((item) => {
+    const readiness = EXCURSION_READINESS_BY_SLUG[item.slug];
+    return {
+      id: item.id,
+      slug: item.slug,
+      category: item.category,
+      categoryLabel: labelMap.get(item.category) || item.category,
+      priceEur: item.priceEur,
+      image: item.image,
+      featured: item.featured,
+      title: item.title[locale],
+      duration: item.duration[locale],
+      location: item.location[locale],
+      groupType: item.groupType[locale],
+      difficulty: item.difficulty[locale],
+      difficultyLevel:
+        readiness?.difficultyLevel ||
+        normalizeDifficultyLevel(item.difficulty.en),
+      maxAltitudeMeters: readiness?.maxAltitudeMeters,
+      bestSeasons:
+        readiness?.bestSeasons || normalizeSeasons(undefined, item.category),
+      gearChecklist:
+        item.gearChecklist?.[locale] ||
+        getDefaultGearChecklist(item.category, locale),
+      summary: item.summary[locale],
+      seoDescription: item.summary[locale],
+      highlights: item.highlights[locale],
+      itinerary: item.itinerary[locale],
+      included: item.included[locale],
+      excluded: item.excluded[locale],
+      goodToKnow: item.goodToKnow?.[locale],
+    };
+  });
 }
 
 export function getAllExcursionSlugs(): string[] {
@@ -1031,24 +1496,36 @@ export function getSeedExcursionDocs() {
   const pillarsEn = getExperiencePillars("en");
   const labelMap = new Map(pillarsEn.map((p) => [p.slug, p.title]));
 
-  return rawExcursions.map((item, idx) => ({
-    slug: item.slug,
-    title: item.title,
-    category: item.category,
-    categoryLabel: labelMap.get(item.category) || item.category,
-    duration: item.duration,
-    location: item.location,
-    groupType: item.groupType,
-    difficulty: item.difficulty,
-    priceEur: item.priceEur,
-    image: item.image,
-    summary: item.summary,
-    highlights: item.highlights,
-    itinerary: item.itinerary,
-    included: item.included,
-    excluded: item.excluded,
-    active: true,
-    featured: Boolean(item.featured),
-    order: idx + 1,
-  }));
+  return rawExcursions.map((item, idx) => {
+    const readiness = EXCURSION_READINESS_BY_SLUG[item.slug];
+    return {
+      slug: item.slug,
+      title: item.title,
+      category: item.category,
+      categoryLabel: labelMap.get(item.category) || item.category,
+      duration: item.duration,
+      location: item.location,
+      groupType: item.groupType,
+      difficulty: item.difficulty,
+      difficultyLevel:
+        readiness?.difficultyLevel ||
+        normalizeDifficultyLevel(item.difficulty.en),
+      maxAltitudeMeters: readiness?.maxAltitudeMeters ?? null,
+      bestSeasons:
+        readiness?.bestSeasons || normalizeSeasons(undefined, item.category),
+      gearChecklist:
+        item.gearChecklist || getDefaultGearChecklist(item.category, "en"),
+      priceEur: item.priceEur,
+      image: item.image,
+      summary: item.summary,
+      highlights: item.highlights,
+      itinerary: item.itinerary,
+      included: item.included,
+      excluded: item.excluded,
+      ...(item.goodToKnow ? { goodToKnow: item.goodToKnow } : {}),
+      active: true,
+      featured: Boolean(item.featured),
+      order: idx + 1,
+    };
+  });
 }

@@ -12,6 +12,12 @@ import {
 } from "@/data/testimonials";
 import type { Locale } from "@/lib/i18n/config";
 import { getAdminDb } from "@/lib/firebaseAdmin";
+import {
+  EXCURSION_READINESS_BY_SLUG,
+  getDefaultGearChecklist,
+  normalizeDifficultyLevel,
+  normalizeSeasons,
+} from "@/lib/readiness";
 
 function readLocalizedString(
   field: unknown,
@@ -126,6 +132,38 @@ export async function getExcursions(
             },
           ];
 
+        const difficultyStr = readLocalizedString(
+          data.difficulty,
+          locale,
+          matchedFallback?.difficulty || "Moderate"
+        );
+        const slugReadiness = EXCURSION_READINESS_BY_SLUG[slug];
+        const difficultyLevel =
+          typeof data.difficultyLevel === "string" && data.difficultyLevel.trim()
+            ? normalizeDifficultyLevel(data.difficultyLevel)
+            : matchedFallback?.difficultyLevel ||
+              slugReadiness?.difficultyLevel ||
+              normalizeDifficultyLevel(difficultyStr);
+        const rawAlt =
+          typeof data.maxAltitudeMeters === "number" &&
+          Number.isFinite(data.maxAltitudeMeters) &&
+          data.maxAltitudeMeters > 0
+            ? Math.round(data.maxAltitudeMeters)
+            : matchedFallback?.maxAltitudeMeters ??
+              slugReadiness?.maxAltitudeMeters;
+        const bestSeasons = normalizeSeasons(
+          data.bestSeasons ??
+            matchedFallback?.bestSeasons ??
+            slugReadiness?.bestSeasons,
+          category
+        );
+        const customGear = readLocalizedStringList(data.gearChecklist, locale, []);
+        const gearChecklist =
+          customGear.length > 0
+            ? customGear
+            : matchedFallback?.gearChecklist ||
+              getDefaultGearChecklist(category, locale);
+
         const item: ExcursionItem = {
           id: doc.id,
           slug,
@@ -147,11 +185,11 @@ export async function getExcursions(
             locale,
             matchedFallback?.groupType || "Private"
           ),
-          difficulty: readLocalizedString(
-            data.difficulty,
-            locale,
-            matchedFallback?.difficulty || "Moderate"
-          ),
+          difficulty: difficultyStr,
+          difficultyLevel,
+          maxAltitudeMeters: rawAlt,
+          bestSeasons,
+          gearChecklist,
           priceEur: Number(data.priceEur ?? matchedFallback?.priceEur ?? 0),
           image: String(
             data.image || matchedFallback?.image || "/images/atlas-hiking.jpg"
@@ -178,6 +216,11 @@ export async function getExcursions(
             locale,
             matchedFallback?.excluded || defaultTemplate.excluded
           ),
+          goodToKnow: readLocalizedStringList(
+            data.goodToKnow,
+            locale,
+            matchedFallback?.goodToKnow || []
+          ),
           featured: Boolean(data.featured),
         };
 
@@ -202,7 +245,11 @@ export async function getExcursionBySlug(
   locale: Locale = "en"
 ): Promise<ExcursionItem | null> {
   const list = await getExcursions(locale);
-  return list.find((item) => item.slug === slug) || null;
+  const found = list.find((item) => item.slug === slug);
+  if (found) return found;
+  // Fallback to static catalog so newly added built-in tours never 404 before /admin seed
+  const fallback = getLocalizedExcursions(locale);
+  return fallback.find((item) => item.slug === slug) || null;
 }
 
 export async function getTestimonials(

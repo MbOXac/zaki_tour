@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/types";
+import { clientFeaturesDicts } from "@/lib/i18n/clientFeatures";
 
 export const en: Dictionary = {
   meta: {
@@ -20,11 +21,15 @@ export const en: Dictionary = {
     home: "Home",
     excursions: "Excursions",
     experiences: "Experiences",
+    gallery: "Gallery",
     ourStory: "Our Story",
     contact: "Contact",
     whatsapp: "WhatsApp",
+    gmail: "Gmail",
+    customTrip: "Custom Trip",
     planTrip: "Plan Your Trip",
     languageLabel: "Language",
+    currencyLabel: "Currency",
   },
   hero: {
     eyebrow: "Aït Bougmez · High Atlas · Sahara",
@@ -60,6 +65,7 @@ export const en: Dictionary = {
     itineraryTitle: "How the Journey Unfolds",
     includedTitle: "What’s Included",
     excludedTitle: "Not Included",
+    goodToKnowTitle: "Good to Know",
     relatedTitle: "Other Journeys to Consider",
     durationLabel: "Duration",
     locationLabel: "Region",
@@ -162,8 +168,9 @@ export const en: Dictionary = {
     basedInValue: "Aït Bougmez (High Atlas) & Marrakech, Morocco",
     phoneLabel: "Phone & WhatsApp",
     emailLabel: "Email",
-    instantChatPrompt: "Prefer to message us directly on WhatsApp?",
+    instantChatPrompt: "Prefer to reach us directly on WhatsApp or Gmail?",
     instantChatCta: "Message Us on WhatsApp",
+    instantGmailCta: "Email Us on Gmail",
     selectedExcursionLabel: "Selected Excursion",
     fullNameLabel: "Full Name *",
     fullNamePlaceholder: "e.g. Claire Moreau",
@@ -202,6 +209,7 @@ export const en: Dictionary = {
     exploreHeading: "Pages",
     contactHeading: "Contact",
     whatsappConcierge: "Chat on WhatsApp",
+    gmailConcierge: "Email on Gmail",
     rightsReserved: "All rights reserved.",
     bottomTagline: "Aït Bougmez · High Atlas · Sahara",
   },
@@ -209,4 +217,9 @@ export const en: Dictionary = {
     label: "WhatsApp",
     ariaLabel: "Message Zaki Tours & Adventures on WhatsApp",
   },
+  floatingGmail: {
+    label: "Gmail",
+    ariaLabel: "Email Zaki Tours & Adventures on Gmail",
+  },
+  ...clientFeaturesDicts.en,
 };

@@ -20,25 +20,51 @@ export async function POST(request: NextRequest) {
   try {
     const seedDocs = getSeedExcursionDocs();
     const existingSnap = await db.collection("excursions").get();
-    const existingIds = new Set(existingSnap.docs.map((d) => d.id));
+    const existingMap = new Map(
+      existingSnap.docs.map((d) => [d.id, d.data()])
+    );
+
+    const legacyPlaceholderImages = new Set([
+      "/images/hero-atlas-sahara.jpg",
+      "/images/atlas-hiking.jpg",
+      "/images/zaki-story.jpg",
+      "/images/desert-adventures.jpg",
+      "/images/amazigh-culture.jpg",
+      "/images/multiday-tours.jpg",
+    ]);
 
     let importedCount = 0;
+    let updatedImagesCount = 0;
     const batch = db.batch();
     const now = new Date().toISOString();
 
     for (const doc of seedDocs) {
-      if (!existingIds.has(doc.slug)) {
-        const ref = db.collection("excursions").doc(doc.slug);
+      const existing = existingMap.get(doc.slug);
+      const ref = db.collection("excursions").doc(doc.slug);
+      if (!existing) {
         batch.set(ref, {
           ...doc,
           createdAt: now,
           updatedAt: now,
         });
         importedCount += 1;
+      } else if (
+        typeof existing.image === "string" &&
+        legacyPlaceholderImages.has(existing.image)
+      ) {
+        batch.set(
+          ref,
+          {
+            image: doc.image,
+            updatedAt: now,
+          },
+          { merge: true }
+        );
+        updatedImagesCount += 1;
       }
     }
 
-    if (importedCount > 0) {
+    if (importedCount > 0 || updatedImagesCount > 0) {
       await batch.commit();
       revalidatePath("/", "layout");
     }
@@ -46,6 +72,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       ok: true,
       importedCount,
+      updatedImagesCount,
       totalSeedDocs: seedDocs.length,
     });
   } catch (error) {

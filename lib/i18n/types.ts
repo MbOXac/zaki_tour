@@ -14,11 +14,15 @@ export interface Dictionary {
     home: string;
     excursions: string;
     experiences: string;
+    gallery: string;
     ourStory: string;
     contact: string;
     whatsapp: string;
+    gmail: string;
+    customTrip: string;
     planTrip: string;
     languageLabel: string;
+    currencyLabel: string;
   };
   hero: {
     eyebrow: string;
@@ -51,6 +55,7 @@ export interface Dictionary {
     itineraryTitle: string;
     includedTitle: string;
     excludedTitle: string;
+    goodToKnowTitle: string;
     relatedTitle: string;
     durationLabel: string;
     locationLabel: string;
@@ -107,6 +112,7 @@ export interface Dictionary {
     emailLabel: string;
     instantChatPrompt: string;
     instantChatCta: string;
+    instantGmailCta: string;
     selectedExcursionLabel: string;
     fullNameLabel: string;
     fullNamePlaceholder: string;
@@ -136,11 +142,151 @@ export interface Dictionary {
     exploreHeading: string;
     contactHeading: string;
     whatsappConcierge: string;
+    gmailConcierge: string;
     rightsReserved: string;
     bottomTagline: string;
   };
   floatingWhatsApp: {
     label: string;
     ariaLabel: string;
+  };
+  floatingGmail: {
+    label: string;
+    ariaLabel: string;
+  };
+  currency: ClientFeaturesDictionary["currency"];
+  readiness: ClientFeaturesDictionary["readiness"];
+  customTrip: ClientFeaturesDictionary["customTrip"];
+  bookingPortal: ClientFeaturesDictionary["bookingPortal"];
+  gallery: ClientFeaturesDictionary["gallery"];
+}
+
+export interface ClientFeaturesDictionary {
+  currency: {
+    settledInEur: string;
+  };
+  readiness: {
+    difficultyLabel: string;
+    maxAltitudeLabel: string;
+    bestSeasonsLabel: string;
+    gearButton: string;
+    gearDrawerTitle: string;
+    gearDrawerSubtitle: string;
+    gearProgressLabel: string;
+    copyList: string;
+    copiedList: string;
+    printList: string;
+    resetList: string;
+    close: string;
+    levels: {
+      easy: string;
+      moderate: string;
+      challenging: string;
+      expert: string;
+    };
+    seasons: {
+      spring: string;
+      summer: string;
+      autumn: string;
+      winter: string;
+    };
+  };
+  customTrip: {
+    metaTitle: string;
+    metaDescription: string;
+    bannerEyebrow: string;
+    bannerTitle: string;
+    bannerSubtitle: string;
+    bannerCta: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    stepLabel: string;
+    steps: {
+      regions: string;
+      pace: string;
+      stay: string;
+      details: string;
+    };
+    regionsPrompt: string;
+    durationLabel: string;
+    daysUnit: string;
+    travelMonthLabel: string;
+    travelMonthPlaceholder: string;
+    pacePrompt: string;
+    accommodationPrompt: string;
+    adultsLabel: string;
+    childrenLabel: string;
+    estimateLabel: string;
+    estimateNote: string;
+    nameLabel: string;
+    emailLabel: string;
+    whatsappLabel: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    back: string;
+    next: string;
+    submitIdle: string;
+    submitLoading: string;
+    selectRegionError: string;
+    regions: { id: string; label: string; hint: string }[];
+    paces: { id: string; label: string; description: string }[];
+    accommodations: { id: string; label: string; description: string }[];
+  };
+  bookingPortal: {
+    metaTitle: string;
+    eyebrow: string;
+    unlockTitle: string;
+    unlockSubtitle: string;
+    bookingCodeLabel: string;
+    pinLabel: string;
+    pinPlaceholder: string;
+    unlockButton: string;
+    unlockingButton: string;
+    invalidPinError: string;
+    rateLimitError: string;
+    needHelpPrompt: string;
+    statusLabels: {
+      confirmed: string;
+      in_progress: string;
+      completed: string;
+      cancelled: string;
+    };
+    tripDatesLabel: string;
+    travelersLabel: string;
+    financialTitle: string;
+    totalPriceLabel: string;
+    depositPaidLabel: string;
+    balanceDueLabel: string;
+    paidInFull: string;
+    guideTitle: string;
+    guideLanguagesLabel: string;
+    guideRegionLabel: string;
+    guideWhatsappCta: string;
+    guideFallbackBio: string;
+    itineraryTitle: string;
+    packingTitle: string;
+    packingSubtitle: string;
+    notesTitle: string;
+    printVoucherCta: string;
+    voucherHeaderNote: string;
+    lockPortalCta: string;
+    demoHint: string;
+  };
+  gallery: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    allFilter: string;
+    photoCountLabel: string;
+    closeLightbox: string;
+    previousPhoto: string;
+    nextPhoto: string;
+    viewRelatedExcursion: string;
+    exploreExcursionsCta: string;
+    planTripCta: string;
+    keyboardHint: string;
   };
 }

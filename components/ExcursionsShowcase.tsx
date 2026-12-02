@@ -2,7 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, MapPin, Users } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Compass,
+  MapPin,
+  Mountain,
+  Sun,
+  Users,
+} from "lucide-react";
 import type {
   ExcursionItem,
   ExperienceCategorySlug,
@@ -11,6 +20,7 @@ import type {
 import type { Dictionary, Locale } from "@/lib/i18n";
 import AmazighDivider from "@/components/AmazighDivider";
 import FallbackImage from "@/components/FallbackImage";
+import PriceDisplay from "@/components/PriceDisplay";
 
 interface ExcursionsShowcaseProps {
   locale: Locale;
@@ -131,12 +141,13 @@ export default function ExcursionsShowcase({
                   <span className="block text-[10px] font-medium uppercase tracking-wider text-muted">
                     {dict.excursionsSection.fromLabel}
                   </span>
-                  <span className="font-serif text-xl font-bold leading-none text-forest">
-                    €{item.priceEur}
-                  </span>
-                  <span className="ml-1 text-[11px] text-muted">
-                    {dict.excursionsSection.perGuest}
-                  </span>
+                  <PriceDisplay
+                    amountEur={item.priceEur}
+                    className="font-serif text-xl font-bold leading-none text-forest"
+                    noteClassName="block text-[9px] font-normal text-muted mt-0.5"
+                    settledInEurLabel={dict.currency.settledInEur}
+                    suffix={dict.excursionsSection.perGuest}
+                  />
                 </div>
               </Link>
 
@@ -150,6 +161,29 @@ export default function ExcursionsShowcase({
                     <Users className="h-3.5 w-3.5 text-gold-dark" />
                     {item.groupType}
                   </span>
+                </div>
+
+                {/* Mountain Readiness Badges */}
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-sand bg-sand-soft px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-forest">
+                    <Compass className="h-3 w-3 text-gold-dark" />
+                    {dict.readiness.levels[item.difficultyLevel] || item.difficulty}
+                  </span>
+                  {typeof item.maxAltitudeMeters === "number" &&
+                    item.maxAltitudeMeters > 0 && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-sand bg-sand-soft px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-forest">
+                        <Mountain className="h-3 w-3 text-gold-dark" />
+                        {item.maxAltitudeMeters.toLocaleString("en-US")}m
+                      </span>
+                    )}
+                  {item.bestSeasons.length > 0 && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-sand bg-sand-soft px-2.5 py-0.5 text-[10px] font-medium text-muted">
+                      <Sun className="h-3 w-3 text-gold-dark" />
+                      {item.bestSeasons
+                        .map((s) => dict.readiness.seasons[s])
+                        .join(" · ")}
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="mt-3 font-serif text-2xl font-medium leading-snug text-forest">

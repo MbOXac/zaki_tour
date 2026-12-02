@@ -1,3 +1,5 @@
+import type { DifficultyLevel, SeasonKey } from "@/lib/readiness";
+
 export type InquiryStatus = "new" | "contacted" | "confirmed" | "archived";
 export type BookingStatus =
   | "confirmed"
@@ -53,6 +55,10 @@ export interface AdminExcursion {
   location: string;
   groupType: string;
   difficulty: string;
+  difficultyLevel?: DifficultyLevel;
+  maxAltitudeMeters?: number;
+  bestSeasons?: SeasonKey[];
+  gearChecklist?: string[];
   priceEur: number;
   image: string;
   summary: string;

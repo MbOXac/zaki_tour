@@ -10,7 +10,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const excursionSlugs = getAllExcursionSlugs();
 
-  const staticSubPaths = ["", "/excursions", "/our-story", "/contact"];
+  const staticSubPaths = [
+    "",
+    "/excursions",
+    "/custom-trip",
+    "/gallery",
+    "/our-story",
+    "/contact",
+  ];
   const experienceSubPaths = experienceCategorySlugs.map(
     (cat) => `/experiences/${cat}`
   );

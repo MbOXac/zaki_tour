@@ -8,11 +8,13 @@ import { localeMeta, locales, type Locale } from "@/lib/i18n/config";
 interface LanguageSwitcherProps {
   locale: Locale;
   label: string;
+  variant?: "pill" | "minimal";
 }
 
 export default function LanguageSwitcher({
   locale,
   label,
+  variant = "pill",
 }: LanguageSwitcherProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -52,7 +54,11 @@ export default function LanguageSwitcher({
         onClick={() => setOpen((prev) => !prev)}
         aria-label={label}
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-white/5 px-3 py-1.5 text-xs font-medium tracking-wider text-sand transition hover:border-gold hover:bg-gold/15 hover:text-white"
+        className={
+          variant === "minimal"
+            ? "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-medium tracking-wider text-sand/90 transition hover:bg-white/10 hover:text-gold"
+            : "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gold/35 bg-white/5 px-2.5 py-1.5 text-xs font-medium tracking-wider text-sand transition hover:border-gold hover:bg-gold/15 hover:text-white"
+        }
       >
         <Globe className="h-3.5 w-3.5 text-gold" />
         <span>{localeMeta[locale].shortLabel}</span>
@@ -66,7 +72,7 @@ export default function LanguageSwitcher({
       {open && (
         <div
           role="menu"
-          className="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-gold/30 bg-forest-deep py-1.5 shadow-2xl shadow-black/40 backdrop-blur-md"
+          className="absolute right-0 z-[70] mt-2 w-40 overflow-hidden rounded-xl border border-gold/30 bg-forest-deep py-1.5 shadow-2xl shadow-black/40 backdrop-blur-md"
         >
           {locales.map((code) => {
             const info = localeMeta[code];

@@ -6,7 +6,10 @@ import {
   CheckCircle2,
   Clock,
   Compass,
+  Info,
   MapPin,
+  Mountain,
+  Sun,
   Users,
   XCircle,
 } from "lucide-react";
@@ -27,6 +30,10 @@ import {
 import AmazighDivider from "@/components/AmazighDivider";
 import FallbackImage from "@/components/FallbackImage";
 import InquirySection from "@/components/InquirySection";
+import PriceDisplay from "@/components/PriceDisplay";
+import GearChecklistDrawer from "@/components/GearChecklistDrawer";
+import { getDefaultGearChecklist } from "@/lib/readiness";
+import { getExcursionCoverCaption } from "@/data/gallery";
 
 export const revalidate = 300;
 
@@ -82,6 +89,7 @@ export default async function ExcursionDetailPage({
 
   const dict = getDictionary(locale);
   const pillars = getExperiencePillars(locale);
+  const coverCaption = getExcursionCoverCaption(excursion.slug, locale);
   const related = allExcursions
     .filter((item) => item.slug !== excursion.slug)
     .slice(0, 3);
@@ -142,6 +150,43 @@ export default async function ExcursionDetailPage({
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand/90 sm:text-lg">
               {excursion.summary}
             </p>
+
+            {/* Mountain Readiness Badges & Gear Drawer Trigger */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-forest-deep/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold">
+                <Compass className="h-3.5 w-3.5" />
+                {dict.readiness.difficultyLabel}:{" "}
+                {dict.readiness.levels[excursion.difficultyLevel] ||
+                  excursion.difficulty}
+              </span>
+              {typeof excursion.maxAltitudeMeters === "number" &&
+                excursion.maxAltitudeMeters > 0 && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-forest-deep/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-sand">
+                    <Mountain className="h-3.5 w-3.5 text-gold" />
+                    {dict.readiness.maxAltitudeLabel}:{" "}
+                    {excursion.maxAltitudeMeters.toLocaleString("en-US")}m
+                  </span>
+                )}
+              {excursion.bestSeasons.length > 0 && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-forest-deep/70 px-3.5 py-1.5 text-xs font-medium text-sand/90">
+                  <Sun className="h-3.5 w-3.5 text-gold" />
+                  {dict.readiness.bestSeasonsLabel}:{" "}
+                  {excursion.bestSeasons
+                    .map((s) => dict.readiness.seasons[s])
+                    .join(" · ")}
+                </span>
+              )}
+              <GearChecklistDrawer
+                storageKey={excursion.slug}
+                tripTitle={excursion.title}
+                items={
+                  excursion.gearChecklist && excursion.gearChecklist.length > 0
+                    ? excursion.gearChecklist
+                    : getDefaultGearChecklist(excursion.category, locale)
+                }
+                dict={dict}
+              />
+            </div>
           </div>
 
           {/* Quick Facts Strip */}
@@ -179,19 +224,23 @@ export default async function ExcursionDetailPage({
                 {dict.excursionsSection.difficultyLabel}
               </p>
               <p className="mt-1.5 text-sm font-medium text-white">
-                {excursion.difficulty}
+                {dict.readiness.levels[excursion.difficultyLevel] ||
+                  excursion.difficulty}
               </p>
             </div>
             <div className="col-span-2 border-t border-gold/20 pt-3 sm:col-span-1 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
                 {dict.excursionsSection.fromLabel}
               </p>
-              <p className="mt-1 font-serif text-2xl font-bold text-white">
-                €{excursion.priceEur}{" "}
-                <span className="font-sans text-xs font-normal text-sand/75">
-                  {dict.excursionsSection.perGuest}
-                </span>
-              </p>
+              <div className="mt-1">
+                <PriceDisplay
+                  amountEur={excursion.priceEur}
+                  className="font-serif text-2xl font-bold text-white"
+                  noteClassName="block text-[10px] font-normal text-sand/70 mt-0.5"
+                  settledInEurLabel={dict.currency.settledInEur}
+                  suffix={dict.excursionsSection.perGuest}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -247,17 +296,22 @@ export default async function ExcursionDetailPage({
 
             {/* Right Framed Photo & Included/Excluded */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl border border-sand bg-sand-soft p-3">
+              <figure className="rounded-3xl border border-sand bg-sand-soft p-3">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                   <FallbackImage
                     src={excursion.image}
-                    alt={excursion.title}
+                    alt={coverCaption || excursion.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
                   />
                 </div>
-              </div>
+                {coverCaption && (
+                  <figcaption className="px-2 pt-2.5 pb-1 text-xs leading-relaxed text-muted">
+                    {coverCaption}
+                  </figcaption>
+                )}
+              </figure>
 
               <div className="rounded-2xl border border-sand bg-sand-soft/60 p-6">
                 <h3 className="font-serif text-2xl font-medium text-forest">
@@ -290,6 +344,26 @@ export default async function ExcursionDetailPage({
                   ))}
                 </ul>
               </div>
+
+              {excursion.goodToKnow && excursion.goodToKnow.length > 0 && (
+                <div className="rounded-2xl border border-gold/40 bg-forest/5 p-6">
+                  <h3 className="flex items-center gap-2 font-serif text-2xl font-medium text-forest">
+                    <Info className="h-5 w-5 text-gold-dark" />
+                    {dict.excursionsSection.goodToKnowTitle}
+                  </h3>
+                  <ul className="mt-4 space-y-2.5">
+                    {excursion.goodToKnow.map((note) => (
+                      <li
+                        key={note}
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-forest/90"
+                      >
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
+                        <span>{note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -8,11 +8,14 @@ import {
   CalendarCheck,
   Check,
   Compass,
+  Copy,
   Database,
   Download,
   ExternalLink,
+  Images,
   Inbox,
   LayoutDashboard,
+  Link2,
   LogOut,
   Menu,
   MessageCircle,
@@ -28,11 +31,18 @@ import {
 import { getWhatsAppUrl } from "@/data/siteConfig";
 import { exportToExcelCsv } from "@/lib/exportExcel";
 import {
+  VALID_DIFFICULTY_LEVELS,
+  VALID_SEASONS,
+  type DifficultyLevel,
+  type SeasonKey,
+} from "@/lib/readiness";
+import {
   getFirebaseClientAuth,
   isFirebaseClientConfigured,
 } from "@/lib/firebaseClient";
 import AdminLogin from "@/components/admin/AdminLogin";
 import ImageUploader from "@/components/admin/ImageUploader";
+import AdminGalleryPanel from "@/components/admin/AdminGalleryPanel";
 import type {
   AdminBooking,
   AdminExcursion,
@@ -57,6 +67,7 @@ type AdminTab =
   | "inquiries"
   | "bookings"
   | "excursions"
+  | "gallery"
   | "team"
   | "expenses"
   | "testimonials";
@@ -147,6 +158,10 @@ export default function AdminDashboard() {
     location: "High Atlas, Morocco",
     groupType: "Private",
     difficulty: "Moderate",
+    difficultyLevel: "moderate" as DifficultyLevel,
+    maxAltitudeMeters: "",
+    bestSeasons: ["spring", "summer", "autumn"] as SeasonKey[],
+    gearChecklist: "",
     priceEur: "75",
     image: "/images/atlas-hiking.jpg",
     summary: "",
@@ -442,6 +457,10 @@ export default function AdminDashboard() {
       location: "High Atlas, Morocco",
       groupType: "Private",
       difficulty: "Moderate",
+      difficultyLevel: "moderate",
+      maxAltitudeMeters: "",
+      bestSeasons: ["spring", "summer", "autumn"],
+      gearChecklist: "",
       priceEur: "75",
       image: "/images/atlas-hiking.jpg",
       summary: "",
@@ -460,6 +479,15 @@ export default function AdminDashboard() {
       location: exc.location,
       groupType: exc.groupType || "Private",
       difficulty: exc.difficulty || "Moderate",
+      difficultyLevel: exc.difficultyLevel || "moderate",
+      maxAltitudeMeters: exc.maxAltitudeMeters
+        ? String(exc.maxAltitudeMeters)
+        : "",
+      bestSeasons:
+        exc.bestSeasons && exc.bestSeasons.length > 0
+          ? exc.bestSeasons
+          : ["spring", "summer", "autumn"],
+      gearChecklist: (exc.gearChecklist || []).join("\n"),
       priceEur: String(exc.priceEur ?? 0),
       image: exc.image || "/images/atlas-hiking.jpg",
       summary: exc.summary || "",
@@ -470,15 +498,55 @@ export default function AdminDashboard() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function toggleDraftSeason(season: SeasonKey) {
+    setExcursionDraft((d) => {
+      const exists = d.bestSeasons.includes(season);
+      const next = exists
+        ? d.bestSeasons.filter((s) => s !== season)
+        : [...d.bestSeasons, season];
+      return {
+        ...d,
+        bestSeasons: next.length > 0 ? next : [season],
+      };
+    });
+  }
+
+  async function copyBookingPortalLink(booking: AdminBooking) {
+    const origin =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://zakitours.com";
+    const url = `${origin}/en/booking/${encodeURIComponent(booking.code)}`;
+    const text = booking.pin
+      ? `Your Zaki Tours Trip Portal: ${url}\nBooking Code: ${booking.code} | PIN: ${booking.pin}`
+      : `Your Zaki Tours Trip Portal: ${url}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showNotice(`Copied portal link & PIN for ${booking.code}.`);
+    } catch {
+      showNotice(`Portal URL: ${url}`);
+    }
+  }
+
   async function handleCreateExcursion(e: FormEvent) {
     e.preventDefault();
     const catObj =
       CATEGORY_OPTIONS.find((c) => c.slug === excursionDraft.category) ||
       CATEGORY_OPTIONS[0];
+    const parsedAlt = Number(excursionDraft.maxAltitudeMeters);
     const payload = {
       ...excursionDraft,
       categoryLabel: catObj.label,
       priceEur: Number(excursionDraft.priceEur) || 0,
+      maxAltitudeMeters:
+        Number.isFinite(parsedAlt) && parsedAlt > 0
+          ? Math.round(parsedAlt)
+          : undefined,
+      bestSeasons: excursionDraft.bestSeasons,
+      gearChecklist: excursionDraft.gearChecklist
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean),
       highlights: excursionDraft.highlights
         .split("\n")
         .map((s) => s.trim())
@@ -534,6 +602,10 @@ export default function AdminDashboard() {
         location: payload.location,
         groupType: payload.groupType,
         difficulty: payload.difficulty,
+        difficultyLevel: payload.difficultyLevel,
+        maxAltitudeMeters: payload.maxAltitudeMeters,
+        bestSeasons: payload.bestSeasons,
+        gearChecklist: payload.gearChecklist,
         priceEur: payload.priceEur,
         image: payload.image,
         summary: payload.summary,
@@ -852,6 +924,7 @@ export default function AdminDashboard() {
     },
     { id: "bookings", label: "Bookings & Trips", icon: CalendarCheck },
     { id: "excursions", label: "Excursions Catalog", icon: Compass },
+    { id: "gallery", label: "Photo Gallery", icon: Images },
     { id: "team", label: "Guides & Drivers", icon: Users },
     { id: "expenses", label: "Trip Expenses", icon: Receipt },
     { id: "testimonials", label: "Guest Reviews", icon: Star },
@@ -1518,6 +1591,25 @@ export default function AdminDashboard() {
                             {b.pin && (
                               <p className="text-xs text-muted">PIN: {b.pin}</p>
                             )}
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => copyBookingPortalLink(b)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-gold/50 bg-sand-soft px-2.5 py-1 text-[11px] font-semibold text-forest transition hover:bg-forest hover:text-gold"
+                                title="Copy Client Portal Link & PIN"
+                              >
+                                <Copy className="h-3 w-3" />
+                                Copy Portal Link
+                              </button>
+                              <Link
+                                href={`/en/booking/${encodeURIComponent(b.code)}`}
+                                target="_blank"
+                                className="inline-flex items-center gap-1 rounded-lg border border-sand px-2 py-1 text-[11px] font-medium text-muted transition hover:border-forest hover:text-forest"
+                                title="Open Client Portal"
+                              >
+                                <Link2 className="h-3 w-3" />
+                              </Link>
+                            </div>
                           </td>
                           <td className="px-5 py-4 align-top">
                             <p className="font-semibold text-forest">
@@ -1676,17 +1768,71 @@ export default function AdminDashboard() {
                       }
                       className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
                     />
+                    <select
+                      aria-label="Difficulty Level"
+                      value={excursionDraft.difficultyLevel}
+                      onChange={(e) => {
+                        const lvl = e.target.value as DifficultyLevel;
+                        const labelMap: Record<DifficultyLevel, string> = {
+                          easy: "Easy",
+                          moderate: "Moderate",
+                          challenging: "Challenging",
+                          expert: "Expert",
+                        };
+                        setExcursionDraft((d) => ({
+                          ...d,
+                          difficultyLevel: lvl,
+                          difficulty: labelMap[lvl],
+                        }));
+                      }}
+                      className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
+                    >
+                      {VALID_DIFFICULTY_LEVELS.map((lvl) => (
+                        <option key={lvl} value={lvl}>
+                          Difficulty: {lvl.charAt(0).toUpperCase() + lvl.slice(1)}
+                        </option>
+                      ))}
+                    </select>
                     <input
-                      placeholder="Level (Easy / Moderate / Challenging)"
-                      value={excursionDraft.difficulty}
+                      type="number"
+                      min="0"
+                      max="4500"
+                      placeholder="Max Altitude in meters (e.g. 4068)"
+                      value={excursionDraft.maxAltitudeMeters}
                       onChange={(e) =>
                         setExcursionDraft((d) => ({
                           ...d,
-                          difficulty: e.target.value,
+                          maxAltitudeMeters: e.target.value,
                         }))
                       }
                       className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
                     />
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-forest">
+                      Best Seasons
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {VALID_SEASONS.map((season) => {
+                        const active =
+                          excursionDraft.bestSeasons.includes(season);
+                        return (
+                          <button
+                            key={season}
+                            type="button"
+                            onClick={() => toggleDraftSeason(season)}
+                            className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
+                              active
+                                ? "border-forest bg-forest text-gold"
+                                : "border-sand bg-sand-soft/40 text-forest hover:border-gold"
+                            }`}
+                          >
+                            {season}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   <div>
@@ -1722,6 +1868,19 @@ export default function AdminDashboard() {
                       setExcursionDraft((d) => ({
                         ...d,
                         highlights: e.target.value,
+                      }))
+                    }
+                    className="w-full rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
+                  />
+
+                  <textarea
+                    rows={3}
+                    placeholder="Recommended Packing & Gear Checklist (one item per line — leave blank for smart Atlas/Sahara defaults)"
+                    value={excursionDraft.gearChecklist}
+                    onChange={(e) =>
+                      setExcursionDraft((d) => ({
+                        ...d,
+                        gearChecklist: e.target.value,
                       }))
                     }
                     className="w-full rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
@@ -2186,6 +2345,14 @@ export default function AdminDashboard() {
                 ))}
               </div>
             </div>
+          )}
+
+          {activeTab === "gallery" && (
+            <AdminGalleryPanel
+              demoMode={demoMode}
+              getAuthToken={getAuthToken}
+              showNotice={showNotice}
+            />
           )}
         </main>
       </div>

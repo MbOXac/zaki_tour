@@ -13,6 +13,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import LocaleHtmlSync from "@/components/LocaleHtmlSync";
+import { CurrencyProvider } from "@/context/CurrencyContext";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -48,16 +49,18 @@ export default async function LocaleLayout({
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col">
-      <LocaleHtmlSync locale={locale} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(agencySchema) }}
-      />
-      <Navbar locale={locale} dict={dict} />
-      <main className="flex-1">{children}</main>
-      <Footer locale={locale} dict={dict} pillars={pillars} />
-      <FloatingWhatsApp dict={dict} />
-    </div>
+    <CurrencyProvider>
+      <div className="relative flex min-h-screen flex-col">
+        <LocaleHtmlSync locale={locale} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(agencySchema) }}
+        />
+        <Navbar locale={locale} dict={dict} />
+        <main className="flex-1">{children}</main>
+        <Footer locale={locale} dict={dict} pillars={pillars} />
+        <FloatingWhatsApp dict={dict} />
+      </div>
+    </CurrencyProvider>
   );
 }

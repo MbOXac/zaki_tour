@@ -1,6 +1,10 @@
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, requireDb } from "@/lib/adminAuth";
+import {
+  normalizeDifficultyLevel,
+  normalizeSeasons,
+} from "@/lib/readiness";
 
 function revalidatePublicCatalog() {
   // Revalidate entire localized site tree (home, /excursions, /experiences/*, /excursions/*)
@@ -49,6 +53,18 @@ export async function GET(request: NextRequest) {
           location: toAdminString(d.location, "High Atlas, Morocco"),
           groupType: toAdminString(d.groupType, "Private"),
           difficulty: toAdminString(d.difficulty, "Moderate"),
+          difficultyLevel: normalizeDifficultyLevel(
+            d.difficultyLevel ?? toAdminString(d.difficulty, "Moderate")
+          ),
+          maxAltitudeMeters:
+            typeof d.maxAltitudeMeters === "number" && d.maxAltitudeMeters > 0
+              ? Math.round(d.maxAltitudeMeters)
+              : undefined,
+          bestSeasons: normalizeSeasons(
+            d.bestSeasons,
+            String(d.category || "atlas-hiking")
+          ),
+          gearChecklist: toAdminStringArray(d.gearChecklist),
           priceEur: Number(d.priceEur || 0),
           image: String(d.image || "/images/atlas-hiking.jpg"),
           summary: toAdminString(d.summary, ""),
@@ -107,6 +123,23 @@ export async function POST(request: NextRequest) {
       location: String(body.location || "High Atlas, Morocco").trim(),
       groupType: String(body.groupType || "Private").trim(),
       difficulty: String(body.difficulty || "Moderate").trim(),
+      difficultyLevel: normalizeDifficultyLevel(
+        body.difficultyLevel ?? body.difficulty
+      ),
+      maxAltitudeMeters:
+        Number(body.maxAltitudeMeters) > 0
+          ? Math.round(Number(body.maxAltitudeMeters))
+          : null,
+      bestSeasons: normalizeSeasons(
+        body.bestSeasons,
+        String(body.category || "atlas-hiking")
+      ),
+      gearChecklist: Array.isArray(body.gearChecklist)
+        ? body.gearChecklist.map(String).filter(Boolean)
+        : String(body.gearChecklist || "")
+            .split("\n")
+            .map((s) => s.trim())
+            .filter(Boolean),
       priceEur: Math.max(0, Number(body.priceEur || 0)),
       image: String(body.image || "/images/atlas-hiking.jpg").trim(),
       summary: String(body.summary || "").trim(),
@@ -181,6 +214,20 @@ export async function PATCH(request: NextRequest) {
     if (typeof body.featured === "boolean") update.featured = body.featured;
     if (Array.isArray(body.highlights)) {
       update.highlights = body.highlights.map(String).filter(Boolean);
+    }
+    if (typeof body.difficultyLevel === "string") {
+      update.difficultyLevel = normalizeDifficultyLevel(body.difficultyLevel);
+    }
+    if (body.maxAltitudeMeters !== undefined) {
+      const parsedAlt = Number(body.maxAltitudeMeters);
+      update.maxAltitudeMeters =
+        Number.isFinite(parsedAlt) && parsedAlt > 0 ? Math.round(parsedAlt) : null;
+    }
+    if (Array.isArray(body.bestSeasons)) {
+      update.bestSeasons = normalizeSeasons(body.bestSeasons);
+    }
+    if (Array.isArray(body.gearChecklist)) {
+      update.gearChecklist = body.gearChecklist.map(String).filter(Boolean);
     }
 
     await db.collection("excursions").doc(id).set(update, { merge: true });
