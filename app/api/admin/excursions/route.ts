@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
+import { getAllExcursionSlugs } from "@/data/excursions";
 import { requireAdmin, requireDb } from "@/lib/adminAuth";
 import {
   normalizeDifficultyLevel,
@@ -41,6 +42,7 @@ export async function GET(request: NextRequest) {
   try {
     const snap = await db.collection("excursions").get();
     const items = snap.docs
+      .filter((doc) => doc.data().deleted !== true)
       .map((doc) => {
         const d = doc.data();
         return {
@@ -257,7 +259,20 @@ export async function DELETE(request: NextRequest) {
   }
 
   try {
-    await db.collection("excursions").doc(id).delete();
+    const builtInSlugs = new Set(getAllExcursionSlugs());
+    if (builtInSlugs.has(id)) {
+      await db.collection("excursions").doc(id).set(
+        {
+          slug: id,
+          active: false,
+          deleted: true,
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      );
+    } else {
+      await db.collection("excursions").doc(id).delete();
+    }
     revalidatePublicCatalog();
     return NextResponse.json({ ok: true });
   } catch (error) {

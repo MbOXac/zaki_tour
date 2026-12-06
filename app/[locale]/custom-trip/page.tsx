@@ -49,12 +49,11 @@ export default async function CustomTripPage({
         eyebrow={dict.customTrip.eyebrow}
         title={dict.customTrip.title}
         subtitle={dict.customTrip.subtitle}
-        image="/images/hero-atlas-sahara.jpg"
-        imageAlt={dict.customTrip.title}
+        reel="multiday"
       />
-      <section className="bg-sand-soft/50 py-16 sm:py-24">
+      <section className="bg-sand-soft/50 py-10 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <CustomTripBuilder dict={dict} />
+          <CustomTripBuilder locale={locale} dict={dict} />
         </div>
       </section>
     </>

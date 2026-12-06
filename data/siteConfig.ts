@@ -36,6 +36,24 @@ export function getWhatsAppUrl(message?: string): string {
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 
+/**
+ * Builds a direct WhatsApp link to a client's phone number (used in /admin)
+ * supporting international prefixes (+33, 0049, +212...) and 10-digit Moroccan 06/07 numbers.
+ */
+export function getDirectWhatsAppUrl(
+  rawPhone: string,
+  message?: string
+): string {
+  let digits = rawPhone.replace(/\D/g, "");
+  if (digits.startsWith("00")) {
+    digits = digits.slice(2);
+  } else if ((digits.startsWith("06") || digits.startsWith("07")) && digits.length === 10) {
+    digits = `212${digits.slice(1)}`;
+  }
+  const base = `https://wa.me/${digits}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
 export function getGmailUrl(subject?: string, body?: string): string {
   const to = siteConfig.email;
   const su = subject || "Trip Inquiry — Zaki Tours & Adventures";

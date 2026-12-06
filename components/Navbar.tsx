@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Mail, Menu, MessageCircle, X } from "lucide-react";
 import { getGmailUrl, getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { getGrowthDict } from "@/lib/i18n/growthFeatures";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import CurrencySwitcher from "@/components/CurrencySwitcher";
 
@@ -29,11 +30,14 @@ export default function Navbar({ locale, dict }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const blogNavLabel = getGrowthDict(locale).blog.navLabel;
+
   const navItems = [
     { label: dict.nav.home, href: `/${locale}` },
     { label: dict.nav.excursions, href: `/${locale}/excursions` },
     { label: dict.nav.customTrip, href: `/${locale}/custom-trip` },
     { label: dict.nav.gallery, href: `/${locale}/gallery` },
+    { label: blogNavLabel, href: `/${locale}/blog` },
     { label: dict.nav.ourStory, href: `/${locale}/our-story` },
     { label: dict.nav.contact, href: `/${locale}/contact` },
   ];

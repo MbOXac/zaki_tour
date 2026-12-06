@@ -71,6 +71,7 @@ export const zh: Dictionary = {
     locationLabel: "地区",
     groupLabel: "出行方式",
     difficultyLabel: "强度",
+    overnightLabel: "住宿方式",
     bookThisTour: "咨询或定制此行程",
     bookThisTourSub:
       "告诉我们您的出行日期与同行人数，我们的家族团队将亲自为您回复档期与透明报价。",

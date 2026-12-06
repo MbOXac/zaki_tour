@@ -1,7 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getWhatsAppUrl } from "@/data/siteConfig";
 import { getAdminDb } from "@/lib/firebaseAdmin";
-import { sendInquiryNotification, type CustomTripSpec } from "@/lib/mailer";
+import { getSiteUrl } from "@/lib/i18n/config";
+import { generateCustomTripPdf } from "@/lib/customTripPdf";
+import {
+  sendInquiryNotification,
+  sendTravelerProposalEmail,
+  type ContactPreference,
+  type CustomTripSpec,
+} from "@/lib/mailer";
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
@@ -69,6 +76,13 @@ export async function POST(request: NextRequest) {
     const preferredDate = String(body.preferredDate || "").trim();
     const travelers = Math.min(50, Math.max(1, Number(body.travelers || 2)));
     const message = String(body.message || "").trim();
+    const rawContactPref = String(body.preferredContactMethod || "").trim();
+    const preferredContactMethod: ContactPreference | undefined =
+      rawContactPref === "email" ||
+      rawContactPref === "whatsapp" ||
+      rawContactPref === "both"
+        ? rawContactPref
+        : undefined;
 
     if (fullName.length < 2) {
       return NextResponse.json(
@@ -78,9 +92,25 @@ export async function POST(request: NextRequest) {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    const needsEmail = preferredContactMethod !== "whatsapp";
+    if (needsEmail && !emailRegex.test(email)) {
       return NextResponse.json(
         { error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+    if (email && !emailRegex.test(email)) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    const needsPhone =
+      preferredContactMethod === "whatsapp" || preferredContactMethod === "both";
+    if (needsPhone && phone.replace(/\D/g, "").length < 6) {
+      return NextResponse.json(
+        { error: "Please enter a valid WhatsApp / phone number." },
         { status: 400 }
       );
     }
@@ -92,14 +122,24 @@ export async function POST(request: NextRequest) {
         ? raw.regions.map(String).filter(Boolean).slice(0, 10)
         : [];
       if (regions.length > 0) {
+        const dietaryNotes = String(raw.dietaryNotes || "").trim();
+        const specialNotes = String(raw.specialNotes || "").trim();
+        const durationAdvisory = String(raw.durationAdvisory || "").trim();
+        const dateFlexibility = String(raw.dateFlexibility || "").trim();
         customTripSpec = {
+          startEndHub: String(raw.startEndHub || "Marrakech").trim(),
           regions,
           durationDays: Math.min(30, Math.max(1, Number(raw.durationDays || 4))),
           travelMonth: String(raw.travelMonth || preferredDate || "Flexible").trim(),
-          pace: String(raw.pace || "moderate").trim(),
-          accommodation: String(raw.accommodation || "mixed-comfort").trim(),
+          ...(dateFlexibility ? { dateFlexibility } : {}),
+          pace: String(raw.pace || "relaxed-valley").trim(),
+          accommodation: String(raw.accommodation || "mixed").trim(),
           adults: Math.min(30, Math.max(1, Number(raw.adults || travelers))),
           children: Math.min(20, Math.max(0, Number(raw.children || 0))),
+          ...(dietaryNotes ? { dietaryNotes } : {}),
+          ...(specialNotes ? { specialNotes } : {}),
+          ...(durationAdvisory ? { durationAdvisory } : {}),
+          ...(preferredContactMethod ? { preferredContactMethod } : {}),
           estimatedMinEur: Math.max(0, Number(raw.estimatedMinEur || 0)),
           estimatedMaxEur: Math.max(0, Number(raw.estimatedMaxEur || 0)),
         };
@@ -107,6 +147,7 @@ export async function POST(request: NextRequest) {
     }
 
     const reference = generateReference();
+    const createdAt = new Date().toISOString();
     const inquiryDoc = {
       reference,
       fullName,
@@ -119,8 +160,9 @@ export async function POST(request: NextRequest) {
       message,
       status: "new",
       source: customTripSpec ? "custom-trip-builder" : "landing-page",
+      ...(preferredContactMethod ? { preferredContactMethod } : {}),
       ...(customTripSpec ? { customTripSpec } : {}),
-      createdAt: new Date().toISOString(),
+      createdAt,
     };
 
     let persisted = false;
@@ -130,7 +172,38 @@ export async function POST(request: NextRequest) {
       persisted = true;
     }
 
+    // Generate branded Custom Trip PDF when customTripSpec is present
+    let pdfBuffer: Buffer | undefined;
+    let pdfBase64: string | undefined;
+    let pdfUrl: string | undefined;
+    const pdfFilename = `Zaki-Tours-Custom-Trip-${reference}.pdf`;
+
+    if (customTripSpec) {
+      try {
+        const pdfBytes = await generateCustomTripPdf({
+          reference,
+          fullName,
+          email,
+          phone,
+          preferredContactMethod: preferredContactMethod || "both",
+          preferredDate,
+          message,
+          createdAt,
+          customTripSpec,
+        });
+        pdfBuffer = Buffer.from(pdfBytes);
+        pdfBase64 = pdfBuffer.toString("base64");
+        const origin = request.nextUrl.origin || getSiteUrl();
+        if (persisted) {
+          pdfUrl = `${origin}/api/custom-trip/pdf?ref=${encodeURIComponent(reference)}`;
+        }
+      } catch (pdfError) {
+        console.warn("[api/inquiry] Custom Trip PDF generation failed:", pdfError);
+      }
+    }
+
     let emailed = false;
+    let travelerEmailed = false;
     try {
       emailed = await sendInquiryNotification({
         reference,
@@ -142,24 +215,62 @@ export async function POST(request: NextRequest) {
         travelers,
         preferredDate,
         message,
+        preferredContactMethod,
         customTripSpec,
+        pdfBuffer,
+        pdfFilename,
       });
+
+      if (
+        pdfBuffer &&
+        email &&
+        (preferredContactMethod === "email" || preferredContactMethod === "both")
+      ) {
+        travelerEmailed = await sendTravelerProposalEmail({
+          reference,
+          fullName,
+          email,
+          phone,
+          category,
+          excursionTitle: excursionTitle || undefined,
+          travelers,
+          preferredDate,
+          message,
+          preferredContactMethod,
+          customTripSpec,
+          pdfBuffer,
+          pdfFilename,
+          pdfUrl,
+        });
+      }
     } catch (mailError) {
       console.warn("[api/inquiry] Email notification skipped:", mailError);
     }
 
     const whatsappMessage = customTripSpec
-      ? `Salam Zaki Tours! Custom Trip Ref ${reference} — ${fullName}. Regions: ${customTripSpec.regions.join(
-          ", "
-        )} | ${customTripSpec.durationDays} days | Pace: ${
-          customTripSpec.pace
-        } | Stay: ${customTripSpec.accommodation} | Group: ${
-          customTripSpec.adults
-        } adults${
-          customTripSpec.children > 0 ? `, ${customTripSpec.children} children` : ""
-        } | Dates: ${preferredDate || "Flexible"} | Est: €${Math.round(
-          customTripSpec.estimatedMinEur
-        )}–€${Math.round(customTripSpec.estimatedMaxEur)}.`
+      ? [
+          `Salam Zaki Tours! Custom Trip Ref ${reference} — ${fullName}.`,
+          `Hub: ${customTripSpec.startEndHub || "Marrakech"}`,
+          `Zones: ${customTripSpec.regions.join(", ")}`,
+          `Duration: ${customTripSpec.durationDays} days`,
+          `Timing: ${preferredDate || customTripSpec.travelMonth || "Flexible"}`,
+          `Pace: ${customTripSpec.pace}`,
+          `Stay: ${customTripSpec.accommodation}`,
+          `Group: ${customTripSpec.adults} adults${
+            customTripSpec.children > 0
+              ? `, ${customTripSpec.children} children`
+              : ""
+          }`,
+          customTripSpec.dietaryNotes
+            ? `Dietary: ${customTripSpec.dietaryNotes}`
+            : "",
+          `Preliminary Est: €${Math.round(
+            customTripSpec.estimatedMinEur
+          )}–€${Math.round(customTripSpec.estimatedMaxEur)} EUR`,
+          pdfUrl ? `PDF Proposal: ${pdfUrl}` : "",
+        ]
+          .filter(Boolean)
+          .join(" | ")
       : `Salam Zaki Tours! My inquiry ref is ${reference}. Name: ${fullName}, Interest: ${
           excursionTitle || category
         }, Travelers: ${travelers}, Date: ${preferredDate || "Flexible"}.`;
@@ -172,6 +283,11 @@ export async function POST(request: NextRequest) {
         reference,
         persisted,
         emailed,
+        travelerEmailed,
+        preferredContactMethod: preferredContactMethod || "both",
+        pdfUrl: pdfUrl || null,
+        pdfFilename: pdfBuffer ? pdfFilename : null,
+        pdfBase64: pdfBase64 || null,
         whatsappUrl,
       },
       { status: 201 }

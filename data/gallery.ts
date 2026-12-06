@@ -134,6 +134,27 @@ export const excursionCoverCaptions: Record<string, LocalizedText> = {
     es: "Amplias crestas del Alto Atlas, valles escarpados de montaña y pistas abiertas de altura bajo un cielo marroquí despejado.",
     zh: "晴朗摩洛哥天空下延绵不绝的高阿特拉斯山脊、险峻高山峡谷与开阔山地小径。",
   },
+  "mgoun-7-day-trek": {
+    en: "Towering High Atlas summit slopes rising cleanly above terraced ridges and juniper-dotted foothills under a clear blue sky.",
+    fr: "Sommets majestueux du Haut Atlas s'élevant au-dessus des crêtes stratifiées et des contreforts boisés sous un ciel bleu limpide.",
+    de: "Mächtige Gipfelhänge des Hohen Atlas über geschichteten Berggraten und grünen Ausläufern unter klarem blauem Himmel.",
+    es: "Imponentes laderas de cumbre del Alto Atlas elevándose sobre crestas rocosas y colinas boscosas bajo un cielo azul despejado.",
+    zh: "澄澈蓝天下，巍峨的高阿特拉斯山主峰山坡矗立在层叠岩脊与绿意点缀的山麓之上。",
+  },
+  "ait-bougmez-valley-discovery": {
+    en: "Soft golden light across a High Atlas massif framed by lush valley poplar and walnut foliage in Aït Bougmez.",
+    fr: "Lumière dorée sur un massif du Haut Atlas encadré par le feuillage verdoyant des peupliers et noyers d'Aït Bougmez.",
+    de: "Sanftes goldenes Licht auf einem Gipfel des Hohen Atlas, eingerahmt von üppigen Pappeln und Walnussbäumen in Aït Bougmez.",
+    es: "Suave luz dorada sobre un macizo del Alto Atlas enmarcado por frondosos álamos y nogales en el valle de Aït Bougmez.",
+    zh: "柔和的金色余晖洒在高阿特拉斯山峰上，近处是艾特布格梅兹山谷郁郁葱葱的白杨与核桃树林。",
+  },
+  "draa-valley-dunes-oasis": {
+    en: "A local guide and loaded camel caravan crossing sunlit golden Sahara dunes dotted with green desert shrubs and distant oasis palms.",
+    fr: "Un guide local et une caravane de dromadaires chargés traversant les dunes dorées du Sahara parsemées d'arbustes désertiques et de palmiers d'oasis.",
+    de: "Ein lokaler Guide und eine beladene Kamelkarawane auf sonnenbeschienenen goldenen Sahara-Dünen mit Wüstensträuchern und fernen Oasenpalmen.",
+    es: "Un guía local y una caravana de dromedarios cargados cruzando dunas doradas del Sáhara salpicadas de arbustos del desierto y palmeras de oasis al fondo.",
+    zh: "当地向导与驮运装备的骆驼商队穿越阳光照耀的金色撒哈拉沙丘，沙间点缀着翠绿耐旱灌木与远处绿洲棕榈。",
+  },
 };
 
 const rawGalleryItems: RawGalleryItem[] = [

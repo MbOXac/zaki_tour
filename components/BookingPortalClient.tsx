@@ -15,13 +15,17 @@ import {
   MapPin,
   MessageCircle,
   Printer,
+  Send,
   ShieldCheck,
+  Star,
   Users,
   Wallet,
 } from "lucide-react";
 import { getGmailUrl, getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { getGrowthDict } from "@/lib/i18n/growthFeatures";
 import type { PortalBookingData } from "@/lib/bookingSession";
+import HeroCinematicLoop from "@/components/HeroCinematicLoop";
 import PriceDisplay from "@/components/PriceDisplay";
 
 interface BookingPortalClientProps {
@@ -55,6 +59,7 @@ export default function BookingPortalClient({
   isDemoEnvironment,
 }: BookingPortalClientProps) {
   const t = dict.bookingPortal;
+  const rt = getGrowthDict(locale).reviews;
 
   const [booking, setBooking] = useState<PortalBookingData | null>(
     initialBooking
@@ -63,6 +68,12 @@ export default function BookingPortalClient({
   const [verifying, setVerifying] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [checkedGear, setCheckedGear] = useState<Record<number, boolean>>({});
+  const [reviewRating, setReviewRating] = useState<number>(5);
+  const [reviewCountry, setReviewCountry] = useState("");
+  const [reviewQuote, setReviewQuote] = useState("");
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewSent, setReviewSent] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
 
   const storageKey = `zaki_booking_pack_${code.toUpperCase()}`;
 
@@ -132,11 +143,42 @@ export default function BookingPortalClient({
     setBooking(null);
   };
 
+  const handleReviewSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!booking) return;
+    setReviewError(null);
+    setReviewSubmitting(true);
+    try {
+      const res = await fetch("/api/booking/review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code: booking.code,
+          rating: reviewRating,
+          country: reviewCountry,
+          quote: reviewQuote,
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || rt.errorFallback);
+      }
+      setReviewSent(true);
+      setReviewQuote("");
+    } catch (err) {
+      setReviewError(err instanceof Error ? err.message : rt.errorFallback);
+    } finally {
+      setReviewSubmitting(false);
+    }
+  };
+
   // LOCKED STATE: PIN VERIFICATION GATE
   if (!booking) {
     return (
-      <div className="mx-auto max-w-lg px-4 pt-24 pb-16 sm:pt-44 sm:pb-24">
-        <div className="overflow-hidden rounded-3xl border border-sand bg-white shadow-2xl shadow-forest/12">
+      <section className="relative min-h-[100svh] overflow-hidden bg-forest">
+        <HeroCinematicLoop reel="home" overlayVariant="page" />
+        <div className="relative z-10 mx-auto max-w-lg px-4 pt-28 pb-16 sm:pt-44 sm:pb-24">
+          <div className="overflow-hidden rounded-3xl border border-gold/30 bg-white shadow-2xl shadow-black/30">
           <div className="bg-forest px-5 py-7 text-center text-white sm:px-8 sm:py-8">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold">
               <KeyRound className="h-6 w-6" />
@@ -238,6 +280,7 @@ export default function BookingPortalClient({
           </form>
         </div>
       </div>
+      </section>
     );
   }
 
@@ -251,8 +294,13 @@ export default function BookingPortalClient({
       : booking.startDate || "Flexible";
 
   return (
-    <div className="booking-portal-root bg-sand-soft/50 pt-24 pb-16 sm:pt-36 sm:pb-24 print:bg-white print:pt-0 print:pb-0">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 print:max-w-none print:px-0">
+    <div className="booking-portal-root bg-sand-soft/50 pb-16 sm:pb-24 print:bg-white print:pt-0 print:pb-0">
+      {/* Compact Cinematic Header Backdrop for Screen View (Hidden when Printing) */}
+      <div className="relative h-24 w-full overflow-hidden bg-forest sm:h-32 print:hidden">
+        <HeroCinematicLoop reel="multiday" overlayVariant="page" />
+      </div>
+
+      <div className="mx-auto mt-6 max-w-5xl px-4 sm:mt-8 sm:px-6 lg:px-8 print:mt-0 print:max-w-none print:px-0">
         {/* Print-Only Official Voucher Masthead */}
         <div className="mb-6 hidden items-center justify-between border-b-2 border-forest pb-4 print:flex">
           <div className="flex items-center gap-3">
@@ -625,6 +673,122 @@ export default function BookingPortalClient({
               })}
             </ul>
           </div>
+        </div>
+
+        {/* Verified Post-Trip Review Submission Card (Screen Only) */}
+        <div className="mt-6 rounded-3xl border border-gold/40 bg-white p-6 shadow-sm sm:p-8 print:hidden">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
+                <Star className="h-3.5 w-3.5 fill-gold text-gold" />
+                {rt.badgeLabel}
+              </p>
+              <h2 className="mt-1.5 font-serif text-2xl font-medium text-forest">
+                {rt.portalTitle}
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-muted">
+                {rt.portalSubtitle}
+              </p>
+            </div>
+          </div>
+
+          {reviewSent ? (
+            <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900">
+              <p className="flex items-center gap-2 font-serif text-xl font-semibold">
+                <CheckCircle2 className="h-5 w-5 text-emerald-700" />
+                {rt.successTitle}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-emerald-800">
+                {rt.successBody}
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleReviewSubmit} className="mt-5 space-y-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-forest">
+                    {rt.ratingLabel}
+                  </span>
+                  <div className="mt-2 flex items-center gap-1.5">
+                    {[1, 2, 3, 4, 5].map((starVal) => (
+                      <button
+                        key={starVal}
+                        type="button"
+                        onClick={() => setReviewRating(starVal)}
+                        aria-label={`${starVal} / 5`}
+                        className="rounded-lg p-1 transition hover:scale-110"
+                      >
+                        <Star
+                          className={`h-6 w-6 ${
+                            starVal <= reviewRating
+                              ? "fill-gold text-gold"
+                              : "text-sand"
+                          }`}
+                        />
+                      </button>
+                    ))}
+                    <span className="ml-2 text-xs font-bold text-forest">
+                      {reviewRating} / 5
+                    </span>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="portal-review-country"
+                    className="block text-xs font-semibold uppercase tracking-wider text-forest"
+                  >
+                    {rt.countryLabel}
+                  </label>
+                  <input
+                    id="portal-review-country"
+                    type="text"
+                    value={reviewCountry}
+                    onChange={(e) => setReviewCountry(e.target.value)}
+                    placeholder={rt.countryPlaceholder}
+                    className="mt-1.5 w-full rounded-xl border border-sand bg-sand-soft/40 px-4 py-2.5 text-sm text-forest placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="portal-review-quote"
+                  className="block text-xs font-semibold uppercase tracking-wider text-forest"
+                >
+                  {rt.quoteLabel}
+                </label>
+                <textarea
+                  id="portal-review-quote"
+                  rows={3}
+                  required
+                  minLength={10}
+                  value={reviewQuote}
+                  onChange={(e) => setReviewQuote(e.target.value)}
+                  placeholder={rt.quotePlaceholder}
+                  className="mt-1.5 w-full rounded-xl border border-sand bg-sand-soft/40 px-4 py-3 text-sm text-forest placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              {reviewError && (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-medium text-red-700"
+                >
+                  {reviewError}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={reviewSubmitting}
+                className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold transition hover:bg-forest-deep disabled:opacity-60"
+              >
+                <Send className="h-3.5 w-3.5" />
+                {reviewSubmitting ? rt.submitLoading : rt.submitIdle}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </div>

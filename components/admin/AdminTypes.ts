@@ -1,4 +1,5 @@
 import type { DifficultyLevel, SeasonKey } from "@/lib/readiness";
+import type { ContactPreference, CustomTripSpec } from "@/lib/mailer";
 
 export type InquiryStatus = "new" | "contacted" | "confirmed" | "archived";
 export type BookingStatus =
@@ -19,6 +20,9 @@ export interface AdminInquiry {
   travelers: number;
   message?: string;
   status: InquiryStatus;
+  source?: string;
+  preferredContactMethod?: ContactPreference;
+  customTripSpec?: CustomTripSpec;
   notes?: string;
   bookingCode?: string;
   createdAt: string;

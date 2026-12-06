@@ -17,6 +17,10 @@ import StorySection from "@/components/StorySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import CustomTripBanner from "@/components/CustomTripBanner";
 import InquirySection from "@/components/InquirySection";
+import SeasonalityMatrix from "@/components/SeasonalityMatrix";
+import GroupDeparturesSection from "@/components/GroupDeparturesSection";
+import FaqAccordion from "@/components/FaqAccordion";
+import { getOpenDepartures } from "@/lib/guidesAndDeparturesRepo";
 
 export const revalidate = 300;
 
@@ -54,12 +58,13 @@ export default async function LocalizedHomePage({
 
   const dict = getDictionary(locale);
   const pillars = getExperiencePillars(locale);
-  const [excursions, testimonials] = await Promise.all([
+  const [excursions, testimonials, departures] = await Promise.all([
     getExcursions(locale),
     getTestimonials(locale),
+    getOpenDepartures(),
   ]);
 
-  const featuredList = excursions.filter((item) => item.featured).slice(0, 9);
+  const featuredList = excursions.filter((item) => item.featured).slice(0, 12);
 
   return (
     <>
@@ -74,9 +79,16 @@ export default async function LocalizedHomePage({
         showViewAllButton={true}
       />
       <CustomTripBanner locale={locale} dict={dict} />
+      <SeasonalityMatrix locale={locale} />
+      <GroupDeparturesSection
+        locale={locale}
+        dict={dict}
+        departures={departures}
+      />
       <WhyZakiSection dict={dict} />
       <StorySection locale={locale} dict={dict} />
       <TestimonialsSection dict={dict} testimonials={testimonials} />
+      <FaqAccordion locale={locale} />
       <InquirySection dict={dict} pillars={pillars} />
     </>
   );

@@ -14,6 +14,8 @@ import PageHero from "@/components/PageHero";
 import AmazighDivider from "@/components/AmazighDivider";
 import FallbackImage from "@/components/FallbackImage";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import LocalGuidesSection from "@/components/LocalGuidesSection";
+import { getPublicGuides } from "@/lib/guidesAndDeparturesRepo";
 
 export const revalidate = 300;
 
@@ -35,7 +37,13 @@ export async function generateMetadata({
       description: dict.meta.storyDescription,
       locale: localeMeta[locale].ogLocale,
       type: "article",
-      images: [{ url: "/images/hero-atlas-sahara.jpg", width: 1200, height: 675 }],
+      images: [
+        {
+          url: "/images/excursions/ait-bougmez-happy-valley-trek.jpg",
+          width: 1200,
+          height: 900,
+        },
+      ],
     },
   };
 }
@@ -52,7 +60,10 @@ export default async function OurStoryPage({
   const locale: Locale = rawLocale;
 
   const dict = getDictionary(locale);
-  const testimonials = await getTestimonials(locale);
+  const [testimonials, guides] = await Promise.all([
+    getTestimonials(locale),
+    getPublicGuides(),
+  ]);
 
   return (
     <>
@@ -60,8 +71,7 @@ export default async function OurStoryPage({
         eyebrow={dict.story.eyebrow}
         title={`${dict.story.headline} ${dict.story.subheadline}`}
         subtitle={dict.story.legacyBadge}
-        image="/images/hero-atlas-sahara.jpg"
-        imageAlt="High Atlas mountains and earthen villages of Aït Bougmez"
+        reel="culture"
       />
 
       {/* Main Editorial Letter / Family Story */}
@@ -118,8 +128,8 @@ export default async function OurStoryPage({
               <div className="rounded-3xl border border-sand bg-white p-3 shadow-xl shadow-forest/5 sm:p-4">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                   <FallbackImage
-                    src="/images/amazigh-culture.jpg"
-                    alt="Traditional Amazigh hospitality and tea in the High Atlas"
+                    src="/images/excursions/ait-bougmez-happy-valley-trek.jpg"
+                    alt="Traditional earthen Amazigh village and green valley orchards in Aït Bougmez"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -168,6 +178,7 @@ export default async function OurStoryPage({
         </div>
       </section>
 
+      <LocalGuidesSection locale={locale} guides={guides} />
       <TestimonialsSection dict={dict} testimonials={testimonials} />
 
       {/* Warm CTA Banner */}

@@ -1,4 +1,4 @@
-import { Quote, Star } from "lucide-react";
+import { Quote, ShieldCheck, Star } from "lucide-react";
 import type { TestimonialItem } from "@/data/testimonials";
 import type { Dictionary } from "@/lib/i18n";
 import AmazighDivider from "@/components/AmazighDivider";
@@ -29,6 +29,23 @@ export default function TestimonialsSection({
           <p className="text-base leading-relaxed text-muted">
             {dict.testimonials.subtitle}
           </p>
+
+          {/* Verified Direct Guest Rating Trust Pill */}
+          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-gold/50 bg-white px-5 py-2 shadow-sm">
+            <span className="flex items-center gap-0.5 text-gold">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="h-3.5 w-3.5 fill-gold text-gold" />
+              ))}
+            </span>
+            <span className="text-xs font-bold text-forest">
+              4.9 / 5
+            </span>
+            <span className="h-3 w-[1px] bg-sand" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-muted">
+              <ShieldCheck className="h-3.5 w-3.5 text-gold-dark" />
+              Aït Bougmez &amp; Marrakech · Verified Direct Guests
+            </span>
+          </div>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">

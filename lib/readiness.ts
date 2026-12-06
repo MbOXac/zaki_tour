@@ -66,6 +66,21 @@ export const EXCURSION_READINESS_BY_SLUG: Record<
     difficultyLevel: "challenging",
     bestSeasons: ["spring", "summer", "autumn"],
   },
+  "mgoun-7-day-trek": {
+    difficultyLevel: "challenging",
+    maxAltitudeMeters: 4071,
+    bestSeasons: ["spring", "summer", "autumn"],
+  },
+  "ait-bougmez-valley-discovery": {
+    difficultyLevel: "moderate",
+    maxAltitudeMeters: 2629,
+    bestSeasons: ["spring", "summer", "autumn"],
+  },
+  "draa-valley-dunes-oasis": {
+    difficultyLevel: "moderate",
+    maxAltitudeMeters: 2260,
+    bestSeasons: ["spring", "autumn", "winter"],
+  },
 };
 
 export function normalizeDifficultyLevel(raw?: unknown): DifficultyLevel {

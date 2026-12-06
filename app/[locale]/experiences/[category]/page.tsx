@@ -75,6 +75,13 @@ export default async function ExperienceCategoryPage({
     (item) => item.category === category
   );
 
+  const reelByCategory = {
+    "atlas-hiking": "atlas",
+    "desert-adventures": "desert",
+    "amazigh-culture": "culture",
+    "multiday-tours": "multiday",
+  } as const;
+
   return (
     <>
       <PageHero
@@ -83,6 +90,7 @@ export default async function ExperienceCategoryPage({
         subtitle={pillar.description}
         image={pillar.image}
         imageAlt={pillar.title}
+        reel={reelByCategory[category]}
       />
 
       {/* Pillar Highlights Strip */}

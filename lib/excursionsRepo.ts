@@ -94,14 +94,17 @@ export async function getExcursions(
     }
 
     const defaultTemplate = fallback[0];
+    const firestoreSlugs = new Set<string>();
 
     const mapped = snap.docs
       .map((doc) => {
         const data = doc.data();
-        const isActive = data.active !== false;
+        const isActive = data.active !== false && data.deleted !== true;
         const order = typeof data.order === "number" ? data.order : 999;
 
         const slug = String(data.slug || doc.id);
+        firestoreSlugs.add(slug);
+        firestoreSlugs.add(doc.id);
         const rawCategory = String(data.category || "atlas-hiking");
         const category: ExperienceCategorySlug = isValidCategorySlug(rawCategory)
           ? rawCategory
@@ -136,6 +139,11 @@ export async function getExcursions(
           data.difficulty,
           locale,
           matchedFallback?.difficulty || "Moderate"
+        );
+        const overnightStyle = readLocalizedString(
+          data.overnightStyle,
+          locale,
+          matchedFallback?.overnightStyle || ""
         );
         const slugReadiness = EXCURSION_READINESS_BY_SLUG[slug];
         const difficultyLevel =
@@ -187,6 +195,7 @@ export async function getExcursions(
           ),
           difficulty: difficultyStr,
           difficultyLevel,
+          ...(overnightStyle ? { overnightStyle } : {}),
           maxAltitudeMeters: rawAlt,
           bestSeasons,
           gearChecklist,
@@ -233,7 +242,11 @@ export async function getExcursions(
       })
       .map((entry) => entry.item);
 
-    return mapped;
+    // Append any newly added built-in catalog excursions not yet present in Firestore
+    // (respects Firestore active:false / deleted:true flags because their slugs are in firestoreSlugs)
+    const missingBuiltIn = fallback.filter((f) => !firestoreSlugs.has(f.slug));
+
+    return [...mapped, ...missingBuiltIn];
   } catch (error) {
     console.warn("[excursionsRepo] Firestore fallback triggered:", error);
     return fallback;

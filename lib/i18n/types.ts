@@ -61,6 +61,7 @@ export interface Dictionary {
     locationLabel: string;
     groupLabel: string;
     difficultyLabel: string;
+    overnightLabel: string;
     bookThisTour: string;
     bookThisTourSub: string;
   };
@@ -159,6 +160,7 @@ export interface Dictionary {
   customTrip: ClientFeaturesDictionary["customTrip"];
   bookingPortal: ClientFeaturesDictionary["bookingPortal"];
   gallery: ClientFeaturesDictionary["gallery"];
+  catalog: ClientFeaturesDictionary["catalog"];
 }
 
 export interface ClientFeaturesDictionary {
@@ -208,27 +210,45 @@ export interface ClientFeaturesDictionary {
       stay: string;
       details: string;
     };
+    hubLabel: string;
+    hubs: { id: string; label: string; hint: string }[];
     regionsPrompt: string;
     durationLabel: string;
     daysUnit: string;
     travelMonthLabel: string;
     travelMonthPlaceholder: string;
+    dateFlexibilityLabel: string;
+    dateFlexibilities: { id: string; label: string }[];
+    durationWarningTitle: string;
+    durationWarningBody: string;
+    durationWarningAction: string;
     pacePrompt: string;
     accommodationPrompt: string;
     adultsLabel: string;
     childrenLabel: string;
     estimateLabel: string;
     estimateNote: string;
+    preliminaryBadge: string;
     nameLabel: string;
     emailLabel: string;
     whatsappLabel: string;
+    dietaryLabel: string;
+    dietaryPlaceholder: string;
     notesLabel: string;
     notesPlaceholder: string;
+    summaryTitle: string;
+    hubSummaryLabel: string;
+    zonesSummaryLabel: string;
+    datesSummaryLabel: string;
+    paceSummaryLabel: string;
+    staySummaryLabel: string;
+    dietarySummaryLabel: string;
     back: string;
     next: string;
     submitIdle: string;
     submitLoading: string;
     selectRegionError: string;
+    invalidContactError: string;
     regions: { id: string; label: string; hint: string }[];
     paces: { id: string; label: string; description: string }[];
     accommodations: { id: string; label: string; description: string }[];
@@ -288,5 +308,25 @@ export interface ClientFeaturesDictionary {
     exploreExcursionsCta: string;
     planTripCta: string;
     keyboardHint: string;
+  };
+  catalog: {
+    metaTitle: string;
+    metaDescription: string;
+    downloadButton: string;
+    printButton: string;
+    backToExcursions: string;
+    coverEyebrow: string;
+    coverTitle: string;
+    coverSubtitle: string;
+    tocTitle: string;
+    allTripsFilter: string;
+    fullItineraryLabel: string;
+    compactViewLabel: string;
+    showPricesLabel: string;
+    printHint: string;
+    tripsIncludedLabel: string;
+    contactCoverTitle: string;
+    contactCoverSubtitle: string;
+    directBookingNote: string;
   };
 }

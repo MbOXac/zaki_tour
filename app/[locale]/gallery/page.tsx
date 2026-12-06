@@ -63,8 +63,7 @@ export default async function GalleryPage({
         eyebrow={dict.gallery.eyebrow}
         title={dict.gallery.title}
         subtitle={dict.gallery.subtitle}
-        image="/images/gallery/high-atlas-ridge-panorama.jpg"
-        imageAlt={dict.gallery.title}
+        reel="gallery"
       />
 
       <GalleryClient

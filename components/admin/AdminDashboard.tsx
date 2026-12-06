@@ -7,6 +7,8 @@ import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import {
   CalendarCheck,
   Check,
+  ChevronDown,
+  ChevronUp,
   Compass,
   Copy,
   Database,
@@ -23,12 +25,13 @@ import {
   Plus,
   Receipt,
   RefreshCw,
+  Sparkles,
   Star,
   Trash2,
   Users,
   X,
 } from "lucide-react";
-import { getWhatsAppUrl } from "@/data/siteConfig";
+import { getDirectWhatsAppUrl } from "@/data/siteConfig";
 import { exportToExcelCsv } from "@/lib/exportExcel";
 import {
   VALID_DIFFICULTY_LEVELS,
@@ -43,6 +46,7 @@ import {
 import AdminLogin from "@/components/admin/AdminLogin";
 import ImageUploader from "@/components/admin/ImageUploader";
 import AdminGalleryPanel from "@/components/admin/AdminGalleryPanel";
+import AdminDeparturesPanel from "@/components/admin/AdminDeparturesPanel";
 import type {
   AdminBooking,
   AdminExcursion,
@@ -67,6 +71,7 @@ type AdminTab =
   | "inquiries"
   | "bookings"
   | "excursions"
+  | "departures"
   | "gallery"
   | "team"
   | "expenses"
@@ -127,6 +132,7 @@ export default function AdminDashboard() {
 
   // Filters
   const [inquiryFilter, setInquiryFilter] = useState<"all" | InquiryStatus>("all");
+  const [collapsedSpecIds, setCollapsedSpecIds] = useState<Record<string, boolean>>({});
 
   // Forms visibility & fields
   const [showBookingForm, setShowBookingForm] = useState(false);
@@ -924,6 +930,7 @@ export default function AdminDashboard() {
     },
     { id: "bookings", label: "Bookings & Trips", icon: CalendarCheck },
     { id: "excursions", label: "Excursions Catalog", icon: Compass },
+    { id: "departures", label: "Group Departures", icon: CalendarCheck },
     { id: "gallery", label: "Photo Gallery", icon: Images },
     { id: "team", label: "Guides & Drivers", icon: Users },
     { id: "expenses", label: "Trip Expenses", icon: Receipt },
@@ -1258,6 +1265,12 @@ export default function AdminDashboard() {
                         "Date",
                         "Travelers",
                         "Status",
+                        "Hub",
+                        "Custom Zones",
+                        "Pace",
+                        "Stay",
+                        "Est. EUR",
+                        "Dietary",
                         "Message",
                       ],
                       filteredInquiries.map((i) => [
@@ -1270,6 +1283,14 @@ export default function AdminDashboard() {
                         i.preferredDate,
                         i.travelers,
                         i.status,
+                        i.customTripSpec?.startEndHub || "",
+                        i.customTripSpec?.regions?.join(", ") || "",
+                        i.customTripSpec?.pace || "",
+                        i.customTripSpec?.accommodation || "",
+                        i.customTripSpec
+                          ? `€${Math.round(i.customTripSpec.estimatedMinEur)}–€${Math.round(i.customTripSpec.estimatedMaxEur)}`
+                          : "",
+                        i.customTripSpec?.dietaryNotes || "",
                         i.message,
                       ])
                     )
@@ -1303,6 +1324,26 @@ export default function AdminDashboard() {
                           >
                             {inq.status}
                           </span>
+                          {inq.customTripSpec && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setCollapsedSpecIds((prev) => ({
+                                  ...prev,
+                                  [inq.id]: !prev[inq.id],
+                                }))
+                              }
+                              className="inline-flex items-center gap-1 rounded-full border border-gold/60 bg-forest/10 px-2.5 py-0.5 text-[11px] font-semibold text-forest transition hover:bg-forest hover:text-gold"
+                            >
+                              <Sparkles className="h-3 w-3 text-gold-dark" />
+                              Custom Trip Specs
+                              {collapsedSpecIds[inq.id] ? (
+                                <ChevronDown className="h-3 w-3" />
+                              ) : (
+                                <ChevronUp className="h-3 w-3" />
+                              )}
+                            </button>
+                          )}
                         </div>
                         <p className="mt-1.5 text-xs text-muted">
                           {inq.email} {inq.phone ? `· ${inq.phone}` : ""} ·{" "}
@@ -1312,6 +1353,134 @@ export default function AdminDashboard() {
                         <p className="mt-2 text-sm font-medium text-forest">
                           {inq.excursionTitle || inq.category}
                         </p>
+                        {inq.customTripSpec && !collapsedSpecIds[inq.id] && (
+                          <div className="mt-3 rounded-2xl border border-gold/40 bg-forest/5 p-4 text-xs text-forest">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-2.5">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.14em] text-gold-dark">
+                                  <Sparkles className="h-3.5 w-3.5" />
+                                  Custom Trip Specs
+                                </span>
+                                {(inq.preferredContactMethod ||
+                                  inq.customTripSpec.preferredContactMethod) && (
+                                  <span className="rounded-full border border-sand bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-forest">
+                                    Prefers:{" "}
+                                    {(inq.preferredContactMethod ||
+                                      inq.customTripSpec.preferredContactMethod) ===
+                                    "email"
+                                      ? "Email"
+                                      : (inq.preferredContactMethod ||
+                                            inq.customTripSpec
+                                              .preferredContactMethod) ===
+                                          "whatsapp"
+                                        ? "WhatsApp"
+                                        : "Email & WhatsApp"}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <a
+                                  href={`/api/custom-trip/pdf?ref=${encodeURIComponent(
+                                    inq.reference
+                                  )}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-full border border-gold/60 bg-white px-3 py-1 text-[11px] font-semibold text-forest transition hover:bg-forest hover:text-gold"
+                                >
+                                  <Download className="h-3 w-3 text-gold-dark" />
+                                  Proposal PDF
+                                </a>
+                                <span className="rounded-full bg-forest px-3 py-1 font-mono text-[11px] font-bold text-gold">
+                                  Est. €
+                                  {Math.round(inq.customTripSpec.estimatedMinEur)}–€
+                                  {Math.round(inq.customTripSpec.estimatedMaxEur)}{" "}
+                                  EUR
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="mt-3 grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+                              <div>
+                                <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted">
+                                  Start / End Hub
+                                </span>
+                                <span className="font-semibold text-forest">
+                                  {inq.customTripSpec.startEndHub || "Marrakech"}
+                                </span>
+                              </div>
+                              <div>
+                                <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted">
+                                  Duration
+                                </span>
+                                <span className="font-semibold text-forest">
+                                  {inq.customTripSpec.durationDays} days
+                                  {inq.customTripSpec.durationAdvisory
+                                    ? ` · ${inq.customTripSpec.durationAdvisory}`
+                                    : ""}
+                                </span>
+                              </div>
+                              <div>
+                                <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted">
+                                  Group Breakdown
+                                </span>
+                                <span className="font-semibold text-forest">
+                                  {inq.customTripSpec.adults} adults
+                                  {inq.customTripSpec.children > 0
+                                    ? `, ${inq.customTripSpec.children} children`
+                                    : ""}
+                                </span>
+                              </div>
+                              <div>
+                                <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted">
+                                  Timing &amp; Flexibility
+                                </span>
+                                <span className="font-medium text-forest">
+                                  {inq.customTripSpec.travelMonth || "Flexible"}
+                                  {inq.customTripSpec.dateFlexibility
+                                    ? ` (${inq.customTripSpec.dateFlexibility})`
+                                    : ""}
+                                </span>
+                              </div>
+                              <div>
+                                <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted">
+                                  Pace / Activity
+                                </span>
+                                <span className="font-medium text-forest">
+                                  {inq.customTripSpec.pace}
+                                </span>
+                              </div>
+                              <div>
+                                <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted">
+                                  Accommodation Style
+                                </span>
+                                <span className="font-medium text-forest">
+                                  {inq.customTripSpec.accommodation}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted mr-1">
+                                Zones:
+                              </span>
+                              {inq.customTripSpec.regions.map((zone) => (
+                                <span
+                                  key={zone}
+                                  className="rounded-full border border-sand bg-white px-2.5 py-0.5 text-[11px] font-medium text-forest"
+                                >
+                                  {zone}
+                                </span>
+                              ))}
+                            </div>
+
+                            {inq.customTripSpec.dietaryNotes && (
+                              <p className="mt-2.5 border-t border-sand pt-2 text-xs text-forest/90">
+                                <strong className="text-forest">Dietary:</strong>{" "}
+                                {inq.customTripSpec.dietaryNotes}
+                              </p>
+                            )}
+                          </div>
+                        )}
                         {inq.message && (
                           <p className="mt-2 rounded-xl bg-sand-soft/70 p-3 text-sm text-forest/90">
                             {inq.message}
@@ -1339,17 +1508,27 @@ export default function AdminDashboard() {
 
                         {inq.phone && (
                           <a
-                            href={getWhatsAppUrl(
-                              `Salam ${inq.fullName}! Following up on your Zaki Tours inquiry (${inq.reference}) for ${
-                                inq.excursionTitle || inq.category
-                              }.`
+                            href={getDirectWhatsAppUrl(
+                              inq.phone,
+                              [
+                                `Salam ${inq.fullName}! This is Zaki Tours & Adventures following up on your inquiry (${inq.reference}) for ${
+                                  inq.excursionTitle || inq.category
+                                }.`,
+                                inq.customTripSpec && typeof window !== "undefined"
+                                  ? `Here is your Custom Trip Proposal PDF: ${window.location.origin}/api/custom-trip/pdf?ref=${encodeURIComponent(
+                                      inq.reference
+                                    )}`
+                                  : "",
+                              ]
+                                .filter(Boolean)
+                                .join("\n\n")
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-xl border border-sand bg-white px-3 py-2 text-xs font-semibold text-forest transition hover:border-forest"
                           >
                             <MessageCircle className="h-3.5 w-3.5 text-gold-dark" />
-                            WhatsApp
+                            WhatsApp Client
                           </a>
                         )}
 
@@ -1673,6 +1852,24 @@ export default function AdminDashboard() {
                   Manage live excursions &amp; EUR prices synced directly with the public website.
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="inline-flex items-center gap-1 rounded-xl border border-gold/50 bg-sand-soft/70 px-2.5 py-1.5">
+                    <Download className="h-3.5 w-3.5 text-gold-dark" />
+                    <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-forest">
+                      PDF Catalog:
+                    </span>
+                    {(["en", "fr", "de", "es", "zh"] as const).map((lang) => (
+                      <a
+                        key={lang}
+                        href={`/${lang}/catalog`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg bg-white px-2 py-1 text-[10px] font-bold uppercase text-forest transition hover:bg-forest hover:text-gold"
+                        title={`Open ${lang.toUpperCase()} printable PDF catalog`}
+                      >
+                        {lang}
+                      </a>
+                    ))}
+                  </div>
                   <button
                     type="button"
                     disabled={seedingCatalog}
@@ -2345,6 +2542,14 @@ export default function AdminDashboard() {
                 ))}
               </div>
             </div>
+          )}
+
+          {activeTab === "departures" && (
+            <AdminDeparturesPanel
+              demoMode={demoMode}
+              getAuthToken={getAuthToken}
+              showNotice={showNotice}
+            />
           )}
 
           {activeTab === "gallery" && (

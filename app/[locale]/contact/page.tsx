@@ -11,6 +11,7 @@ import {
 } from "@/lib/i18n";
 import PageHero from "@/components/PageHero";
 import InquirySection from "@/components/InquirySection";
+import FaqAccordion from "@/components/FaqAccordion";
 
 export async function generateMetadata({
   params,
@@ -56,8 +57,7 @@ export default async function ContactPage({
         eyebrow={dict.inquiry.eyebrow}
         title={dict.inquiry.title}
         subtitle={dict.inquiry.subtitle}
-        image="/images/desert-adventures.jpg"
-        imageAlt={dict.inquiry.title}
+        reel="desert"
       />
 
       <InquirySection
@@ -69,6 +69,8 @@ export default async function ContactPage({
         }
         compact={true}
       />
+
+      <FaqAccordion locale={locale} compact={true} />
     </>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
+  BedDouble,
   CheckCircle2,
   Clock,
   Compass,
@@ -29,11 +30,15 @@ import {
 } from "@/lib/i18n";
 import AmazighDivider from "@/components/AmazighDivider";
 import FallbackImage from "@/components/FallbackImage";
+import HeroCinematicLoop from "@/components/HeroCinematicLoop";
 import InquirySection from "@/components/InquirySection";
 import PriceDisplay from "@/components/PriceDisplay";
 import GearChecklistDrawer from "@/components/GearChecklistDrawer";
+import TripRouteVisualizer from "@/components/TripRouteVisualizer";
+import TripStickyBookingCard from "@/components/TripStickyBookingCard";
 import { getDefaultGearChecklist } from "@/lib/readiness";
 import { getExcursionCoverCaption } from "@/data/gallery";
+import { getRouteWaypoints } from "@/data/routeProfiles";
 
 export const revalidate = 300;
 
@@ -90,6 +95,7 @@ export default async function ExcursionDetailPage({
   const dict = getDictionary(locale);
   const pillars = getExperiencePillars(locale);
   const coverCaption = getExcursionCoverCaption(excursion.slug, locale);
+  const routeWaypoints = getRouteWaypoints(excursion.slug, excursion.category);
   const related = allExcursions
     .filter((item) => item.slug !== excursion.slug)
     .slice(0, 3);
@@ -110,6 +116,15 @@ export default async function ExcursionDetailPage({
     },
   };
 
+  const categoryReel =
+    excursion.category === "desert-adventures"
+      ? "desert"
+      : excursion.category === "amazigh-culture"
+        ? "culture"
+        : excursion.category === "multiday-tours"
+          ? "multiday"
+          : "atlas";
+
   return (
     <>
       <script
@@ -119,17 +134,11 @@ export default async function ExcursionDetailPage({
 
       {/* Editorial Trip Hero */}
       <section className="relative overflow-hidden bg-forest pt-24 pb-12 text-white sm:pt-40 sm:pb-24">
-        <div className="absolute inset-0">
-          <FallbackImage
-            src={excursion.image}
-            alt={excursion.title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-forest/85 via-forest/70 to-forest" />
-        </div>
+        <HeroCinematicLoop
+          reel={categoryReel}
+          leadImage={{ src: excursion.image, alt: excursion.title }}
+          overlayVariant="page"
+        />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Link
@@ -190,10 +199,16 @@ export default async function ExcursionDetailPage({
           </div>
 
           {/* Quick Facts Strip */}
-          <div className="mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-gold/25 bg-forest-deep/85 p-5 backdrop-blur-md sm:grid-cols-5">
+          <div
+            className={`mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-gold/25 bg-forest-deep/85 p-5 backdrop-blur-md ${
+              excursion.overnightStyle
+                ? "sm:grid-cols-3 lg:grid-cols-6"
+                : "sm:grid-cols-5"
+            }`}
+          >
             <div>
               <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
-                <Clock className="h-3.5 w-3.5" />
+                <Clock className="h-3.5 w-3.5 shrink-0" />
                 {dict.excursionsSection.durationLabel}
               </p>
               <p className="mt-1.5 text-sm font-medium text-white">
@@ -202,7 +217,7 @@ export default async function ExcursionDetailPage({
             </div>
             <div>
               <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
-                <MapPin className="h-3.5 w-3.5" />
+                <MapPin className="h-3.5 w-3.5 shrink-0" />
                 {dict.excursionsSection.locationLabel}
               </p>
               <p className="mt-1.5 text-sm font-medium text-white">
@@ -211,7 +226,7 @@ export default async function ExcursionDetailPage({
             </div>
             <div>
               <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
-                <Users className="h-3.5 w-3.5" />
+                <Users className="h-3.5 w-3.5 shrink-0" />
                 {dict.excursionsSection.groupLabel}
               </p>
               <p className="mt-1.5 text-sm font-medium text-white">
@@ -220,7 +235,7 @@ export default async function ExcursionDetailPage({
             </div>
             <div>
               <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
-                <Compass className="h-3.5 w-3.5" />
+                <Compass className="h-3.5 w-3.5 shrink-0" />
                 {dict.excursionsSection.difficultyLabel}
               </p>
               <p className="mt-1.5 text-sm font-medium text-white">
@@ -228,7 +243,24 @@ export default async function ExcursionDetailPage({
                   excursion.difficulty}
               </p>
             </div>
-            <div className="col-span-2 border-t border-gold/20 pt-3 sm:col-span-1 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
+            {excursion.overnightStyle && (
+              <div className="col-span-2 sm:col-span-1">
+                <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+                  <BedDouble className="h-3.5 w-3.5 shrink-0" />
+                  {dict.excursionsSection.overnightLabel}
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-white">
+                  {excursion.overnightStyle}
+                </p>
+              </div>
+            )}
+            <div
+              className={`border-t border-gold/20 pt-3 ${
+                excursion.overnightStyle
+                  ? "col-span-2 sm:col-span-1 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4"
+                  : "col-span-2 sm:col-span-1 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4"
+              }`}
+            >
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
                 {dict.excursionsSection.fromLabel}
               </p>
@@ -270,6 +302,8 @@ export default async function ExcursionDetailPage({
                 </ul>
               </div>
 
+              <TripRouteVisualizer locale={locale} waypoints={routeWaypoints} />
+
               <div>
                 <h2 className="font-serif text-3xl font-medium text-forest">
                   {dict.excursionsSection.itineraryTitle}
@@ -294,9 +328,19 @@ export default async function ExcursionDetailPage({
               </div>
             </div>
 
-            {/* Right Framed Photo & Included/Excluded */}
+            {/* Right Sticky Booking Calculator, Photo & Included/Excluded */}
             <div className="space-y-6 lg:col-span-5">
-              <figure className="rounded-3xl border border-sand bg-sand-soft p-3">
+              <div className="lg:sticky lg:top-28 space-y-6">
+                <TripStickyBookingCard
+                  locale={locale}
+                  dict={dict}
+                  slug={excursion.slug}
+                  title={excursion.title}
+                  duration={excursion.duration}
+                  basePriceEur={excursion.priceEur}
+                />
+
+                <figure className="rounded-3xl border border-sand bg-sand-soft p-3">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                   <FallbackImage
                     src={excursion.image}
@@ -364,13 +408,17 @@ export default async function ExcursionDetailPage({
                   </ul>
                 </div>
               )}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Pre-filled Inquiry Form */}
-      <div className="border-t border-sand bg-sand-soft/40">
+      <div
+        id="trip-inquiry-section"
+        className="scroll-mt-28 border-t border-sand bg-sand-soft/40 pb-20 lg:pb-0 print:hidden"
+      >
         <InquirySection
           dict={dict}
           pillars={pillars}

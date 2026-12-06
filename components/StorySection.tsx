@@ -19,8 +19,8 @@ export default function StorySection({ locale, dict }: StorySectionProps) {
             <div className="rounded-3xl border border-sand bg-sand-soft p-3 shadow-2xl shadow-forest/10 sm:p-4">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                 <FallbackImage
-                  src="/images/zaki-story.jpg"
-                  alt="Warm Moroccan desert camp illuminated by lanterns under a starry sky"
+                  src="/images/gallery/moroccan-rug-salon-group-gathering.jpg"
+                  alt="Zaki Tours Amazigh guides and guests gathered together on traditional Moroccan carpets"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"

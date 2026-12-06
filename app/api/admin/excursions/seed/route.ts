@@ -48,19 +48,33 @@ export async function POST(request: NextRequest) {
           updatedAt: now,
         });
         importedCount += 1;
-      } else if (
-        typeof existing.image === "string" &&
-        legacyPlaceholderImages.has(existing.image)
-      ) {
-        batch.set(
-          ref,
-          {
-            image: doc.image,
-            updatedAt: now,
-          },
-          { merge: true }
-        );
-        updatedImagesCount += 1;
+      } else {
+        const patch: Record<string, unknown> = {};
+        if (
+          typeof existing.image === "string" &&
+          legacyPlaceholderImages.has(existing.image)
+        ) {
+          patch.image = doc.image;
+        }
+        if (
+          "overnightStyle" in doc &&
+          doc.overnightStyle &&
+          !existing.overnightStyle
+        ) {
+          patch.overnightStyle = doc.overnightStyle;
+        }
+        if (
+          "goodToKnow" in doc &&
+          doc.goodToKnow &&
+          !existing.goodToKnow
+        ) {
+          patch.goodToKnow = doc.goodToKnow;
+        }
+        if (Object.keys(patch).length > 0) {
+          patch.updatedAt = now;
+          batch.set(ref, patch, { merge: true });
+          updatedImagesCount += 1;
+        }
       }
     }
 

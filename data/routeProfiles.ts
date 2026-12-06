@@ -1,0 +1,109 @@
+import type { ExperienceCategorySlug } from "@/data/excursions";
+
+export interface RouteWaypoint {
+  name: string;
+  dayLabel: string;
+  lat: number;
+  lng: number;
+  altitudeM: number;
+  note: string;
+}
+
+export const ROUTE_PROFILES_BY_SLUG: Record<string, RouteWaypoint[]> = {
+  "mgoun-7-day-trek": [
+    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Private transfer east toward the Central High Atlas" },
+    { name: "Aït Bougmez", dayLabel: "Day 1", lat: 31.66, lng: -6.44, altitudeM: 1850, note: "Happy Valley trailhead & muleteer rendezvous" },
+    { name: "Azib N'Ikkis", dayLabel: "Day 1", lat: 31.58, lng: -6.46, altitudeM: 2300, note: "Opening +500 m ascent to alpine summer pastures" },
+    { name: "Tarkedit Pass & Plateau", dayLabel: "Day 2", lat: 31.52, lng: -6.47, altitudeM: 3400, note: "Cross 3,400 m pass to camp on 2,900 m plateau" },
+    { name: "Mount M'Goun Summit", dayLabel: "Day 3", lat: 31.51, lng: -6.44, altitudeM: 4071, note: "High Atlas summit push (+1,170 m / -1,470 m)" },
+    { name: "Oulilimt & Imi N'Irkt", dayLabel: "Day 4", lat: 31.43, lng: -6.34, altitudeM: 2150, note: "Scenic river trek past Aflafel Spring (~4.5h)" },
+    { name: "M'Goun Gorges & Aguerzegua", dayLabel: "Day 5", lat: 31.34, lng: -6.22, altitudeM: 1750, note: "Limestone gorge water crossings via Ifasfas (~5.5h)" },
+    { name: "Kelaa M'Gouna", dayLabel: "Day 6–7", lat: 31.24, lng: -6.13, altitudeM: 1460, note: "Valley of Roses finish & scenic return via Ouarzazate" },
+  ],
+  "ait-bougmez-valley-discovery": [
+    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Morning departure toward the foothills" },
+    { name: "Ouzoud Waterfalls", dayLabel: "Day 1", lat: 32.01, lng: -6.72, altitudeM: 1060, note: "Scenic cascade stroll & riverside lunch" },
+    { name: "Tizi N'Tirghist Pass", dayLabel: "Day 1", lat: 31.72, lng: -6.49, altitudeM: 2629, note: "High mountain pass gateway into the Happy Valley" },
+    { name: "Aït Bougmez (Sidi Moussa)", dayLabel: "Days 2–4", lat: 31.66, lng: -6.44, altitudeM: 1880, note: "3 flexible days: granary, dinosaur tracks & walnut-tree lunches" },
+    { name: "Aït Bouali & Aït Blal", dayLabel: "Day 5", lat: 31.63, lng: -6.68, altitudeM: 1720, note: "Red-earth valley drive & village viewpoints" },
+    { name: "Imi n'Ifri (Demnate)", dayLabel: "Day 6", lat: 31.72, lng: -6.97, altitudeM: 1080, note: "Natural rock bridge walk before returning to Marrakech" },
+  ],
+  "draa-valley-dunes-oasis": [
+    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Departure south across the High Atlas" },
+    { name: "Tizi n'Tichka Pass", dayLabel: "Day 1", lat: 31.28, lng: -7.38, altitudeM: 2260, note: "Dramatic Atlas crest crossing" },
+    { name: "Ouarzazate & Draa Valley", dayLabel: "Day 1", lat: 30.92, lng: -6.91, altitudeM: 1160, note: "Gateway to Morocco's longest palm oasis" },
+    { name: "Bani Ali & M'Hamid", dayLabel: "Day 1–2", lat: 29.82, lng: -5.72, altitudeM: 560, note: "Meet camel caravan team at the edge of the sands" },
+    { name: "Nesrate & Rgabi Dunes", dayLabel: "Days 2–3", lat: 29.74, lng: -5.58, altitudeM: 590, note: "Camel-caravan desert trekking & starry bivouacs" },
+    { name: "Oulad Driss Palm Grove", dayLabel: "Day 4", lat: 29.83, lng: -5.66, altitudeM: 565, note: "Shaded oasis finish & Saharan ksour heritage" },
+    { name: "Tamgroute & Aït Ben Haddou", dayLabel: "Day 5", lat: 31.05, lng: -7.13, altitudeM: 1280, note: "Green pottery, UNESCO ksar & Ounila Valley gîte" },
+    { name: "Kasbah Telouet", dayLabel: "Day 6", lat: 31.29, lng: -7.24, altitudeM: 1800, note: "Ounila highland crossing back to Marrakech" },
+  ],
+  "marrakech-high-atlas-8-day-mountain-biking": [
+    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Arrival, bike check & route briefing" },
+    { name: "High Atlas Foothills", dayLabel: "Day 2", lat: 31.71, lng: -6.95, altitudeM: 1350, note: "Transfer & warm-up dirt track ride" },
+    { name: "High Atlas Passes", dayLabel: "Day 3", lat: 31.72, lng: -6.55, altitudeM: 2450, note: "Mountain ascent toward Aït Bougmez" },
+    { name: "Aït Bougmez Valley", dayLabel: "Day 4", lat: 31.66, lng: -6.44, altitudeM: 1850, note: "Full riding day across valley tracks & villages" },
+    { name: "High Valley Loop", dayLabel: "Day 5", lat: 31.60, lng: -6.38, altitudeM: 2550, note: "Panoramic pass loop with local support crew" },
+    { name: "Rugged Mountain Tracks", dayLabel: "Day 6", lat: 31.64, lng: -6.68, altitudeM: 1950, note: "Rural settlements & flowing Atlas descents" },
+    { name: "Final Stage → Marrakech", dayLabel: "Days 7–8", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Closing ride, return transfer & departure" },
+  ],
+  "ait-bougmez-happy-valley-trek": [
+    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Morning scenic transfer into the Central High Atlas" },
+    { name: "Azilal Foothills", dayLabel: "Day 1", lat: 31.96, lng: -6.57, altitudeM: 1350, note: "Cedar ridges & panoramic mountain road" },
+    { name: "Aït Bougmez Valley", dayLabel: "Day 2", lat: 31.66, lng: -6.44, altitudeM: 1850, note: "Guided walks across terraced orchards & gîtes" },
+    { name: "Sidi Moussa & High Pastures", dayLabel: "Day 3", lat: 31.62, lng: -6.42, altitudeM: 2450, note: "Panoramic ridge trek & Amazigh tea hospitality" },
+  ],
+  "imlil-high-atlas-valleys-trek": [
+    { name: "Marrakech", dayLabel: "Morning", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Early departure toward Toubkal National Park" },
+    { name: "Asni & Imlil", dayLabel: "Mid-Morning", lat: 31.14, lng: -7.92, altitudeM: 1740, note: "Meet local mountain guide in Imlil" },
+    { name: "Aroumd & High Pass", dayLabel: "Midday", lat: 31.12, lng: -7.91, altitudeM: 2480, note: "Walnut groves, stone hamlets & Toubkal massif views" },
+    { name: "Azzaden Valley", dayLabel: "Afternoon", lat: 31.15, lng: -7.96, altitudeM: 2100, note: "Red-earth villages & return to Marrakech" },
+  ],
+  "agafay-stone-desert-sunset-dinner": [
+    { name: "Marrakech", dayLabel: "Late Afternoon", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Private transfer to the rocky hills outside the city" },
+    { name: "Agafay Stone Desert", dayLabel: "Sunset", lat: 31.47, lng: -8.25, altitudeM: 520, note: "Golden sunset walk, camel ride & lantern-lit dinner" },
+  ],
+  "merzouga-erg-chebbi-luxury-camp": [
+    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Departure across the High Atlas" },
+    { name: "Aït Ben Haddou", dayLabel: "Day 1", lat: 31.05, lng: -7.13, altitudeM: 1280, note: "UNESCO earthen kasbah exploration" },
+    { name: "Dades Valley", dayLabel: "Day 1–2", lat: 31.45, lng: -5.97, altitudeM: 1620, note: "Canyon switchbacks & Valley of Roses" },
+    { name: "Merzouga (Erg Chebbi)", dayLabel: "Day 2–3", lat: 31.10, lng: -4.01, altitudeM: 750, note: "Sunset camel trek & luxury Sahara desert camp" },
+  ],
+  "amazigh-village-immersion-cooking": [
+    { name: "Marrakech", dayLabel: "Morning", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Private transfer into the High Atlas foothills" },
+    { name: "Aït Bougmez / Atlas Village", dayLabel: "Midday", lat: 31.66, lng: -6.44, altitudeM: 1850, note: "Bread baking, tagine cooking & family lunch" },
+  ],
+  "marrakech-kasbahs-dades-sahara-4-days": [
+    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Cross Tizi n'Tichka Pass (2,260 m)" },
+    { name: "Aït Ben Haddou & Ouarzazate", dayLabel: "Day 1", lat: 31.05, lng: -7.13, altitudeM: 1280, note: "Historic kasbahs & cinematic desert plateaus" },
+    { name: "Dades & Todra Gorges", dayLabel: "Day 2", lat: 31.59, lng: -5.59, altitudeM: 1580, note: "300 m vertical limestone canyon walls" },
+    { name: "Erg Chebbi Sahara", dayLabel: "Day 2–3", lat: 31.10, lng: -4.01, altitudeM: 750, note: "Camel caravan & starry desert bivouac" },
+    { name: "Draa Valley Return", dayLabel: "Day 4", lat: 30.70, lng: -6.30, altitudeM: 1020, note: "Palm oasis corridor back to Marrakech" },
+  ],
+  "grand-morocco-private-expedition-8-days": [
+    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Imperial Red City start" },
+    { name: "Aït Bougmez Valley", dayLabel: "Days 2–3", lat: 31.66, lng: -6.44, altitudeM: 1850, note: "High Atlas valleys & Amazigh hospitality" },
+    { name: "Dades & Todra Gorges", dayLabel: "Day 4", lat: 31.59, lng: -5.59, altitudeM: 1580, note: "Dramatic canyons & kasbah oases" },
+    { name: "Merzouga Sahara", dayLabel: "Days 5–6", lat: 31.10, lng: -4.01, altitudeM: 750, note: "Golden dunes & luxury desert nights" },
+    { name: "Ouarzazate & Aït Ben Haddou", dayLabel: "Days 7–8", lat: 31.05, lng: -7.13, altitudeM: 1280, note: "High Atlas return to Marrakech" },
+  ],
+};
+
+export function getRouteWaypoints(
+  slug: string,
+  category: ExperienceCategorySlug
+): RouteWaypoint[] {
+  if (ROUTE_PROFILES_BY_SLUG[slug]) {
+    return ROUTE_PROFILES_BY_SLUG[slug];
+  }
+  if (category === "desert-adventures") {
+    return ROUTE_PROFILES_BY_SLUG["draa-valley-dunes-oasis"];
+  }
+  if (category === "amazigh-culture") {
+    return ROUTE_PROFILES_BY_SLUG["amazigh-village-immersion-cooking"];
+  }
+  if (category === "multiday-tours") {
+    return ROUTE_PROFILES_BY_SLUG["grand-morocco-private-expedition-8-days"];
+  }
+  return ROUTE_PROFILES_BY_SLUG["ait-bougmez-happy-valley-trek"];
+}

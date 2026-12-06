@@ -1,12 +1,44 @@
-import FallbackImage from "@/components/FallbackImage";
 import AmazighDivider from "@/components/AmazighDivider";
+import HeroCinematicLoop, {
+  type CinematicReelKey,
+} from "@/components/HeroCinematicLoop";
 
 interface PageHeroProps {
   eyebrow: string;
   title: string;
   subtitle?: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  reel?: CinematicReelKey;
+  compact?: boolean;
+  className?: string;
+}
+
+const LEGACY_PLACEHOLDER_IMAGES = new Set([
+  "/images/hero-atlas-sahara.jpg",
+  "/images/atlas-hiking.jpg",
+  "/images/zaki-story.jpg",
+  "/images/desert-adventures.jpg",
+  "/images/amazigh-culture.jpg",
+  "/images/multiday-tours.jpg",
+]);
+
+function inferReelFromImage(image?: string): CinematicReelKey {
+  if (!image) return "home";
+  const lower = image.toLowerCase();
+  if (lower.includes("desert") || lower.includes("sahara") || lower.includes("draa")) {
+    return "desert";
+  }
+  if (lower.includes("amazigh") || lower.includes("story") || lower.includes("bougmez")) {
+    return "culture";
+  }
+  if (lower.includes("atlas") || lower.includes("mgoun") || lower.includes("imlil")) {
+    return "atlas";
+  }
+  if (lower.includes("gallery")) {
+    return "gallery";
+  }
+  return "multiday";
 }
 
 export default function PageHero({
@@ -15,20 +47,31 @@ export default function PageHero({
   subtitle,
   image,
   imageAlt,
+  reel,
+  compact = false,
+  className = "",
 }: PageHeroProps) {
+  const resolvedReel = reel || inferReelFromImage(image);
+  const useLeadImage =
+    Boolean(image) && !LEGACY_PLACEHOLDER_IMAGES.has(image as string);
+
   return (
-    <section className="relative overflow-hidden bg-forest pt-24 pb-12 text-white sm:pt-40 sm:pb-24">
-      <div className="absolute inset-0">
-        <FallbackImage
-          src={image}
-          alt={imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-45"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-forest/85 via-forest/75 to-forest" />
-      </div>
+    <section
+      className={`relative overflow-hidden bg-forest text-white ${
+        compact
+          ? "pt-24 pb-10 sm:pt-36 sm:pb-16"
+          : "pt-24 pb-12 sm:pt-40 sm:pb-24"
+      } ${className}`}
+    >
+      <HeroCinematicLoop
+        reel={resolvedReel}
+        leadImage={
+          useLeadImage && image
+            ? { src: image, alt: imageAlt || title }
+            : undefined
+        }
+        overlayVariant="page"
+      />
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold sm:text-[11px] sm:tracking-[0.28em]">

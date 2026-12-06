@@ -146,6 +146,16 @@ body {
   footer {
     display: none !important;
   }
+
+  .catalog-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .catalog-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
 
 .animate-hero-zoom {

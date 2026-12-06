@@ -13,6 +13,9 @@ import PageHero from "@/components/PageHero";
 import ExcursionsShowcase from "@/components/ExcursionsShowcase";
 import CustomTripBanner from "@/components/CustomTripBanner";
 import InquirySection from "@/components/InquirySection";
+import GroupDeparturesSection from "@/components/GroupDeparturesSection";
+import SeasonalityMatrix from "@/components/SeasonalityMatrix";
+import { getOpenDepartures } from "@/lib/guidesAndDeparturesRepo";
 
 export const revalidate = 300;
 
@@ -50,7 +53,10 @@ export default async function ExcursionsPage({
 
   const dict = getDictionary(locale);
   const pillars = getExperiencePillars(locale);
-  const excursions = await getExcursions(locale);
+  const [excursions, departures] = await Promise.all([
+    getExcursions(locale),
+    getOpenDepartures(),
+  ]);
 
   return (
     <>
@@ -58,8 +64,7 @@ export default async function ExcursionsPage({
         eyebrow={dict.excursionsSection.eyebrow}
         title={dict.excursionsSection.title}
         subtitle={dict.excursionsSection.subtitle}
-        image="/images/atlas-hiking.jpg"
-        imageAlt={dict.excursionsSection.title}
+        reel="atlas"
       />
       <ExcursionsShowcase
         locale={locale}
@@ -69,6 +74,12 @@ export default async function ExcursionsPage({
         showFilters={true}
         hideHeader={true}
       />
+      <GroupDeparturesSection
+        locale={locale}
+        dict={dict}
+        departures={departures}
+      />
+      <SeasonalityMatrix locale={locale} />
       <CustomTripBanner locale={locale} dict={dict} />
       <InquirySection dict={dict} pillars={pillars} />
     </>

@@ -71,6 +71,7 @@ export const en: Dictionary = {
     locationLabel: "Region",
     groupLabel: "Group",
     difficultyLabel: "Level",
+    overnightLabel: "Overnight Stay",
     bookThisTour: "Ask About This Trip",
     bookThisTourSub:
       "Send us your preferred dates and group size. We will reply personally with availability and a clear quote.",
