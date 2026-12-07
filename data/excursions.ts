@@ -385,7 +385,7 @@ const rawExcursions: RawExcursion[] = [
     id: "exc-ait-bougmez-valley",
     slug: "ait-bougmez-happy-valley-trek",
     category: "atlas-hiking",
-    priceEur: 145,
+    priceEur: 220,
     image: "/images/excursions/ait-bougmez-happy-valley-trek.jpg",
     featured: true,
     title: {
@@ -486,7 +486,7 @@ const rawExcursions: RawExcursion[] = [
     id: "exc-imlil-valleys",
     slug: "imlil-high-atlas-valleys-trek",
     category: "atlas-hiking",
-    priceEur: 65,
+    priceEur: 85,
     image: "/images/excursions/imlil-high-atlas-valleys-trek.jpg",
     featured: true,
     title: {
@@ -567,7 +567,7 @@ const rawExcursions: RawExcursion[] = [
     id: "exc-agafay-sunset",
     slug: "agafay-stone-desert-sunset-dinner",
     category: "desert-adventures",
-    priceEur: 75,
+    priceEur: 95,
     image: "/images/excursions/agafay-stone-desert-sunset-dinner.jpg",
     featured: true,
     title: {
@@ -648,7 +648,7 @@ const rawExcursions: RawExcursion[] = [
     id: "exc-merzouga-sahara",
     slug: "merzouga-erg-chebbi-luxury-camp",
     category: "desert-adventures",
-    priceEur: 340,
+    priceEur: 420,
     image: "/images/excursions/merzouga-erg-chebbi-luxury-camp.jpg",
     featured: true,
     title: {
@@ -734,7 +734,7 @@ const rawExcursions: RawExcursion[] = [
     id: "exc-amazigh-table",
     slug: "amazigh-village-immersion-cooking",
     category: "amazigh-culture",
-    priceEur: 70,
+    priceEur: 85,
     image: "/images/excursions/amazigh-village-immersion-cooking.jpg",
     featured: true,
     title: {
@@ -815,7 +815,7 @@ const rawExcursions: RawExcursion[] = [
     id: "exc-kasbahs-sahara",
     slug: "marrakech-kasbahs-dades-sahara-4-days",
     category: "multiday-tours",
-    priceEur: 490,
+    priceEur: 560,
     image: "/images/excursions/marrakech-kasbahs-dades-sahara-4-days.jpg",
     featured: true,
     title: {
@@ -906,7 +906,7 @@ const rawExcursions: RawExcursion[] = [
     id: "exc-grand-morocco",
     slug: "grand-morocco-private-expedition-8-days",
     category: "multiday-tours",
-    priceEur: 1150,
+    priceEur: 1290,
     image: "/images/excursions/grand-morocco-private-expedition-8-days.jpg",
     featured: false,
     title: {
@@ -992,7 +992,7 @@ const rawExcursions: RawExcursion[] = [
     id: "marrakech-high-atlas-8-day-mountain-biking",
     slug: "marrakech-high-atlas-8-day-mountain-biking",
     category: "multiday-tours",
-    priceEur: 1050,
+    priceEur: 1150,
     image: "/images/excursions/marrakech-high-atlas-8-day-mountain-biking.jpg",
     featured: true,
     title: {
@@ -1429,7 +1429,7 @@ const rawExcursions: RawExcursion[] = [
     id: "ex-9",
     slug: "mgoun-7-day-trek",
     category: "atlas-hiking",
-    priceEur: 690,
+    priceEur: 620,
     image: "/images/excursions/mgoun-7-day-trek.jpg",
     featured: true,
     title: {
@@ -1898,7 +1898,7 @@ const rawExcursions: RawExcursion[] = [
     id: "ex-10",
     slug: "ait-bougmez-valley-discovery",
     category: "atlas-hiking",
-    priceEur: 540,
+    priceEur: 580,
     image: "/images/excursions/ait-bougmez-valley-discovery.jpg",
     featured: true,
     title: {
@@ -2275,7 +2275,7 @@ const rawExcursions: RawExcursion[] = [
     id: "ex-11",
     slug: "draa-valley-dunes-oasis",
     category: "desert-adventures",
-    priceEur: 640,
+    priceEur: 560,
     image: "/images/excursions/draa-valley-dunes-oasis.jpg",
     featured: true,
     title: {
@@ -2657,7 +2657,7 @@ const rawExcursions: RawExcursion[] = [
     id: "ex-12",
     slug: "essaouira-atlantic-coast-ramparts-trek",
     category: "multiday-tours",
-    priceEur: 334,
+    priceEur: 590,
     image: "/images/excursions/essaouira-atlantic-coast-ramparts-trek.jpg",
     galleryImages: [
       "/images/gallery/morocco-atlantic-coastal-cliff-trek.jpg",
@@ -3137,27 +3137,27 @@ const rawExcursions: RawExcursion[] = [
     },
     goodToKnow: {
       en: [
-        "All-inclusive starting rate is €334 per person (excluding city meals in Marrakech/Essaouira, drinks, and tips), tailored to your group size.",
+        "Base rate starts at €590 per person (based on 2 travelers, excluding city meals in Marrakech/Essaouira, drinks, and tips) and scales down transparently for small groups of 4–8+.",
         "Thanks to Essaouira's stable 20–25°C oceanic climate, this coastal trek runs smoothly year-round — an ideal escape in winter, spring, summer, or autumn.",
         "Pack camels carry all heavy luggage and camp equipment so you hike light with just your daypack.",
       ],
       fr: [
-        "Le tarif tout compris démarre à 334 € par personne (hors repas en ville à Marrakech/Essaouira, boissons et pourboires), ajustable selon votre groupe.",
+        "Le tarif de base démarre à 590 € par personne (base 2 voyageurs, hors repas en ville à Marrakech/Essaouira, boissons et pourboires) et décroît selon la taille de votre groupe.",
         "Grâce au climat océanique presque invariable d'Essaouira (20 à 25 °C), cette randonnée est agréable toute l'année, été comme hiver.",
         "Les dromadaires transportent les bagages et le matériel de bivouac : vous marchez léger avec un simple sac à la journée.",
       ],
       de: [
-        "Der Komplettpreis beginnt bei 334 € pro Person (ohne Stadtmahlzeiten in Marrakesch/Essaouira, Getränke und Trinkgelder) und passt sich Ihrer Gruppengröße an.",
+        "Der Richtpreis beginnt bei 590 € pro Person (bei 2 Reisenden, ohne Stadtmahlzeiten in Marrakesch/Essaouira, Getränke und Trinkgelder) und sinkt transparent bei größeren Gruppen.",
         "Dank des stabilen Küstenklimas von Essaouira (20–25 °C) ist dieses Trekking das ganze Jahr über ideal durchführbar.",
         "Packkamele tragen das Hauptgepäck und die Camp-Ausrüstung, sodass Sie tagsüber entspannt mit leichtem Tagesrucksack wandern.",
       ],
       es: [
-        "El precio todo incluido parte desde 334 € por persona (sin comidas en ciudad en Marrakech/Essaouira, bebidas ni propinas), adaptable al tamaño del grupo.",
+        "La tarifa base parte desde 590 € por persona (base 2 viajeros, sin comidas en ciudad en Marrakech/Essaouira, bebidas ni propinas) y baja de forma transparente para grupos pequeños.",
         "Gracias al clima oceánico estable de Essaouira (20–25 °C), esta travesía costera es perfecta en cualquier estación del año.",
         "Los dromedarios cargan con el equipaje principal y el campamento para que camines ligero con solo tu mochila de día.",
       ],
       zh: [
-        "全含起步价为每人 334 欧元（不含马拉喀什与索维拉市区餐食、饮品及小费），可根据成团人数定制。",
+        "基准价为每人 590 欧元起（按 2 人同行核算，不含马拉喀什与索维拉市区餐食、饮品及小费），多人小团可享透明阶梯优惠。",
         "得益于索维拉全年 20–25°C 的宜人海洋气候，本路线四季皆宜，冬季暖和、盛夏清爽。",
         "徒步全程由骆驼运载大件行李与营地装备，您只需轻装背负日用小包即可轻松前行。",
       ],

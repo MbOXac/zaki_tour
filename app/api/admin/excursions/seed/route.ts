@@ -33,6 +33,21 @@ export async function POST(request: NextRequest) {
       "/images/multiday-tours.jpg",
     ]);
 
+    const legacyPlaceholderPrices: Record<string, number> = {
+      "ait-bougmez-happy-valley-trek": 145,
+      "imlil-high-atlas-valleys-trek": 65,
+      "agafay-stone-desert-sunset-dinner": 75,
+      "merzouga-erg-chebbi-luxury-camp": 340,
+      "amazigh-village-immersion-cooking": 70,
+      "marrakech-kasbahs-dades-sahara-4-days": 490,
+      "grand-morocco-private-expedition-8-days": 1150,
+      "marrakech-high-atlas-8-day-mountain-biking": 1050,
+      "mgoun-7-day-trek": 690,
+      "ait-bougmez-valley-discovery": 540,
+      "draa-valley-dunes-oasis": 640,
+      "essaouira-atlantic-coast-ramparts-trek": 334,
+    };
+
     let importedCount = 0;
     let updatedImagesCount = 0;
     const batch = db.batch();
@@ -55,6 +70,22 @@ export async function POST(request: NextRequest) {
           legacyPlaceholderImages.has(existing.image)
         ) {
           patch.image = doc.image;
+        }
+        if (
+          legacyPlaceholderPrices[doc.slug] !== undefined &&
+          Number(existing.priceEur) === legacyPlaceholderPrices[doc.slug] &&
+          doc.priceEur !== legacyPlaceholderPrices[doc.slug]
+        ) {
+          patch.priceEur = doc.priceEur;
+        }
+        if (
+          "galleryImages" in doc &&
+          Array.isArray(doc.galleryImages) &&
+          doc.galleryImages.length > 0 &&
+          (!Array.isArray(existing.galleryImages) ||
+            existing.galleryImages.length === 0)
+        ) {
+          patch.galleryImages = doc.galleryImages;
         }
         if (
           "overnightStyle" in doc &&
