@@ -81,6 +81,11 @@ export const EXCURSION_READINESS_BY_SLUG: Record<
     maxAltitudeMeters: 2260,
     bestSeasons: ["spring", "autumn", "winter"],
   },
+  "essaouira-atlantic-coast-ramparts-trek": {
+    difficultyLevel: "moderate",
+    maxAltitudeMeters: 350,
+    bestSeasons: ["spring", "summer", "autumn", "winter"],
+  },
 };
 
 export function normalizeDifficultyLevel(raw?: unknown): DifficultyLevel {

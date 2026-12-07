@@ -203,6 +203,10 @@ export async function getExcursions(
           image: String(
             data.image || matchedFallback?.image || "/images/atlas-hiking.jpg"
           ),
+          galleryImages:
+            Array.isArray(data.galleryImages) && data.galleryImages.length > 0
+              ? data.galleryImages.map(String).filter(Boolean)
+              : matchedFallback?.galleryImages,
           summary,
           seoDescription: summary || title,
           highlights: readLocalizedStringList(

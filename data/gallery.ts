@@ -155,6 +155,13 @@ export const excursionCoverCaptions: Record<string, LocalizedText> = {
     es: "Un guía local y una caravana de dromedarios cargados cruzando dunas doradas del Sáhara salpicadas de arbustos del desierto y palmeras de oasis al fondo.",
     zh: "当地向导与驮运装备的骆驼商队穿越阳光照耀的金色撒哈拉沙丘，沙间点缀着翠绿耐旱灌木与远处绿洲棕榈。",
   },
+  "essaouira-atlantic-coast-ramparts-trek": {
+    en: "A local guide leading trekkers along a rocky Atlantic cliffside balcony trail overlooking a deserted golden beach and rolling ocean waves south of Essaouira.",
+    fr: "Un guide local menant les randonneurs sur un sentier en balcon au-dessus d'une plage dorée déserte et des vagues de l'Atlantique au sud d'Essaouira.",
+    de: "Ein lokaler Guide führt Wanderer auf einem felsigen Klippenpfad hoch über einem einsamen goldenen Strand und den Wellen des Atlantiks südlich von Essaouira.",
+    es: "Un guía local liderando a los senderistas por un camino en balcón sobre acantilados atlánticos con vistas a una playa dorada desierta al sur de Essaouira.",
+    zh: "当地向导引领徒步者穿行在索维拉以南的大西洋岩石崖壁步道上，俯瞰静谧金色沙滩与翻涌海浪。",
+  },
 };
 
 const rawGalleryItems: RawGalleryItem[] = [
@@ -870,23 +877,23 @@ const rawGalleryItems: RawGalleryItem[] = [
   {
     id: "moroccan-outdoor-carpet-meal-sharing",
     image: "/images/gallery/moroccan-outdoor-carpet-meal-sharing.jpg",
-    category: "amazigh-culture",
-    location: LOC_MOROCCO,
+    category: "multiday-tours",
+    location: LOC_ATLANTIC,
     orientation: "landscape",
-    excursionSlug: "amazigh-village-immersion-cooking",
+    excursionSlug: "essaouira-atlantic-coast-ramparts-trek",
     title: {
-      en: "Outdoor Moroccan Meal on Woven Carpets",
-      fr: "Repas Marocain Partagé sur Tapis Tissés",
-      de: "Gemeinsames Essen auf Gewebten Teppichen",
-      es: "Comida Marroquí al Aire Libre sobre Alfombras",
-      zh: "编织地毯上的户外摩洛哥餐聚",
+      en: "Coastal Dune Bivouac Breakfast on Woven Carpets",
+      fr: "Petit-Déjeuner au Bivouac Côtier sur Tapis Tissés",
+      de: "Frühstück im Küstenbiwak auf Gewebten Teppichen",
+      es: "Desayuno en Vivac Costero sobre Alfombras Tejidas",
+      zh: "大西洋海滨沙丘营地的传统地毯早餐",
     },
     description: {
-      en: "Travelers seated together outdoors on striped woven mats sharing fresh bread and traditional Moroccan dishes.",
-      fr: "Voyageurs assis ensemble en plein air sur des tapis tissés à rayures pour partager pain frais et plats marocains traditionnels.",
-      de: "Reisende sitzen gemeinsam im Freien auf gestreiften Webteppichen und teilen frisches Brot sowie traditionelle marokkanische Gerichte.",
-      es: "Viajeros sentados al aire libre sobre alfombras tejidas a rayas compartiendo pan fresco y platos tradicionales marroquíes.",
-      zh: "旅客们围坐在户外的条纹编织地毯上，共享新鲜面包与地道摩洛哥料理。",
+      en: "Travelers and their local guide gathered outdoors on woven Berber carpets amid coastal sand dunes sharing fresh bread, tea, and morning hospitality.",
+      fr: "Voyageurs et guide local réunis en plein air sur des tapis tissés au cœur des dunes côtières pour partager pain frais, thé et convivialité matinale.",
+      de: "Reisende und ihr lokaler Guide sitzen auf gewebten Teppichen inmitten der Küstendünen bei frischem Brot, Tee und herzlicher Gastfreundschaft.",
+      es: "Viajeros y su guía local reunidos al aire libre sobre alfombras tejidas entre dunas costeras compartiendo pan fresco, té y hospitalidad matinal.",
+      zh: "旅客与当地向导围坐在海滨沙丘间的编织地毯上，共享新鲜面包、热茶与清晨的温暖款待。",
     },
   },
   {
@@ -1073,7 +1080,7 @@ const rawGalleryItems: RawGalleryItem[] = [
     category: "multiday-tours",
     location: LOC_ATLANTIC,
     orientation: "landscape",
-    excursionSlug: "grand-morocco-private-expedition-8-days",
+    excursionSlug: "essaouira-atlantic-coast-ramparts-trek",
     title: {
       en: "Atlantic Coastal Cliff Trekking",
       fr: "Randonnée sur les Falaises Atlantiques",
@@ -1095,7 +1102,7 @@ const rawGalleryItems: RawGalleryItem[] = [
     category: "multiday-tours",
     location: LOC_ATLANTIC,
     orientation: "landscape",
-    excursionSlug: "grand-morocco-private-expedition-8-days",
+    excursionSlug: "essaouira-atlantic-coast-ramparts-trek",
     title: {
       en: "Cliffside Pause Overlooking the Ocean",
       fr: "Pause Panoramique au-dessus de l'Océan",
@@ -1117,7 +1124,7 @@ const rawGalleryItems: RawGalleryItem[] = [
     category: "multiday-tours",
     location: LOC_ATLANTIC,
     orientation: "landscape",
-    excursionSlug: "grand-morocco-private-expedition-8-days",
+    excursionSlug: "essaouira-atlantic-coast-ramparts-trek",
     title: {
       en: "Traditional Caidal & Expedition Camp",
       fr: "Campement Caïdal et Tentes d'Expédition",

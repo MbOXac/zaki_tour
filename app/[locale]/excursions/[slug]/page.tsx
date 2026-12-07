@@ -36,8 +36,11 @@ import PriceDisplay from "@/components/PriceDisplay";
 import GearChecklistDrawer from "@/components/GearChecklistDrawer";
 import TripRouteVisualizer from "@/components/TripRouteVisualizer";
 import TripStickyBookingCard from "@/components/TripStickyBookingCard";
+import TripPhotoStrip, {
+  type TripGalleryPhoto,
+} from "@/components/TripPhotoStrip";
 import { getDefaultGearChecklist } from "@/lib/readiness";
-import { getExcursionCoverCaption } from "@/data/gallery";
+import { getExcursionCoverCaption, getLocalizedGallery } from "@/data/gallery";
 import { getRouteWaypoints } from "@/data/routeProfiles";
 
 export const revalidate = 300;
@@ -96,6 +99,21 @@ export default async function ExcursionDetailPage({
   const pillars = getExperiencePillars(locale);
   const coverCaption = getExcursionCoverCaption(excursion.slug, locale);
   const routeWaypoints = getRouteWaypoints(excursion.slug, excursion.category);
+  const localizedGallery = getLocalizedGallery(locale);
+  const galleryByImage = new Map(
+    localizedGallery.map((g) => [g.image, g])
+  );
+  const tripGalleryPhotos: TripGalleryPhoto[] = (excursion.galleryImages || [])
+    .filter(Boolean)
+    .map((src) => {
+      const matched = galleryByImage.get(src);
+      return {
+        src,
+        alt: matched?.description || matched?.title || excursion.title,
+        title: matched?.title,
+        caption: matched?.description,
+      };
+    });
   const related = allExcursions
     .filter((item) => item.slug !== excursion.slug)
     .slice(0, 3);
@@ -137,6 +155,11 @@ export default async function ExcursionDetailPage({
         <HeroCinematicLoop
           reel={categoryReel}
           leadImage={{ src: excursion.image, alt: excursion.title }}
+          customScenes={
+            tripGalleryPhotos.length > 0
+              ? tripGalleryPhotos.map((p) => ({ src: p.src, alt: p.alt }))
+              : undefined
+          }
           overlayVariant="page"
         />
 
@@ -303,6 +326,10 @@ export default async function ExcursionDetailPage({
               </div>
 
               <TripRouteVisualizer locale={locale} waypoints={routeWaypoints} />
+
+              {tripGalleryPhotos.length > 0 && (
+                <TripPhotoStrip locale={locale} photos={tripGalleryPhotos} />
+              )}
 
               <div>
                 <h2 className="font-serif text-3xl font-medium text-forest">

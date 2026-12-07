@@ -219,15 +219,42 @@ const SCENE_DURATION_MS = 4000;
 interface HeroCinematicLoopProps {
   reel?: CinematicReelKey;
   leadImage?: { src: string; alt: string };
+  customScenes?: { src: string; alt: string }[];
   overlayVariant?: "hero" | "page";
 }
+
+const MOTION_CYCLE: HeroScene["motion"][] = [
+  "kb-zoom-in",
+  "kb-zoom-out",
+  "kb-pan-right",
+];
 
 export default function HeroCinematicLoop({
   reel = "home",
   leadImage,
+  customScenes,
   overlayVariant = "hero",
 }: HeroCinematicLoopProps) {
+  const customKey = (customScenes || []).map((s) => s.src).join("|");
+
   const scenes = useMemo<HeroScene[]>(() => {
+    if (customScenes && customScenes.length > 0) {
+      const seen = new Set<string>();
+      const list: HeroScene[] = [];
+      for (const item of customScenes) {
+        const src = item.src?.trim();
+        if (!src || seen.has(src)) continue;
+        seen.add(src);
+        list.push({
+          src,
+          alt: item.alt || "Zaki Tours & Adventures Morocco",
+          motion: MOTION_CYCLE[list.length % MOTION_CYCLE.length],
+          objectPosition: "object-center",
+        });
+      }
+      if (list.length > 0) return list;
+    }
+
     const base = REELS[reel] || REELS.home;
     if (!leadImage?.src) return base;
 
@@ -242,7 +269,8 @@ export default function HeroCinematicLoop({
       },
       ...deduped,
     ];
-  }, [reel, leadImage?.src, leadImage?.alt]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reel, leadImage?.src, leadImage?.alt, customKey]);
 
   const [state, setState] = useState<{
     activeIndex: number;

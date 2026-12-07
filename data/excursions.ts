@@ -78,6 +78,7 @@ export interface ExcursionItem {
   gearChecklist?: string[];
   priceEur: number;
   image: string;
+  galleryImages?: string[];
   summary: string;
   seoDescription: string;
   highlights: string[];
@@ -106,6 +107,7 @@ interface RawExcursion {
   category: ExperienceCategorySlug;
   priceEur: number;
   image: string;
+  galleryImages?: string[];
   featured?: boolean;
   title: LocalizedText;
   duration: LocalizedText;
@@ -2651,6 +2653,516 @@ const rawExcursions: RawExcursion[] = [
       ],
     },
   },
+  {
+    id: "ex-12",
+    slug: "essaouira-atlantic-coast-ramparts-trek",
+    category: "multiday-tours",
+    priceEur: 334,
+    image: "/images/excursions/essaouira-atlantic-coast-ramparts-trek.jpg",
+    galleryImages: [
+      "/images/gallery/morocco-atlantic-coastal-cliff-trek.jpg",
+      "/images/gallery/morocco-atlantic-coast-hikers-overlook.jpg",
+      "/images/gallery/morocco-coastal-dunes-caidal-camp.jpg",
+      "/images/gallery/moroccan-outdoor-carpet-meal-sharing.jpg",
+    ],
+    featured: true,
+    title: {
+      en: "Essaouira Atlantic Coast & Ramparts Trek",
+      fr: "Rivages et Remparts d'Essaouira",
+      de: "Essaouira: Atlantikküste & Festungsmauern Trekking",
+      es: "Costas y Murallas de Essaouira — Trek Atlántico",
+      zh: "索维拉大西洋海岸与古城墙徒步之旅",
+    },
+    duration: {
+      en: "8 Days / 7 Nights",
+      fr: "8 Jours / 7 Nuits",
+      de: "8 Tage / 7 Nächte",
+      es: "8 Días / 7 Noches",
+      zh: "8 天 / 7 晚",
+    },
+    location: {
+      en: "Marrakech · Tafdna · Sidi Kaouki · Cap Sim · Essaouira",
+      fr: "Marrakech · Tafdna · Sidi Kaouki · Cap Sim · Essaouira",
+      de: "Marrakesch · Tafdna · Sidi Kaouki · Cap Sim · Essaouira",
+      es: "Marrakech · Tafdna · Sidi Kaouki · Cap Sim · Essaouira",
+      zh: "马拉喀什 · 塔夫德纳 · 西迪卡乌基 · 西姆角 · 索维拉",
+    },
+    groupType: {
+      en: "Private or Small Group",
+      fr: "Privé ou Petit Groupe",
+      de: "Privat oder Kleingruppe",
+      es: "Privado o Grupo Reducido",
+      zh: "私人或精品小团",
+    },
+    difficulty: {
+      en: "Moderate",
+      fr: "Modéré",
+      de: "Mittel",
+      es: "Moderado",
+      zh: "中等",
+    },
+    overnightStyle: {
+      en: "Marrakech & Essaouira Riads + Coastal Bivouac Camps",
+      fr: "Riads à Marrakech & Essaouira + Bivouacs Côtiers",
+      de: "Riads in Marrakesch & Essaouira + Küstenbiwaks",
+      es: "Riads en Marrakech y Essaouira + Vivacs Costeros",
+      zh: "马拉喀什与索维拉庭院旅馆 + 大西洋海滨营地",
+    },
+    summary: {
+      en: "Walk Morocco's wild Atlantic coast south of historic Essaouira (ancient Mogador) through the land of the Haha Amazigh tribe and rare argan forests. Enjoy a mild year-round 20–25°C climate as pack camels carry camp gear along deserted beaches, Ihihane villages, wind-sculpted sea cliffs, and a freshwater waterfall bivouac before arriving beneath Essaouira's ramparts.",
+      fr: "Parcourez la côte atlantique sauvage au sud d'Essaouira (l'ancienne Mogador), au cœur du pays de la tribu Haha et des forêts d'arganiers. Sous un climat doux toute l'année (20 à 25 °C), marchez avec nos dromadaires de bât de plages désertes en villages des Ihihanes et falaises sculptées par le vent jusqu'aux remparts d'Essaouira.",
+      de: "Erwandern Sie Marokkos wilde Atlantikküste südlich des historischen Essaouira (altes Mogador) im Land des Haha-Stammes und der seltenen Arganwälder. Bei ganzjährig milden 20–25 °C begleiten Packkamele Ihre Tour über einsame Strände, Ihihane-Dörfer und windgeformte Klippen bis zu den Stadtmauern von Essaouira.",
+      es: "Recorre a pie la costa atlántica salvaje al sur de la histórica Essaouira (antigua Mogador), en tierras de la tribu amazigh Haha y sus bosques de argán. Bajo un clima templado todo el año (20–25 °C), camina junto a dromedarios de carga por playas desiertas, aldeas ihihanes y acantilados esculpidos hasta las murallas de Essaouira.",
+      zh: "徒步探索摩洛哥历史名城索维拉（古摩加多尔）以南的原生态大西洋海岸，深入哈哈（Haha）阿马齐格部落领地与珍稀阿甘树林。这里全年气候宜人（20–25°C），骆驼驼队全程运载营地装备，带您穿行无人金色海滩、海滨村落与风蚀海崖，最终抵达索维拉古城墙。",
+    },
+    highlights: {
+      en: [
+        "Year-round mild Atlantic climate (20–25°C) — ideal even when inland Morocco is hot or the High Atlas is snowy",
+        "Trek across the Tagant argan-tree plateau where coastal winds shape the rare trees toward the ocean",
+        "Swim at secluded Tigart-n-Boufous cove and rinse beneath a natural freshwater waterfall beside a dune beach bivouac",
+        "Walk dramatic balcony cliff trails and deserted golden beaches escorted by our local guide, cook, and pack camels",
+        "Pass Sidi Ahmed Sayh, Sidi Kaouki, and camp near the Cap Sim lighthouse before walking through eucalyptus & mimosa groves into Essaouira",
+        "Includes 2 nights in a comfortable Marrakech riad, 1 night in Essaouira medina, and 4 nights in scenic coastal bivouacs",
+      ],
+      fr: [
+        "Climat océanique doux toute l'année (20 à 25 °C) — idéal quand l'intérieur est brûlant ou la montagne enneigée",
+        "Traversée du plateau de Tagant et sa forêt d'arganiers penchés par les vents dominants de l'Atlantique",
+        "Baignade sur la crique isolée de Tigart-n-Boufous et bivouac splendide avec dunes et cascade d'eau douce",
+        "Sentiers en balcon sur des falaises sculptées et plages désertes, accompagnés par notre guide, cuisinier et dromadaires de bât",
+        "Étapes par Sidi Ahmed Sayh, Sidi Kaouki et bivouac au pied du phare de Cap Sim avant les forêts d'eucalyptus et mimosas vers Essaouira",
+        "Inclut 2 nuits en riad/hôtel confortable à Marrakech, 1 nuit à Essaouira et 4 nuits en bivouacs côtiers",
+      ],
+      de: [
+        "Ganzjährig mildes Atlantikklima (20–25 °C) – perfekt bei Sommerhitze im Inland oder Winterkälte im Gebirge",
+        "Wanderung über das Tagant-Plateau durch windgebeugte Arganwälder im Land der Haha-Berber",
+        "Baden an der einsamen Bucht von Tigart-n-Boufous und Biwak mit Süßwasserfall und Dünen direkt am Strand",
+        "Spektakuläre Klippenpfade und einsame Strände mit lokalem Guide, Expeditionskoch und Packkamelen",
+        "Über Sidi Ahmed Sayh, Sidi Kaouki und Biwak am Leuchtturm von Cap Sim durch Eukalyptus- und Mimosenwälder nach Essaouira",
+        "Inklusive 2 Nächten in einem komfortablen Riad/Hotel in Marrakesch, 1 Nacht in Essaouira und 4 Küstenbiwaks",
+      ],
+      es: [
+        "Clima atlántico suave todo el año (20–25 °C), ideal cuando hace calor en el interior o frío en el Atlas",
+        "Ascenso a la meseta de Tagant entre bosques de argán moldeados por los vientos dominantes del océano",
+        "Baño en la playa solitaria de Tigart-n-Boufous y vivac espectacular con dunas y cascada de agua dulce",
+        "Caminos en balcón sobre acantilados esculpidos y playas desiertas con guía local, cocinero y dromedarios de carga",
+        "Etapas por Sidi Ahmed Sayh, Sidi Kaouki y campamento junto al faro de Cap Sim antes de entrar a Essaouira entre eucaliptos y mimosas",
+        "Incluye 2 noches en riad/hotel confortable en Marrakech, 1 noche en Essaouira y 4 noches en vivacs costeros",
+      ],
+      zh: [
+        "大西洋沿岸全年 20–25°C 温和气候，无论盛夏避暑或冬季暖行皆宜",
+        "穿越塔甘特（Tagant）高原珍稀阿甘树林，感受海风雕琢的自然奇观",
+        "在静谧无人的蒂加尔特海滩（Tigart-n-Boufous）畅游，并在拥有天然淡水瀑布的海滨沙丘营地露营",
+        "由当地专业向导、营地厨师及骆驼驼队全程护航，徒步风蚀悬崖栈道与开阔金色海滩",
+        "途经西迪艾哈迈德萨伊海滩、西迪卡乌基与西姆角灯塔营地，穿过桉树与含羞草林步入索维拉古城",
+        "包含马拉喀什 2 晚舒适庭院/酒店、索维拉 1 晚特色住宿及 4 晚大西洋海滨营地体验",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          step: "Day 1",
+          title: "Arrival in Marrakech",
+          detail:
+            "Arrival in Marrakech and welcome transfer to a traditional riad in the heart of the city. Evening at leisure to settle in before the Atlantic coast trek.",
+        },
+        {
+          step: "Day 2",
+          title: "Transfer to the Atlantic Coast & Tafdna Fishing Village",
+          detail:
+            "Private road transfer westward toward Morocco's Atlantic shore and the coastal territory of the Haha Amazigh tribe. Arrive beside the quiet fishing village of Tafdna, where our first coastal camp is pitched.",
+        },
+        {
+          step: "Day 3",
+          title: "Tagant Argan Plateau, Tigart-n-Boufous & Sidi Ahmed Sayh",
+          detail:
+            "Our coastal trek begins with our pack camels. Just past Tafdna we climb onto the Tagant plateau through a forest of rare argan trees leaning with the prevailing ocean wind. Descend rapidly to the tiny secluded beach of Tigart-n-Boufous for a quiet swim all to ourselves, then follow a cliffside corniche trail to the broad beach of Sidi Ahmed Sayh, where the local saint's shrine watches over our bivouac.",
+        },
+        {
+          step: "Day 4",
+          title: "Balcony Cliff Trails & Freshwater Waterfall Bivouac",
+          detail:
+            "Leave the beach behind and walk an exhilarating balcony trail high above Atlantic cliffs dramatically sculpted by wind and ocean currents. Reach one of the most memorable bivouacs of the journey — pitched right beside the sand with small dunes nearby and a natural freshwater waterfall to rinse off after an ocean swim.",
+        },
+        {
+          step: "Day 5",
+          title: "Beach-to-Beach Trek via Sidi Kaouki to Cap Sim Lighthouse",
+          detail:
+            "Continue trekking north from one sweeping deserted beach to the next — where cows and goats sometimes rest along the shore. Pass Sidi Kaouki, a lively water-sports spot watched over by another beloved saint of the Haha region, before approaching Cap Sim to pitch camp near the lighthouse.",
+        },
+        {
+          step: "Day 6",
+          title: "Eucalyptus & Mimosa Forests into Historic Essaouira",
+          detail:
+            "A fresher ocean breeze greets us as we approach Essaouira (ancient Mogador). Walk through fragrant eucalyptus and mimosa forests, cross the wide sweeping beach, and enter Essaouira in the early afternoon. Check into a comfortable hotel or family riad and explore the historic ramparts, fishing port, and UNESCO medina.",
+        },
+        {
+          step: "Day 7",
+          title: "Return to Marrakech & Free Afternoon",
+          detail:
+            "Enjoy a relaxed morning by the sea before our private return transfer back to Marrakech around midday. Free afternoon to explore the historic Red City's souks, gardens, and squares; overnight in a comfortable riad or hotel.",
+        },
+        {
+          step: "Day 8",
+          title: "Departure from Marrakech",
+          detail:
+            "End of your Atlantic coast and ramparts journey with onward departure transfer from Marrakech.",
+        },
+      ],
+      fr: [
+        {
+          step: "Jour 1",
+          title: "Arrivée à Marrakech",
+          detail:
+            "Arrivée à Marrakech et installation dans un riad confortable de la ville. Soirée libre pour prendre vos marques avant la randonnée côtière.",
+        },
+        {
+          step: "Jour 2",
+          title: "Transfert vers la Côte Atlantique & Village de Tafdna",
+          detail:
+            "Transfert en véhicule vers la côte atlantique et le pays de la tribu Haha. Installation de notre premier campement côtier tout près du village de pêcheurs de Tafdna.",
+        },
+        {
+          step: "Jour 3",
+          title: "Plateau de Tagant, Tigart-n-Boufous & Sidi Ahmed Sayh",
+          detail:
+            "Début de la marche avec nos dromadaires de bât. Juste après le village, nous montons sur le plateau de Tagant (forêt d'arganiers) où les arbres se penchent pour montrer la direction du vent dominant. Descente rapide vers la petite plage isolée de Tigart-n-Boufous pour une baignade en toute tranquillité, puis sentier en corniche jusqu'à la grande plage de Sidi Ahmed Sayh, où ce saint de la région veille sur notre bivouac.",
+        },
+        {
+          step: "Jour 4",
+          title: "Sentier en Balcon & Bivouac à la Cascade d'Eau Douce",
+          detail:
+            "Nous quittons la plage pour un superbe chemin en balcon surplombant des falaises sculptées par les vents et les courants marins. Arrivée sur un site de bivouac splendide : la plage toute proche, de petites dunes à proximité et une cascade d'eau douce naturelle pour la douche après la baignade.",
+        },
+        {
+          step: "Jour 5",
+          title: "De Plage en Plage par Sidi Kaouki jusqu'au Cap Sim",
+          detail:
+            "De plage déserte en plage déserte — où se reposent parfois vaches et chèvres — la marche se poursuit vers le nord. Passage par Sidi Kaouki, station de sports nautiques protégée par un autre saint de la région de Haha, avant de s'approcher du Cap Sim pour installer le bivouac au pied du phare.",
+        },
+        {
+          step: "Jour 6",
+          title: "Forêts d'Eucalyptus & Mimosas jusqu'à Essaouira",
+          detail:
+            "Le vent devient plus frais à l'approche d'Essaouira (l'ancienne Mogador). Après avoir traversé les forêts d'eucalyptus et de mimosas puis la grande plage, arrivée à Essaouira en début d'après-midi. Nuit en hôtel ou maison familiale confortable et visite libre des remparts et de la médina.",
+        },
+        {
+          step: "Jour 7",
+          title: "Retour à Marrakech & Après-Midi Libre",
+          detail:
+            "Transfert retour vers Marrakech en milieu de journée. Après-midi libre pour découvrir les souks, monuments et ruelles de cette ville historique ; nuit en riad ou hôtel confortable.",
+        },
+        {
+          step: "Jour 8",
+          title: "Fin du Voyage & Retour",
+          detail:
+            "Fin de votre randonnée entre rivages atlantiques et remparts d'Essaouira, et transfert pour votre vol retour.",
+        },
+      ],
+      de: [
+        {
+          step: "Tag 1",
+          title: "Ankunft in Marrakesch",
+          detail:
+            "Ankunft in Marrakesch und Übernachtung in einem komfortablen Riad mitten in der Stadt.",
+        },
+        {
+          step: "Tag 2",
+          title: "Transfer an die Atlantikküste & Fischerdorf Tafdna",
+          detail:
+            "Fahrt an die marokkanische Atlantikküste ins Gebiet des Haha-Stammes. Unser erstes Küstencamp wird neben dem beschaulichen Fischerdorf Tafdna errichtet.",
+        },
+        {
+          step: "Tag 3",
+          title: "Tagant-Arganplateau, Tigart-n-Boufous & Sidi Ahmed Sayh",
+          detail:
+            "Start der Küstenwanderung begleitet von Packkamelen. Hinter Tafdna steigen wir zum Tagant-Plateau durch einen Arganwald auf, dessen Bäume sich im vorherrschenden Meereswind neigen. Rascher Abstieg zur einsamen Bucht Tigart-n-Boufous für ein ungestörtes Bad, danach auf einem Klippenpfad zum weiten Strand von Sidi Ahmed Sayh für das Biwak.",
+        },
+        {
+          step: "Tag 4",
+          title: "Panoramapfad über Klippen & Biwak am Süßwasserfall",
+          detail:
+            "Wir verlassen den Strand für einen beeindruckenden Höhenpfad über wind- und wellengeformten Atlantikklippen. Traumhafter Biwakplatz direkt neben Strand und kleinen Dünen – mit einem natürlichen Süßwasserfall als Dusche nach dem Schwimmen.",
+        },
+        {
+          step: "Tag 5",
+          title: "Von Strand zu Strand über Sidi Kaouki nach Cap Sim",
+          detail:
+            "Weiter nordwärts von Strand zu Strand vorbei an Sidi Kaouki, einem beliebten Wassersportort und Heiligtum der Haha-Region. Zum Übernachten nähern wir uns Cap Sim und schlagen das Biwak am Fuß des Leuchtturms auf.",
+        },
+        {
+          step: "Tag 6",
+          title: "Eukalyptus- & Mimosenwälder bis nach Essaouira",
+          detail:
+            "Frischere Meeresbrise auf dem Weg nach Essaouira (altes Mogador). Durch duftende Eukalyptus- und Mimosenwälder und über den weiten Strand erreichen wir Essaouira am frühen Nachmittag. Übernachtung im komfortablen Hotel oder Familien-Riad und Stadtbesichtigung.",
+        },
+        {
+          step: "Tag 7",
+          title: "Rückkehr nach Marrakesch & Freier Nachmittag",
+          detail:
+            "Rücktransfer nach Marrakesch gegen Mittag. Freier Nachmittag zur Erkundung der historischen Königsstadt und Übernachtung im komfortablen Riad oder Hotel.",
+        },
+        {
+          step: "Tag 8",
+          title: "Ende der Reise & Abreise",
+          detail:
+            "Abschied von Marokko und Abreisetransfer ab Marrakesch.",
+        },
+      ],
+      es: [
+        {
+          step: "Día 1",
+          title: "Llegada a Marrakech",
+          detail:
+            "Llegada a Marrakech y noche en un riad tradicional en la ciudad antes de iniciar la ruta atlántica.",
+        },
+        {
+          step: "Día 2",
+          title: "Traslado a la Costa Atlántica y Aldea de Tafdna",
+          detail:
+            "Traslado por carretera hacia la costa atlántica y las tierras de la tribu Haha. Primer campamento costero junto al pueblo pesquero de Tafdna.",
+        },
+        {
+          step: "Día 3",
+          title: "Meseta de Tagant, Tigart-n-Boufous y Sidi Ahmed Sayh",
+          detail:
+            "Comienza la caminata con dromedarios de carga. Ascendemos a la meseta de Tagant entre bosques de argán inclinados por el viento dominante del océano. Descenso rápido a la pequeña playa desierta de Tigart-n-Boufous para un baño tranquilo, y luego sendero en cornisa hasta la gran playa de Sidi Ahmed Sayh, donde acampamos.",
+        },
+        {
+          step: "Día 4",
+          title: "Camino en Balcón y Vivac junto a la Cascada de Agua Dulce",
+          detail:
+            "Dejamos la playa por un espectacular sendero en balcón sobre acantilados esculpidos por el viento y las corrientes marinas. Llegada a un vivac inolvidable junto a la playa y pequeñas dunas, con una cascada de agua dulce natural para ducharse tras el baño.",
+        },
+        {
+          step: "Día 5",
+          title: "De Playa en Playa por Sidi Kaouki hasta el Faro de Cap Sim",
+          detail:
+            "Avanzamos hacia el norte de playa en playa hasta Sidi Kaouki, estación de deportes náuticos custodiada por otro santo venerado de la región Haha. Aproximación a Cap Sim para instalar el vivac al pie del faro.",
+        },
+        {
+          step: "Día 6",
+          title: "Bosques de Eucaliptos y Mimosas hacia Essaouira",
+          detail:
+            "La brisa marina refresca al acercarnos a Essaouira. Tras cruzar bosques de eucaliptos y mimosas y la gran playa, llegamos a Essaouira a primera hora de la tarde. Noche en hotel o casa familiar confortable y visita a las murallas y la medina.",
+        },
+        {
+          step: "Día 7",
+          title: "Regreso a Marrakech y Tarde Libre",
+          detail:
+            "Traslado de regreso a Marrakech hacia el mediodía. Tarde libre para disfrutar de esta ciudad histórica; noche en riad u hotel confortable.",
+        },
+        {
+          step: "Día 8",
+          title: "Fin del Viaje y Regreso",
+          detail:
+            "Fin del recorrido por las costas y murallas de Essaouira y traslado de salida en Marrakech.",
+        },
+      ],
+      zh: [
+        {
+          step: "第 1 天",
+          title: "抵达马拉喀什",
+          detail:
+            "抵达马拉喀什，入住市区舒适传统庭院旅馆（Riad），休整适应，为大西洋海岸徒步做好准备。",
+        },
+        {
+          step: "第 2 天",
+          title: "前往大西洋海岸与塔夫德纳（Tafdna）渔村",
+          detail:
+            "乘车向西前往大西洋沿岸及哈哈（Haha）阿马齐格部落区域，在宁静的塔夫德纳渔村旁搭建首晚海滨营地。",
+        },
+        {
+          step: "第 3 天",
+          title: "塔甘特阿甘树高原、蒂加尔特海滩与西迪艾哈迈德萨伊",
+          detail:
+            "与骆驼驼队正式启程徒步。离开渔村后登上塔甘特高原，穿过被大西洋海风吹拂而倾斜生长的珍稀阿甘树林；随后下至静谧无人的蒂加尔特（Tigart-n-Boufous）小海湾独享海泳，再沿悬崖栈道抵达开阔的西迪艾哈迈德萨伊海滩（Sidi Ahmed Sayh）安营扎寨。",
+        },
+        {
+          step: "第 4 天",
+          title: "风蚀海崖观景栈道与天然淡水瀑布营地",
+          detail:
+            "离开沙滩，沿凌空观景步道行进在风浪雕琢的壮观海崖之上。傍晚抵达全程最迷人的海滨营地：紧邻沙滩与小型沙丘，更有天然淡水瀑布可供海泳后冲淋休憩。",
+        },
+        {
+          step: "第 5 天",
+          title: "海滩连穿：经西迪卡乌基至西姆角（Cap Sim）灯塔",
+          detail:
+            "继续一路向北串连一片片无人金色沙滩（偶见牛羊悠闲卧于海畔），途经水上运动胜地西迪卡乌基（Sidi Kaouki），傍晚抵达西姆角，在灯塔脚下扎营过夜。",
+        },
+        {
+          step: "第 6 天",
+          title: "穿越桉树与含羞草林抵达索维拉古城",
+          detail:
+            "海风渐趋凉爽清爽，穿过芬芳的桉树林与含羞草林，踏过绵长的海滨沙滩，于午后初抵历史名城索维拉（古摩加多尔）。入住舒适酒店或家族庭院，漫游海防城墙、渔港与麦地那老城。",
+        },
+        {
+          step: "第 7 天",
+          title: "返回马拉喀什与自由探索",
+          detail:
+            "上午乘车返回马拉喀什，午间抵达。下午自由探索这座历史悠久的红城集市与古迹，夜宿舒适庭院或酒店。",
+        },
+        {
+          step: "第 8 天",
+          title: "行程圆满结束与返程",
+          detail:
+            "索维拉大西洋海岸与古城墙徒步之旅圆满结束，安排马拉喀什送机返程。",
+        },
+      ],
+    },
+    included: {
+      en: [
+        "Certified local English/French-speaking mountain & coastal guide",
+        "Dedicated expedition cook preparing fresh meals along the trail",
+        "Round-trip private vehicle transfers between Marrakech and the Essaouira Atlantic coast",
+        "Pack camels and camel drivers transporting luggage & camp gear along the coast",
+        "Full-board meals during the coastal trek (breakfasts, lunches, and dinners)",
+        "4 nights in scenic coastal bivouac camps (tents & camp mattresses provided)",
+        "Comfortable hotel or riad stays: 2 nights in Marrakech & 1 night in Essaouira",
+      ],
+      fr: [
+        "Services d'un guide local diplômé accompagnant tout le séjour",
+        "Un cuisinier dédié préparant des repas frais durant toute la randonnée",
+        "Transport en véhicule aller et retour entre Marrakech et la côte d'Essaouira",
+        "Dromadaires de bât et chameliers pour le portage des bagages et du camp sur la côte",
+        "Pension complète pendant toute la randonnée côtière",
+        "4 nuits en bivouacs côtiers (tentes et matelas fournis)",
+        "Hébergement en hôtel ou riad confortable : 2 nuits à Marrakech et 1 nuit à Essaouira",
+      ],
+      de: [
+        "Zertifizierter lokaler Wanderführer für die gesamte Tour",
+        "Eigener Expeditionskoch für frische Verpflegung unterwegs",
+        "Hin- und Rücktransfer im Fahrzeug zwischen Marrakesch und der Küste von Essaouira",
+        "Packkamele und Kamelführer für Gepäck- und Camp-Transport entlang der Küste",
+        "Vollpension während der gesamten Küstenwanderung",
+        "4 Nächte in traumhaften Küstenbiwaks (Zelte & Schlafmatten inklusive)",
+        "Komfortable Hotel- oder Riad-Unterkunft: 2 Nächte in Marrakesch & 1 Nacht in Essaouira",
+      ],
+      es: [
+        "Servicios de guía local certificado durante todo el recorrido",
+        "Cocinero de expedición preparando comidas frescas cada día de trekking",
+        "Traslados en vehículo ida y vuelta entre Marrakech y la costa de Essaouira",
+        "Dromedarios de carga y camelleros para el transporte de equipaje y campamento",
+        "Pensión completa durante toda la travesía costera",
+        "4 noches en vivacs costeros (tiendas y colchonetas incluidas)",
+        "Alojamiento en hotel o riad confortable: 2 noches en Marrakech y 1 noche en Essaouira",
+      ],
+      zh: [
+        "全程资深当地专业向导陪同讲解",
+        "专属随队营地厨师每日烹制新鲜餐食",
+        "马拉喀什往返索维拉大西洋海岸专车接送",
+        "海岸徒步全程骆驼驼队及牵驼人负责行李与营地装备运输",
+        "海岸徒步期间全程三餐（全膳食）",
+        "4 晚大西洋海滨精选营地露营（含帐篷与防潮睡垫）",
+        "舒适酒店或传统庭院住宿：马拉喀什 2 晚 + 索维拉 1 晚",
+      ],
+    },
+    excluded: {
+      en: [
+        "Meals in the cities of Marrakech and Essaouira",
+        "Bottled drinks and personal beverages",
+        "Tips for the local guide, cook, and camel team",
+        "International flights and personal travel/medical insurance",
+      ],
+      fr: [
+        "Repas en ville à Marrakech et à Essaouira",
+        "Boissons et dépenses personnelles",
+        "Pourboires pour l'équipe locale (guide, cuisinier, chameliers)",
+        "Vols internationaux et assurance voyage / rapatriement",
+      ],
+      de: [
+        "Mahlzeiten in den Städten Marrakesch und Essaouira",
+        "Getränke und persönliche Ausgaben",
+        "Trinkgelder für das lokale Team (Guide, Koch, Kamelführer)",
+        "Internationale Flüge sowie persönliche Reise- und Krankenversicherung",
+      ],
+      es: [
+        "Comidas en las ciudades de Marrakech y Essaouira",
+        "Bebidas y gastos personales",
+        "Propinas para el equipo local (guía, cocinero y camelleros)",
+        "Vuelos internacionales y seguro personal de viaje / médico",
+      ],
+      zh: [
+        "马拉喀什与索维拉市区内的个人餐食",
+        "瓶装饮料及个人消费",
+        "当地向导、厨师及驼队小费",
+        "国际往返机票及个人旅行/医疗保险",
+      ],
+    },
+    gearChecklist: {
+      en: [
+        "Broken-in lightweight hiking boots or sturdy trail shoes + sandals for beach walks",
+        "Daypack (20–30L) for water, camera, swimwear, and daily layers",
+        "Windproof shell or light fleece for the refreshing Atlantic breeze",
+        "Swimwear & quick-dry towel for secluded coves and the freshwater waterfall",
+        "Wide-brimmed sun hat, UV sunglasses, and high-SPF sunscreen",
+        "3-season sleeping bag for comfortable coastal bivouac nights",
+        "Headlamp with spare batteries & reusable water bottle (2L)",
+      ],
+      fr: [
+        "Chaussures de randonnée légères + sandales pour la plage et le bivouac",
+        "Sac à dos de jour (20–30 L) pour eau, maillot et coupe-vent",
+        "Coupe-vent léger et polaire pour la brise atlantique et les soirées",
+        "Maillot de bain et serviette microfibre pour les criques et la cascade d'eau douce",
+        "Chapeau de soleil, lunettes UV et crème solaire haute protection",
+        "Sac de couchage 3 saisons pour les nuits en bivouac côtier",
+        "Lampe frontale avec piles de rechange et gourde réutilisable (2 L)",
+      ],
+      de: [
+        "Eingelaufene leichte Wanderschuhe + Sandalen für Strand und Camp",
+        "Tagesrucksack (20–30 L) für Wasser, Badesachen und Windjacke",
+        "Winddichte Jacke oder leichtes Fleece für die frische Atlantikbrise",
+        "Badebekleidung & schnell trocknendes Handtuch für Buchten und Süßwasserfall",
+        "Sonnenhut, UV-Sonnenbrille und Sonnencreme mit hohem Lichtschutzfaktor",
+        "3-Jahreszeiten-Schlafsack für angenehme Küstenbiwak-Nächte",
+        "Stirnlampe mit Ersatzbatterien & wiederverwendbare Trinkflasche (2 L)",
+      ],
+      es: [
+        "Botas ligeras de senderismo o zapatillas de trail + sandalias para la playa",
+        "Mochila de día (20–30 L) para agua, bañador y cortavientos",
+        "Chaqueta cortavientos o forro ligero para la brisa atlántica",
+        "Bañador y toalla de secado rápido para las calas y la cascada de agua dulce",
+        "Sombrero de sol, gafas UV y protector solar de alta protección",
+        "Saco de dormir 3 estaciones para las noches de vivac en la costa",
+        "Linterna frontal con pilas de repuesto y cantimplora reutilizable (2 L)",
+      ],
+      zh: [
+        "轻便防滑徒步鞋 + 沙滩及营地凉鞋",
+        "20–30 升日用背包（装饮水、泳衣与防风外套）",
+        "轻薄防风外套或抓绒衫（应对大西洋海风与早晚温差）",
+        "泳衣与速干毛巾（用于静谧海湾游泳及淡水瀑布冲淋）",
+        "宽檐遮阳帽、防紫外线墨镜与高倍防晒霜",
+        "三季睡袋（适应海滨营地夜间气温）",
+        "头灯（含备用电池）与 2 升环保水壶",
+      ],
+    },
+    goodToKnow: {
+      en: [
+        "All-inclusive starting rate is €334 per person (excluding city meals in Marrakech/Essaouira, drinks, and tips), tailored to your group size.",
+        "Thanks to Essaouira's stable 20–25°C oceanic climate, this coastal trek runs smoothly year-round — an ideal escape in winter, spring, summer, or autumn.",
+        "Pack camels carry all heavy luggage and camp equipment so you hike light with just your daypack.",
+      ],
+      fr: [
+        "Le tarif tout compris démarre à 334 € par personne (hors repas en ville à Marrakech/Essaouira, boissons et pourboires), ajustable selon votre groupe.",
+        "Grâce au climat océanique presque invariable d'Essaouira (20 à 25 °C), cette randonnée est agréable toute l'année, été comme hiver.",
+        "Les dromadaires transportent les bagages et le matériel de bivouac : vous marchez léger avec un simple sac à la journée.",
+      ],
+      de: [
+        "Der Komplettpreis beginnt bei 334 € pro Person (ohne Stadtmahlzeiten in Marrakesch/Essaouira, Getränke und Trinkgelder) und passt sich Ihrer Gruppengröße an.",
+        "Dank des stabilen Küstenklimas von Essaouira (20–25 °C) ist dieses Trekking das ganze Jahr über ideal durchführbar.",
+        "Packkamele tragen das Hauptgepäck und die Camp-Ausrüstung, sodass Sie tagsüber entspannt mit leichtem Tagesrucksack wandern.",
+      ],
+      es: [
+        "El precio todo incluido parte desde 334 € por persona (sin comidas en ciudad en Marrakech/Essaouira, bebidas ni propinas), adaptable al tamaño del grupo.",
+        "Gracias al clima oceánico estable de Essaouira (20–25 °C), esta travesía costera es perfecta en cualquier estación del año.",
+        "Los dromedarios cargan con el equipaje principal y el campamento para que camines ligero con solo tu mochila de día.",
+      ],
+      zh: [
+        "全含起步价为每人 334 欧元（不含马拉喀什与索维拉市区餐食、饮品及小费），可根据成团人数定制。",
+        "得益于索维拉全年 20–25°C 的宜人海洋气候，本路线四季皆宜，冬季暖和、盛夏清爽。",
+        "徒步全程由骆驼运载大件行李与营地装备，您只需轻装背负日用小包即可轻松前行。",
+      ],
+    },
+  },
 ];
 
 export function getExperiencePillars(locale: Locale): ExperiencePillar[] {
@@ -2688,6 +3200,7 @@ export function getLocalizedExcursions(locale: Locale): ExcursionItem[] {
       categoryLabel: labelMap.get(item.category) || item.category,
       priceEur: item.priceEur,
       image: item.image,
+      ...(item.galleryImages ? { galleryImages: item.galleryImages } : {}),
       featured: item.featured,
       title: item.title[locale],
       duration: item.duration[locale],
@@ -2749,6 +3262,7 @@ export function getSeedExcursionDocs() {
         item.gearChecklist || getDefaultGearChecklist(item.category, "en"),
       priceEur: item.priceEur,
       image: item.image,
+      ...(item.galleryImages ? { galleryImages: item.galleryImages } : {}),
       summary: item.summary,
       highlights: item.highlights,
       itinerary: item.itinerary,
