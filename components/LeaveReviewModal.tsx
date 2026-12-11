@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   CheckCircle2,
+  KeyRound,
   Loader2,
+  Lock,
   MessageSquarePlus,
   ShieldCheck,
   Star,
@@ -14,24 +16,23 @@ import type { Locale } from "@/lib/i18n/config";
 
 interface LeaveReviewModalProps {
   locale: Locale;
-  tourOptions: string[];
 }
 
 interface ReviewModalCopy {
   triggerButton: string;
   eyebrow: string;
   title: string;
-  subtitle: string;
+  verifiedBanner: string;
+  bookingCodeLabel: string;
+  bookingCodePlaceholder: string;
+  verificationLabel: string;
+  verificationPlaceholder: string;
+  verificationHint: string;
   ratingLabel: string;
   nameLabel: string;
   namePlaceholder: string;
   countryLabel: string;
   countryPlaceholder: string;
-  tourLabel: string;
-  customTourOption: string;
-  bookingCodeLabel: string;
-  bookingCodePlaceholder: string;
-  bookingCodeHint: string;
   reviewLabel: string;
   reviewPlaceholder: string;
   submitButton: string;
@@ -45,168 +46,167 @@ interface ReviewModalCopy {
 
 const COPY: Record<Locale, ReviewModalCopy> = {
   en: {
-    triggerButton: "Write a Review",
-    eyebrow: "Share Your Experience",
-    title: "Leave a Guest Review",
-    subtitle:
-      "Traveled with Zaki Tours in the High Atlas, Sahara, or Atlantic coast? Share your honest feedback with future travelers.",
-    ratingLabel: "Your Rating",
-    nameLabel: "Full Name *",
-    namePlaceholder: "e.g. Claire & Thomas M.",
-    countryLabel: "Country",
-    countryPlaceholder: "e.g. France, United Kingdom, Germany",
-    tourLabel: "Trip or Excursion Taken",
-    customTourOption: "Custom Private Morocco Trip",
-    bookingCodeLabel: "Booking Code (Optional)",
+    triggerButton: "Verified Guest Review",
+    eyebrow: "Verified Clients Only",
+    title: "Leave a Verified Review",
+    verifiedBanner:
+      "To guarantee 100% authentic reviews, only travelers registered with a Zaki Tours booking can submit feedback. Your tour name is linked automatically from your booking.",
+    bookingCodeLabel: "Booking Code *",
     bookingCodePlaceholder: "e.g. ZAKI-74ZXLB",
-    bookingCodeHint: "Add your code to display a Verified Booking badge.",
+    verificationLabel: "Registered Email or 4-Digit PIN *",
+    verificationPlaceholder: "Email used for booking or 4-digit PIN",
+    verificationHint:
+      "Must match the email or PIN stored on your Zaki Tours booking.",
+    ratingLabel: "Your Rating",
+    nameLabel: "Display Name (Optional)",
+    namePlaceholder: "Leave blank to use booking name",
+    countryLabel: "Country",
+    countryPlaceholder: "e.g. France, UK, Germany",
     reviewLabel: "Your Review *",
     reviewPlaceholder:
-      "Tell us about your guide, itinerary, camps, meals, and favorite moments...",
-    submitButton: "Submit Review",
-    submitting: "Submitting...",
+      "Tell future travelers about your guide, itinerary, camps, meals, and favorite moments...",
+    submitButton: "Verify & Submit Review",
+    submitting: "Verifying booking...",
     moderationNote:
-      "Reviews are verified by our family team before appearing live to prevent spam.",
-    successTitle: "Thank You for Your Review!",
+      "One review per confirmed booking · Published after quick team check.",
+    successTitle: "Verified Review Received!",
     successBody:
-      "Your review has been received by our team in Aït Bougmez & Marrakech and will appear on the site once approved.",
+      "Your booking was verified and your review has been sent to our family team in Aït Bougmez & Marrakech for publication.",
     closeButton: "Done",
     starRatings: ["Poor", "Fair", "Good", "Great", "Unforgettable"],
   },
   fr: {
-    triggerButton: "Laisser un Avis",
-    eyebrow: "Partagez Votre Expérience",
-    title: "Rédiger un Avis Voyageur",
-    subtitle:
-      "Vous avez voyagé avec Zaki Tours dans le Haut Atlas, le Sahara ou sur la côte ? Partagez votre retour authentique.",
+    triggerButton: "Avis Client Vérifié",
+    eyebrow: "Clients Inscrits Uniquement",
+    title: "Laisser un Avis Vérifié",
+    verifiedBanner:
+      "Pour garantir des avis 100 % authentiques, seuls les voyageurs inscrits avec une réservation Zaki Tours peuvent publier un témoignage. Votre circuit est reconnu automatiquement.",
+    bookingCodeLabel: "Code de Réservation *",
+    bookingCodePlaceholder: "ex. ZAKI-74ZXLB",
+    verificationLabel: "E-mail Inscrit ou Code PIN (4 chiffres) *",
+    verificationPlaceholder: "E-mail de réservation ou code PIN",
+    verificationHint:
+      "Doit correspondre à l'e-mail ou au code PIN de votre dossier Zaki Tours.",
     ratingLabel: "Votre Note",
-    nameLabel: "Nom Complet *",
-    namePlaceholder: "ex. Claire & Thomas M.",
+    nameLabel: "Nom affiché (Optionnel)",
+    namePlaceholder: "Vide = nom de votre réservation",
     countryLabel: "Pays",
     countryPlaceholder: "ex. France, Belgique, Suisse",
-    tourLabel: "Voyage ou Excursion Réalisé(e)",
-    customTourOption: "Voyage Privé Sur Mesure au Maroc",
-    bookingCodeLabel: "Code de Réservation (Optionnel)",
-    bookingCodePlaceholder: "ex. ZAKI-74ZXLB",
-    bookingCodeHint: "Ajoutez votre code pour obtenir le badge Réservation Vérifiée.",
     reviewLabel: "Votre Avis *",
     reviewPlaceholder:
-      "Parlez de votre guide, de l'itinéraire, des bivouacs, repas et moments forts...",
-    submitButton: "Envoyer Mon Avis",
-    submitting: "Envoi en cours...",
+      "Partagez votre expérience : guide, itinéraire, bivouacs, repas et souvenirs...",
+    submitButton: "Vérifier & Envoyer l'Avis",
+    submitting: "Vérification en cours...",
     moderationNote:
-      "Chaque avis est vérifié par notre équipe avant publication afin d'éviter le spam.",
-    successTitle: "Merci pour Votre Témoignage !",
+      "Un seul avis par réservation confirmée · Publié après validation.",
+    successTitle: "Avis Vérifié Bien Reçu !",
     successBody:
-      "Votre avis a bien été reçu par notre équipe et apparaîtra sur le site dès sa validation.",
+      "Votre réservation a été vérifiée et votre témoignage a été transmis à notre équipe pour mise en ligne.",
     closeButton: "Fermer",
     starRatings: ["Décevant", "Correct", "Bien", "Très bien", "Inoubliable"],
   },
   de: {
-    triggerButton: "Bewertung Schreiben",
-    eyebrow: "Teilen Sie Ihre Erfahrung",
-    title: "Gästebewertung Hinterlassen",
-    subtitle:
-      "Waren Sie mit Zaki Tours im Hohen Atlas, in der Sahara oder an der Küste unterwegs? Teilen Sie Ihr ehrliches Feedback.",
+    triggerButton: "Verifizierte Bewertung",
+    eyebrow: "Nur Registrierte Gäste",
+    title: "Verifizierte Bewertung Schreiben",
+    verifiedBanner:
+      "Für 100 % echte Bewertungen können nur bei Zaki Tours registrierte Reisende mit gültiger Buchung ein Feedback abgeben. Ihre Tour wird automatisch zugeordnet.",
+    bookingCodeLabel: "Buchungscode *",
+    bookingCodePlaceholder: "z. B. ZAKI-74ZXLB",
+    verificationLabel: "Registrierte E-Mail oder 4-stellige PIN *",
+    verificationPlaceholder: "Buchungs-E-Mail oder 4-stellige PIN",
+    verificationHint:
+      "Muss mit der E-Mail oder PIN Ihrer Zaki-Tours-Buchung übereinstimmen.",
     ratingLabel: "Ihre Bewertung",
-    nameLabel: "Vollständiger Name *",
-    namePlaceholder: "z. B. Lukas & Anna K.",
+    nameLabel: "Anzeigename (Optional)",
+    namePlaceholder: "Leer lassen für Buchungsnamen",
     countryLabel: "Land",
     countryPlaceholder: "z. B. Deutschland, Österreich, Schweiz",
-    tourLabel: "Gebuchte Reise / Exkursion",
-    customTourOption: "Individuelle Marokko-Privatreise",
-    bookingCodeLabel: "Buchungscode (Optional)",
-    bookingCodePlaceholder: "z. B. ZAKI-74ZXLB",
-    bookingCodeHint: "Mit Code erhalten Sie ein Verifiziert-Abzeichen.",
     reviewLabel: "Ihr Erfahrungsbericht *",
     reviewPlaceholder:
-      "Berichten Sie über Guide, Route, Camps, Verpflegung und Ihre schönsten Momente...",
-    submitButton: "Bewertung Absenden",
-    submitting: "Wird gesendet...",
+      "Berichten Sie über Guide, Route, Camps, Verpflegung und schönste Momente...",
+    submitButton: "Prüfen & Bewertung Senden",
+    submitting: "Buchung wird geprüft...",
     moderationNote:
-      "Bewertungen werden vor der Veröffentlichung kurz von unserem Team geprüft.",
-    successTitle: "Vielen Dank für Ihre Bewertung!",
+      "Eine Bewertung pro Buchung · Veröffentlichung nach kurzer Prüfung.",
+    successTitle: "Verifizierte Bewertung Erhalten!",
     successBody:
-      "Ihr Feedback ist bei unserem Team eingegangen und wird nach kurzer Prüfung veröffentlicht.",
+      "Ihre Buchung wurde bestätigt und Ihr Feedback zur Veröffentlichung an unser Team übermittelt.",
     closeButton: "Schließen",
     starRatings: ["Mangelhaft", "Ausreichend", "Gut", "Sehr gut", "Unvergesslich"],
   },
   es: {
-    triggerButton: "Escribir una Reseña",
-    eyebrow: "Comparte Tu Experiencia",
-    title: "Dejar una Reseña",
-    subtitle:
-      "¿Viajaste con Zaki Tours por el Alto Atlas, el Sáhara o la costa? Comparte tu opinión real con futuros viajeros.",
+    triggerButton: "Reseña de Cliente Verificado",
+    eyebrow: "Solo Viajeros Registrados",
+    title: "Dejar una Reseña Verificada",
+    verifiedBanner:
+      "Para garantizar opiniones 100 % reales, solo los clientes con una reserva registrada en Zaki Tours pueden enviar una reseña. Tu ruta se vincula automáticamente.",
+    bookingCodeLabel: "Código de Reserva *",
+    bookingCodePlaceholder: "ej. ZAKI-74ZXLB",
+    verificationLabel: "Email Registrado o PIN de 4 dígitos *",
+    verificationPlaceholder: "Email de la reserva o PIN de 4 dígitos",
+    verificationHint:
+      "Debe coincidir con el email o PIN registrado en tu reserva de Zaki Tours.",
     ratingLabel: "Tu Valoración",
-    nameLabel: "Nombre Completo *",
-    namePlaceholder: "ej. Marta y Carlos G.",
+    nameLabel: "Nombre Público (Opcional)",
+    namePlaceholder: "Vacío = nombre de la reserva",
     countryLabel: "País",
     countryPlaceholder: "ej. España, México, Argentina",
-    tourLabel: "Excursión o Viaje Realizado",
-    customTourOption: "Viaje Privado a Medida por Marruecos",
-    bookingCodeLabel: "Código de Reserva (Opcional)",
-    bookingCodePlaceholder: "ej. ZAKI-74ZXLB",
-    bookingCodeHint: "Añade tu código para mostrar la insignia de Reserva Verificada.",
     reviewLabel: "Tu Reseña *",
     reviewPlaceholder:
-      "Cuéntanos sobre tu guía, ruta, campamentos, comidas y mejores momentos...",
-    submitButton: "Enviar Reseña",
-    submitting: "Enviando...",
+      "Cuéntanos sobre tu guía, ruta, campamentos, comidas y momentos favoritos...",
+    submitButton: "Verificar y Enviar Reseña",
+    submitting: "Verificando reserva...",
     moderationNote:
-      "Nuestro equipo revisa cada testimonio antes de publicarlo para evitar spam.",
-    successTitle: "¡Gracias por Tu Reseña!",
+      "Una reseña por reserva confirmada · Publicada tras revisión del equipo.",
+    successTitle: "¡Reseña Verificada Recibida!",
     successBody:
-      "Hemos recibido tu opinión y se publicará en la web en cuanto la valide nuestro equipo.",
+      "Tu reserva ha sido verificada y tu testimonio fue enviado a nuestro equipo para su publicación.",
     closeButton: "Cerrar",
     starRatings: ["Malo", "Regular", "Bueno", "Muy bueno", "Inolvidable"],
   },
   zh: {
-    triggerButton: "撰写旅行评价",
-    eyebrow: "分享您的真实体验",
-    title: "提交旅客评价",
-    subtitle:
-      "曾随 Zaki Tours 探索高阿特拉斯山、撒哈拉沙漠或大西洋海岸？欢迎向未来的旅行者分享您的真实感受。",
+    triggerButton: "已预订旅客评价",
+    eyebrow: "仅限本机构已登记旅客",
+    title: "提交实名验证评价",
+    verifiedBanner:
+      "为确保 100% 真实口碑，仅限在 Zaki Tours 拥有有效预订记录的旅客提交评价，系统将自动匹配您的实际参团路线。",
+    bookingCodeLabel: "预订验证码 *",
+    bookingCodePlaceholder: "例如：ZAKI-74ZXLB",
+    verificationLabel: "登记邮箱或 4 位 PIN 码 *",
+    verificationPlaceholder: "预订时登记的邮箱或 4 位 PIN 码",
+    verificationHint: "须与您 Zaki Tours 预订记录中的邮箱或 PIN 码一致。",
     ratingLabel: "您的评分",
-    nameLabel: "您的姓名 *",
-    namePlaceholder: "例如：林先生 / Claire M.",
+    nameLabel: "展示昵称（选填）",
+    namePlaceholder: "留空将使用预订姓名",
     countryLabel: "国家 / 地区",
     countryPlaceholder: "例如：中国、新加坡、法国",
-    tourLabel: "参加的行程或路线",
-    customTourOption: "摩洛哥私人定制行程",
-    bookingCodeLabel: "预订验证码（选填）",
-    bookingCodePlaceholder: "例如：ZAKI-74ZXLB",
-    bookingCodeHint: "填写预订验证码可标记为“已验证预订”。",
     reviewLabel: "您的真实评价 *",
-    reviewPlaceholder: "分享您对向导、路线、营地住宿、餐食以及最难忘瞬间的感受...",
-    submitButton: "提交评价",
-    submitting: "正在提交...",
-    moderationNote: "为防止垃圾信息，评价经我们团队核实后将正式展示在官网。",
-    successTitle: "感谢您的宝贵评价！",
-    successBody: "我们已收到您的评价，团队审核通过后将展示在官网旅客评价区。",
+    reviewPlaceholder: "分享您对向导、路线、营地住宿、餐食以及最难忘瞬间的体验...",
+    submitButton: "验证预订并提交评价",
+    submitting: "正在验证预订...",
+    moderationNote: "每笔预订限评一次 · 团队核实后正式发布。",
+    successTitle: "已收到您的验证评价！",
+    successBody: "您的预订身份已通过核验，评价已发送至团队审核发布。",
     closeButton: "完成",
     starRatings: ["不满意", "一般", "不错", "很棒", "终生难忘"],
   },
 };
 
-export default function LeaveReviewModal({
-  locale,
-  tourOptions,
-}: LeaveReviewModalProps) {
+export default function LeaveReviewModal({ locale }: LeaveReviewModalProps) {
   const t = COPY[locale] || COPY.en;
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
+  const [bookingCode, setBookingCode] = useState("");
+  const [verification, setVerification] = useState("");
   const [author, setAuthor] = useState("");
   const [country, setCountry] = useState("");
-  const [tourTaken, setTourTaken] = useState(
-    tourOptions[0] || t.customTourOption
-  );
-  const [bookingCode, setBookingCode] = useState("");
   const [quote, setQuote] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedTour, setSubmittedTour] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -219,11 +219,12 @@ export default function LeaveReviewModal({
 
   const resetAndClose = () => {
     setOpen(false);
-    if (submitted) {
-      setSubmitted(false);
+    if (submittedTour !== null) {
+      setSubmittedTour(null);
+      setBookingCode("");
+      setVerification("");
       setAuthor("");
       setCountry("");
-      setBookingCode("");
       setQuote("");
       setRating(5);
       setError("");
@@ -240,20 +241,24 @@ export default function LeaveReviewModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          bookingCode,
+          verification,
           author,
           country,
-          tourTaken,
           rating,
           quote,
-          bookingCode,
           website,
         }),
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        tourTaken?: string;
+      };
       if (!res.ok) {
-        setError(data.error || "Could not submit your review.");
+        setError(data.error || "Could not verify your booking.");
       } else {
-        setSubmitted(true);
+        setSubmittedTour(data.tourTaken || "");
       }
     } catch {
       setError("Network error. Please try again.");
@@ -298,7 +303,7 @@ export default function LeaveReviewModal({
                 <X className="h-4 w-4" />
               </button>
 
-              {submitted ? (
+              {submittedTour !== null ? (
                 <div className="py-8 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
                     <CheckCircle2 className="h-8 w-8" />
@@ -309,6 +314,11 @@ export default function LeaveReviewModal({
                   >
                     {t.successTitle}
                   </h3>
+                  {submittedTour && (
+                    <p className="mt-2 inline-block rounded-full bg-sand-soft px-4 py-1 text-xs font-semibold text-forest">
+                      {submittedTour}
+                    </p>
+                  )}
                   <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
                     {t.successBody}
                   </p>
@@ -322,7 +332,8 @@ export default function LeaveReviewModal({
                 </div>
               ) : (
                 <>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark">
+                  <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark">
+                    <Lock className="h-3.5 w-3.5" />
                     {t.eyebrow}
                   </p>
                   <h3
@@ -331,11 +342,13 @@ export default function LeaveReviewModal({
                   >
                     {t.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {t.subtitle}
-                  </p>
 
-                  <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                  <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-gold/35 bg-sand-soft/70 p-3.5 text-xs leading-relaxed text-forest/90">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
+                    <span>{t.verifiedBanner}</span>
+                  </div>
+
+                  <form onSubmit={handleSubmit} className="mt-5 space-y-4">
                     {/* Invisible anti-spam honeypot */}
                     <div className="hidden" aria-hidden="true">
                       <input
@@ -346,6 +359,47 @@ export default function LeaveReviewModal({
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
                       />
+                    </div>
+
+                    {/* Agency Verification Block */}
+                    <div className="rounded-2xl border border-forest/15 bg-forest/[0.03] p-4 space-y-3.5">
+                      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                        <div>
+                          <label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-forest">
+                            <KeyRound className="h-3.5 w-3.5 text-gold-dark" />
+                            {t.bookingCodeLabel}
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            maxLength={24}
+                            value={bookingCode}
+                            onChange={(e) =>
+                              setBookingCode(e.target.value.toUpperCase())
+                            }
+                            placeholder={t.bookingCodePlaceholder}
+                            className="mt-1.5 w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm font-semibold uppercase tracking-wider text-forest placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-muted/60 focus:border-gold focus:outline-none"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold uppercase tracking-wider text-forest">
+                            {t.verificationLabel}
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            maxLength={120}
+                            value={verification}
+                            onChange={(e) => setVerification(e.target.value)}
+                            placeholder={t.verificationPlaceholder}
+                            className="mt-1.5 w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm text-forest placeholder:text-muted/60 focus:border-gold focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                      <p className="text-[11px] text-muted">
+                        {t.verificationHint}
+                      </p>
                     </div>
 
                     {/* Interactive 5-Star Rating */}
@@ -388,8 +442,6 @@ export default function LeaveReviewModal({
                         </label>
                         <input
                           type="text"
-                          required
-                          minLength={2}
                           maxLength={80}
                           value={author}
                           onChange={(e) => setAuthor(e.target.value)}
@@ -410,47 +462,6 @@ export default function LeaveReviewModal({
                           placeholder={t.countryPlaceholder}
                           className="mt-1.5 w-full rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm text-forest placeholder:text-muted/60 focus:border-gold focus:bg-white focus:outline-none"
                         />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-forest">
-                          {t.tourLabel}
-                        </label>
-                        <select
-                          value={tourTaken}
-                          onChange={(e) => setTourTaken(e.target.value)}
-                          className="mt-1.5 w-full rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm text-forest focus:border-gold focus:bg-white focus:outline-none"
-                        >
-                          {tourOptions.map((title) => (
-                            <option key={title} value={title}>
-                              {title}
-                            </option>
-                          ))}
-                          <option value={t.customTourOption}>
-                            {t.customTourOption}
-                          </option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-forest">
-                          {t.bookingCodeLabel}
-                        </label>
-                        <input
-                          type="text"
-                          maxLength={24}
-                          value={bookingCode}
-                          onChange={(e) =>
-                            setBookingCode(e.target.value.toUpperCase())
-                          }
-                          placeholder={t.bookingCodePlaceholder}
-                          className="mt-1.5 w-full rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm uppercase tracking-wider text-forest placeholder:normal-case placeholder:tracking-normal placeholder:text-muted/60 focus:border-gold focus:bg-white focus:outline-none"
-                        />
-                        <p className="mt-1 text-[11px] text-muted">
-                          {t.bookingCodeHint}
-                        </p>
                       </div>
                     </div>
 

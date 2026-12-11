@@ -1,9 +1,13 @@
+import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { findBookingRecordByCode } from "@/lib/bookingSession";
+import {
+  findBookingRecordByCode,
+  verifyPinMatch,
+} from "@/lib/bookingSession";
 import { getAdminDb } from "@/lib/firebaseAdmin";
 
 const RATE_WINDOW_MS = 15 * 60 * 1000;
-const MAX_REVIEWS_PER_WINDOW = 3;
+const MAX_ATTEMPTS_PER_WINDOW = 6;
 const ipHits = new Map<string, { count: number; resetAt: number }>();
 
 function isRateLimited(ip: string): boolean {
@@ -13,11 +17,18 @@ function isRateLimited(ip: string): boolean {
     ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
     return false;
   }
-  if (entry.count >= MAX_REVIEWS_PER_WINDOW) {
+  if (entry.count >= MAX_ATTEMPTS_PER_WINDOW) {
     return true;
   }
   entry.count += 1;
   return false;
+}
+
+function safeEqualStrings(aRaw: string, bRaw: string): boolean {
+  const a = Buffer.from(aRaw.trim().toLowerCase());
+  const b = Buffer.from(bRaw.trim().toLowerCase());
+  if (a.length === 0 || a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
 }
 
 export async function POST(request: NextRequest) {
@@ -29,36 +40,39 @@ export async function POST(request: NextRequest) {
 
     if (isRateLimited(ip)) {
       return NextResponse.json(
-        { error: "Too many review submissions. Please try again later." },
+        { error: "Too many attempts. Please wait 15 minutes before trying again." },
         { status: 429 }
       );
     }
 
     const body = (await request.json()) as Record<string, unknown>;
 
-    // Silent honeypot trap for automated spam bots
+    // Silent honeypot trap for automated bots
     if (typeof body.website === "string" && body.website.trim().length > 0) {
       return NextResponse.json({ ok: true, persisted: false }, { status: 201 });
     }
 
-    const author = String(body.author || "").trim().slice(0, 80);
-    const country = String(body.country || "").trim().slice(0, 60);
-    const tourTaken = String(body.tourTaken || "Morocco Private Tour")
+    const bookingCode = String(body.bookingCode || "")
       .trim()
-      .slice(0, 140);
+      .toUpperCase()
+      .slice(0, 24);
+    const verification = String(body.verification || "")
+      .trim()
+      .slice(0, 120);
+    const displayName = String(body.author || "").trim().slice(0, 80);
+    const country = String(body.country || "").trim().slice(0, 60);
     const quote = String(body.quote || "").trim().slice(0, 1200);
     const rawRating = Number(body.rating ?? 5);
     const rating = Number.isFinite(rawRating)
       ? Math.min(5, Math.max(1, Math.round(rawRating)))
       : 5;
-    const rawCode = String(body.bookingCode || "")
-      .trim()
-      .toUpperCase()
-      .slice(0, 24);
 
-    if (author.length < 2) {
+    if (!bookingCode || !verification) {
       return NextResponse.json(
-        { error: "Please enter your name (at least 2 characters)." },
+        {
+          error:
+            "Booking code and registered email (or 4-digit PIN) are required to verify you traveled with Zaki Tours.",
+        },
         { status: 400 }
       );
     }
@@ -70,53 +84,77 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Optional booking-code verification (never leaks whether a code exists)
-    let verifiedBookingCode: string | null = null;
-    if (rawCode && /^ZAKI-[A-Z0-9]{4,12}$/.test(rawCode)) {
-      const matched = await findBookingRecordByCode(rawCode).catch(() => null);
-      if (matched) {
-        verifiedBookingCode = rawCode;
-      }
+    const db = getAdminDb();
+    if (!db) {
+      return NextResponse.json(
+        { error: "Review verification service is temporarily unavailable." },
+        { status: 503 }
+      );
+    }
+
+    // 1. Verify the tourist has a real non-cancelled agency booking
+    const record = await findBookingRecordByCode(bookingCode);
+    const genericDeniedMsg =
+      "Only registered Zaki Tours guests can submit a review. Please check your booking code and registered email (or 4-digit PIN).";
+
+    if (!record || record.isDemo || record.status === "cancelled") {
+      return NextResponse.json({ error: genericDeniedMsg }, { status: 403 });
+    }
+
+    // 2. Verify second factor: exact registered email OR 4-digit booking PIN
+    const emailMatches =
+      Boolean(record.email) && safeEqualStrings(verification, record.email || "");
+    const pinMatches =
+      Boolean(record.pin) && verifyPinMatch(verification, record.pin);
+
+    if (!emailMatches && !pinMatches) {
+      return NextResponse.json({ error: genericDeniedMsg }, { status: 403 });
+    }
+
+    // 3. Enforce 1 review per booking code to prevent duplicates
+    const docRef = db.collection("testimonials").doc(`review-${record.code}`);
+    const existing = await docRef.get();
+    if (existing.exists) {
+      return NextResponse.json(
+        {
+          error:
+            "A review has already been submitted for this booking code. Thank you for sharing your feedback!",
+        },
+        { status: 409 }
+      );
     }
 
     const reviewDoc = {
-      author,
+      author: displayName.length >= 2 ? displayName : record.travelerName,
       country: country || "International Traveler",
-      tourTaken: tourTaken || "Morocco Private Tour",
+      tourTaken: record.excursionTitle || "Morocco Private Tour",
       rating,
       quote,
       dateLabel: new Date().toLocaleDateString("en-US", {
         month: "long",
         year: "numeric",
       }),
-      ...(verifiedBookingCode ? { verifiedBookingCode } : {}),
-      source: "public-web",
+      verifiedBookingCode: record.code,
+      source: "verified-client-web",
       published: false, // Queued for 1-click Publish approval in /admin -> Guest Reviews
       createdAt: new Date().toISOString(),
     };
 
-    const db = getAdminDb();
-    if (!db) {
-      return NextResponse.json(
-        { error: "Review service is temporarily unavailable. Please try again shortly." },
-        { status: 503 }
-      );
-    }
-
-    const ref = await db.collection("testimonials").add(reviewDoc);
+    await docRef.set(reviewDoc);
 
     return NextResponse.json(
       {
         ok: true,
-        id: ref.id,
-        verified: Boolean(verifiedBookingCode),
+        id: docRef.id,
+        verifiedBookingCode: record.code,
+        tourTaken: reviewDoc.tourTaken,
       },
       { status: 201 }
     );
   } catch (error) {
     console.error("[api/reviews] POST error:", error);
     return NextResponse.json(
-      { error: "Could not submit your review right now. Please try again." },
+      { error: "Could not verify and submit your review right now." },
       { status: 500 }
     );
   }

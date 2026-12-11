@@ -1,5 +1,4 @@
 import { ExternalLink, Quote, ShieldCheck, Star } from "lucide-react";
-import { getLocalizedExcursions } from "@/data/excursions";
 import { siteConfig } from "@/data/siteConfig";
 import type { TestimonialItem } from "@/data/testimonials";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -10,20 +9,13 @@ interface TestimonialsSectionProps {
   locale?: Locale;
   dict: Dictionary;
   testimonials: TestimonialItem[];
-  tourOptions?: string[];
 }
 
 export default function TestimonialsSection({
   locale = "en",
   dict,
   testimonials,
-  tourOptions,
 }: TestimonialsSectionProps) {
-  const options =
-    tourOptions && tourOptions.length > 0
-      ? tourOptions
-      : getLocalizedExcursions(locale).map((e) => e.title);
-
   const avgRating =
     testimonials.length > 0
       ? (
@@ -68,7 +60,7 @@ export default function TestimonialsSection({
               </span>
             </div>
 
-            <LeaveReviewModal locale={locale} tourOptions={options} />
+            <LeaveReviewModal locale={locale} />
 
             {siteConfig.tripadvisor && (
               <a

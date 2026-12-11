@@ -91,7 +91,6 @@ export default async function LocalizedHomePage({
         locale={locale}
         dict={dict}
         testimonials={testimonials}
-        tourOptions={excursions.map((e) => e.title)}
       />
       <FaqAccordion locale={locale} />
       <InquirySection dict={dict} pillars={pillars} />
