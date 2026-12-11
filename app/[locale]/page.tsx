@@ -64,7 +64,7 @@ export default async function LocalizedHomePage({
     getOpenDepartures(),
   ]);
 
-  const featuredList = excursions.filter((item) => item.featured).slice(0, 12);
+  const featuredList = excursions.filter((item) => item.featured).slice(0, 15);
 
   return (
     <>

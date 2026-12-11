@@ -86,6 +86,21 @@ export const EXCURSION_READINESS_BY_SLUG: Record<
     maxAltitudeMeters: 350,
     bestSeasons: ["spring", "summer", "autumn", "winter"],
   },
+  "draa-valley-5-day-sahara-trek": {
+    difficultyLevel: "easy",
+    maxAltitudeMeters: 2260,
+    bestSeasons: ["spring", "autumn", "winter"],
+  },
+  "mgoun-valley-and-gorges-8-day-trek": {
+    difficultyLevel: "moderate",
+    maxAltitudeMeters: 2905,
+    bestSeasons: ["spring", "summer", "autumn"],
+  },
+  "mgoun-summit-climb-ouzoud-8-days": {
+    difficultyLevel: "challenging",
+    maxAltitudeMeters: 4071,
+    bestSeasons: ["spring", "summer", "autumn"],
+  },
 };
 
 export function normalizeDifficultyLevel(raw?: unknown): DifficultyLevel {

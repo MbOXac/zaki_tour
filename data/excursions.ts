@@ -3163,6 +3163,1270 @@ const rawExcursions: RawExcursion[] = [
       ],
     },
   },
+  {
+    id: "ex-13",
+    slug: "draa-valley-5-day-sahara-trek",
+    category: "desert-adventures",
+    priceEur: 490,
+    image: "/images/excursions/draa-valley-5-day-sahara-trek.jpg",
+    galleryImages: [
+      "/images/gallery/sahara-camel-caravan-dusk-dunes.jpg",
+      "/images/gallery/sahara-guide-walking-with-camels.jpg",
+      "/images/gallery/sahara-travelers-on-dune-crest.jpg",
+      "/images/gallery/sahara-sculpted-golden-sand-dunes.jpg",
+    ],
+    featured: true,
+    title: {
+      en: "5-Day Sahara Desert Trek: Draa Valley",
+      fr: "Trek Désert du Sahara 5 Jours : Vallée du Drâa",
+      de: "5-Tage Sahara-Wüstentrekking im Draa-Tal",
+      es: "Trekking de 5 Días por el Sáhara: Valle del Draa",
+      zh: "5 天撒哈拉沙漠徒步：德拉河谷骆驼商队之旅",
+    },
+    duration: {
+      en: "5 Days / 4 Nights",
+      fr: "5 Jours / 4 Nuits",
+      de: "5 Tage / 4 Nächte",
+      es: "5 Días / 4 Noches",
+      zh: "5 天 / 4 晚",
+    },
+    location: {
+      en: "Marrakech · Draa Valley · Zaouit Sidi Saleh · Erg Sahel · Erg Abi · Bounou",
+      fr: "Marrakech · Vallée du Drâa · Zaouit Sidi Saleh · Erg Sahel · Erg Abi · Bounou",
+      de: "Marrakesch · Draa-Tal · Zaouit Sidi Saleh · Erg Sahel · Erg Abi · Bounou",
+      es: "Marrakech · Valle del Draa · Zaouit Sidi Saleh · Erg Sahel · Erg Abi · Bounou",
+      zh: "马拉喀什 · 德拉河谷 · 扎维特西迪萨利赫 · 萨赫勒沙丘 · 阿比沙丘 · 布努村",
+    },
+    groupType: {
+      en: "Private or Small Group",
+      fr: "Privé ou Petit Groupe",
+      de: "Privat oder Kleingruppe",
+      es: "Privado o Grupo Reducido",
+      zh: "私人或精品小团",
+    },
+    difficulty: {
+      en: "Easy to Moderate",
+      fr: "Facile à Modéré",
+      de: "Leicht bis Mittel",
+      es: "Fácil a Moderado",
+      zh: "轻松至中等",
+    },
+    overnightStyle: {
+      en: "Sahara Desert Bivouacs & Traditional Desert Camps",
+      fr: "Bivouacs dans le Sahara & Campements Traditionnels",
+      de: "Sahara-Wüstenbiwaks & Traditionelle Wüstencamps",
+      es: "Vivacs en el Sáhara y Campamentos Tradicionales",
+      zh: "撒哈拉沙漠野营营地与传统沙漠帐篷营地",
+    },
+    summary: {
+      en: "Leave busy roads behind and experience the Moroccan Sahara at walking pace across the Draa Valley. Travelling alongside a traditional camel caravan carrying your luggage, walk old desert trails from Zaouit Sidi Saleh through Tidri, Erg Sahel, Erg Abi, and earthen Bounou village — sharing campfire meals and starlit bivouac nights.",
+      fr: "Laissez les routes fréquentées derrière vous et découvrez le Sahara marocain au rythme de la marche à travers la vallée du Drâa. Accompagné d'une caravane de dromadaires portant vos bagages, reliez Zaouit Sidi Saleh, Tidri, l'Erg Sahel, l'Erg Abi et le village de Bounou sous les étoiles.",
+      de: "Lassen Sie belebte Straßen hinter sich und erleben Sie die marokkanische Sahara im Gehtempo durch das Draa-Tal. Begleitet von einer traditionellen Kamelkarawane wandern Sie von Zaouit Sidi Saleh über Tidri, Erg Sahel und Erg Abi bis nach Bounou und schlafen unter dem Sternenhimmel.",
+      es: "Deja atrás las carreteras transitadas y vive el Sáhara marroquí a pie por el Valle del Draa. Junto a una caravana tradicional de dromedarios que transporta tu equipaje, recorre Zaouit Sidi Saleh, Tidri, Erg Sahel, Erg Abi y la aldea de Bounou bajo cielos estrellados.",
+      zh: "远离喧嚣公路，以徒步的节奏深入摩洛哥德拉河谷撒哈拉沙漠。随传统骆驼商队（全程托运行李与露营装备）从扎维特西迪萨利赫出发，穿行蒂德里、萨赫勒沙丘、阿比沙丘直至土筑古村布努，围炉共享摩洛哥美食，枕星辰入眠。",
+    },
+    highlights: {
+      en: [
+        "Walk old caravan paths through Draa Valley palm groves, oases, and golden dunes near Jebel Bani",
+        "Travel alongside a traditional camel caravan and local camel handlers carrying all luggage and camp gear",
+        "Explore quiet, off-the-beaten-path dunes at Tidri, Erg Sahel, and Erg Abi",
+        "Discover traditional earthen desert architecture and welcoming desert life in Bounou village",
+        "Enjoy freshly prepared Moroccan meals by your desert cook, campfire evenings, and vast starry Sahara skies",
+      ],
+      fr: [
+        "Suivez d'anciennes pistes caravanières entre palmeraies du Drâa, oasis et dunes dorées près du Jebel Bani",
+        "Marchez aux côtés d'une caravane de dromadaires et de chameliers portant bagages et matériel de bivouac",
+        "Explorez des dunes paisibles hors des sentiers battus à Tidri, Erg Sahel et Erg Abi",
+        "Découvrez l'architecture en terre et l'accueil chaleureux du village désertique de Bounou",
+        "Savourez des repas marocains fraîchement cuisinés par votre cuisinier autour du feu sous les étoiles",
+      ],
+      de: [
+        "Folgen Sie alten Karawanenpfaden durch Palmenhaine des Draa-Tals, Oasen und goldene Dünen am Jebel Bani",
+        "Wandern Sie mit einer traditionellen Kamelkarawane, die Ihr gesamtes Gepäck und Camp-Equipment trägt",
+        "Entdecken Sie ruhige Dünenlandschaften abseits der Touristenströme bei Tidri, Erg Sahel und Erg Abi",
+        "Erleben Sie traditionelle Lehmarchitektur und herzliche Gastfreundschaft im Wüstendorf Bounou",
+        "Genießen Sie frisch zubereitete marokkanische Gerichte vom Wüstenkoch am Lagerfeuer unter Sternenhimmel",
+      ],
+      es: [
+        "Recorre antiguas rutas caravaneras entre palmerales del Draa, oasis y dunas doradas cerca de Jebel Bani",
+        "Viaja junto a una caravana tradicional de dromedarios que transporta el equipaje y campamento",
+        "Descubre dunas serenas y remotas en Tidri, Erg Sahel y Erg Abi lejos de las rutas masificadas",
+        "Conoce la arquitectura tradicional de adobe y la vida local en la aldea sahariana de Bounou",
+        "Disfruta de cenas recién hechas por tu cocinero, hogueras al atardecer y cielos repletos de estrellas",
+      ],
+      zh: [
+        "沿古老商队步道穿行德拉河谷棕榈绿洲与杰贝尔巴尼山麓的金色沙丘",
+        "与传统骆驼商队及当地牵驼人同行，大件行李与营地装备全程由骆驼运载",
+        "探访远离游客人群的蒂德里、萨赫勒沙丘与阿比沙丘静谧沙海",
+        "走进撒哈拉边缘传统夯土村落布努（Bounou），感受质朴热情的沙漠生活",
+        "随队沙漠厨师每日现烹摩洛哥佳肴，围坐篝火仰望璀璨撒哈拉星空",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          step: "Day 1",
+          title: "Marrakech – Ouarzazate – Draa Valley – Zaouit Sidi Saleh",
+          detail:
+            "Morning departure from Marrakech across the High Atlas via the dramatic Tizi n'Tichka Pass toward Ouarzazate and the lush palm groves and ancient kasbahs of the Draa Valley (approx. 6–7h drive). Meet your trekking crew and camel caravan at Zaouit Sidi Saleh, then take a relaxed ~30-minute introductory walk to your first desert camp for dinner under the stars.",
+        },
+        {
+          step: "Day 2",
+          title: "Zaouit Sidi Saleh – Tidri – Erg Sahel",
+          detail:
+            "After breakfast, begin walking alongside your camel caravan across sandy tracks, open plains, and sweeping Sahara scenery toward Tidri and onward to the golden dunes of Erg Sahel (~4–5h walking, ~12–15 km, easy). Enjoy sunset colors over the dunes and gather around the campfire for dinner at your desert bivouac.",
+        },
+        {
+          step: "Day 3",
+          title: "Erg Sahel – Erg Abi",
+          detail:
+            "Follow quiet desert paths alternating between wind-sculpted sand dunes and rocky plateaus in the calm rhythm of the camel caravan (~4–5h walking, ~12–14 km, easy to moderate). Soak in the deep silence and open horizons far from busy routes before settling into bivouac camp near Erg Abi.",
+        },
+        {
+          step: "Day 4",
+          title: "Erg Abi – Bounou Village",
+          detail:
+            "Your final walking stage crosses serene desert terrain to Bounou, a traditional earthen village at the gateway of the Sahara (~3–4h walking, ~8–10 km, easy). Explore its mud-brick alleys and welcoming village atmosphere before a relaxing final evening and farewell dinner at a traditional desert camp.",
+        },
+        {
+          step: "Day 5",
+          title: "Bounou – Ouarzazate – Marrakech",
+          detail:
+            "After breakfast, bid farewell to the desert and return north through the Draa Valley and Ouarzazate, crossing the High Atlas via Tizi n'Tichka Pass back to Marrakech in the late afternoon (~6–7h drive).",
+        },
+      ],
+      fr: [
+        {
+          step: "Jour 1",
+          title: "Marrakech – Ouarzazate – Vallée du Drâa – Zaouit Sidi Saleh",
+          detail:
+            "Départ matinal de Marrakech par le col du Tizi n'Tichka, Ouarzazate et la verdoyante vallée du Drâa bordée de kasbahs et palmeraies (env. 6–7 h de route). Rencontre avec votre équipe et la caravane de dromadaires à Zaouit Sidi Saleh, suivie d'une courte marche d'introduction (30 min) vers le premier campement désertique (dîner inclus).",
+        },
+        {
+          step: "Jour 2",
+          title: "Zaouit Sidi Saleh – Tidri – Erg Sahel",
+          detail:
+            "Après le petit-déjeuner, début de la randonnée au rythme des dromadaires sur pistes sablonneuses et plaines ouvertes vers Tidri puis les dunes dorées de l'Erg Sahel (env. 4–5 h, 12–15 km, facile). Coucher de soleil sur les dunes et soirée conviviale au coin du feu en bivouac (pension complète).",
+        },
+        {
+          step: "Jour 3",
+          title: "Erg Sahel – Erg Abi",
+          detail:
+            "Poursuite sur des sentiers paisibles mêlant dunes de sable et plateaux rocheux, loin des zones touristiques (env. 4–5 h, 12–14 km, facile à modéré). Profitez du silence absolu et des horizons infinis avant d'installer le bivouac près de l'Erg Abi sous les étoiles.",
+        },
+        {
+          step: "Jour 4",
+          title: "Erg Abi – Bounou",
+          detail:
+            "Dernière étape à pied vers Bounou, village traditionnel en terre crue aux portes du Sahara (env. 3–4 h, 8–10 km, facile). Découverte de son architecture et de l'hospitalité locale, suivie d'une dernière soirée détendue et d'un dîner d'adieu avec l'équipe au campement traditionnel.",
+        },
+        {
+          step: "Jour 5",
+          title: "Bounou – Ouarzazate – Marrakech",
+          detail:
+            "Après le petit-déjeuner, route retour à travers la vallée du Drâa, Ouarzazate et le col du Tizi n'Tichka jusqu'à Marrakech en fin d'après-midi (env. 6–7 h de route).",
+        },
+      ],
+      de: [
+        {
+          step: "Tag 1",
+          title: "Marrakesch – Ouarzazate – Draa-Tal – Zaouit Sidi Saleh",
+          detail:
+            "Morgens Abfahrt von Marrakesch über den Tizi-n'Tichka-Pass, Ouarzazate und das grüne Draa-Tal voller Kasbahs und Palmenhaine (ca. 6–7 Std. Fahrt). Treffen mit Ihrem Trekkingteam und der Kamelkarawane in Zaouit Sidi Saleh, gefolgt von einem 30-minütigen Einstiegsspaziergang zum ersten Wüstencamp (Abendessen).",
+        },
+        {
+          step: "Tag 2",
+          title: "Zaouit Sidi Saleh – Tidri – Erg Sahel",
+          detail:
+            "Wanderstart nach dem Frühstück mit der Kamelkarawane über Sandpfade und weite Ebenen Richtung Tidri bis zu den Dünen von Erg Sahel (ca. 4–5 Std., 12–15 km, leicht). Sonnenuntergang und Lagerfeuer im Wüstenbiwak (Vollpension).",
+        },
+        {
+          step: "Tag 3",
+          title: "Erg Sahel – Erg Abi",
+          detail:
+            "Weiter auf stillen Wüstenpfaden durch Sanddünen und felsige Ebenen im ruhigen Rhythmus der Kamele (ca. 4–5 Std., 12–14 km, leicht bis mittel). Abends Biwak nahe Erg Abi unter dem weiten Sahara-Sternenhimmel.",
+        },
+        {
+          step: "Tag 4",
+          title: "Erg Abi – Bounou",
+          detail:
+            "Letzte Wanderetappe nach Bounou, einem traditionellen Lehmdorf am Rand der Sahara (ca. 3–4 Std., 8–10 km, leicht). Entdecken Sie die authentische Lehmarchitektur und genießen Sie ein entspanntes Abschiedsessen mit Ihrem Team im Wüstencamp.",
+        },
+        {
+          step: "Tag 5",
+          title: "Bounou – Ouarzazate – Marrakesch",
+          detail:
+            "Nach dem Frühstück Rückfahrt durch das Draa-Tal, vorbei an Ouarzazate und über den Tizi-n'Tichka-Pass zurück nach Marrakesch am späten Nachmittag (ca. 6–7 Std. Fahrt).",
+        },
+      ],
+      es: [
+        {
+          step: "Día 1",
+          title: "Marrakech – Ouarzazate – Valle del Draa – Zaouit Sidi Saleh",
+          detail:
+            "Salida por la mañana desde Marrakech cruzando el Alto Atlas por el puerto de Tizi n'Tichka hacia Ouarzazate y los palmerales del Valle del Draa (aprox. 6–7 h de ruta). Encuentro con el equipo y los dromedarios en Zaouit Sidi Saleh y caminata introductoria de 30 min hasta el primer campamento (cena incluida).",
+        },
+        {
+          step: "Día 2",
+          title: "Zaouit Sidi Saleh – Tidri – Erg Sahel",
+          detail:
+            "Inicio del trekking junto a la caravana de dromedarios por senderos de arena y llanuras abiertas hacia Tidri y las dunas de Erg Sahel (4–5 h, 12–15 km, fácil). Atardecer y cena junto a la hoguera en vivac (pensión completa).",
+        },
+        {
+          step: "Día 3",
+          title: "Erg Sahel – Erg Abi",
+          detail:
+            "Jornada por tranquilas sendas del desierto alternando dunas doradas y tramos rocosos al paso sereno de la caravana (4–5 h, 12–14 km, fácil a moderado). Noche en vivac cerca de Erg Abi bajo un cielo estrellado.",
+        },
+        {
+          step: "Día 4",
+          title: "Erg Abi – Bounou",
+          detail:
+            "Última etapa a pie hasta Bounou, aldea tradicional de adobe al borde del Sáhara (3–4 h, 8–10 km, fácil). Paseo entre su arquitectura tradicional y cena final de despedida con el equipo en un campamento tradicional.",
+        },
+        {
+          step: "Día 5",
+          title: "Bounou – Ouarzazate – Marrakech",
+          detail:
+            "Tras el desayuno, regreso por carretera a través del Valle del Draa, Ouarzazate y el puerto de Tizi n'Tichka hasta llegar a Marrakech a última hora de la tarde (aprox. 6–7 h).",
+        },
+      ],
+      zh: [
+        {
+          step: "第 1 天",
+          title: "马拉喀什 – 瓦尔扎扎特 – 德拉河谷 – 扎维特西迪萨利赫",
+          detail:
+            "清晨从马拉喀什出发，翻越壮丽的提济恩提什卡山口（Tizi n'Tichka），经瓦尔扎扎特驶入棕榈成林、古堡林立的德拉河谷（车程约 6–7 小时）。在扎维特西迪萨利赫与当地徒步团队及骆驼商队汇合，轻松徒步约 30 分钟抵达首晚沙漠营地享用晚餐。",
+        },
+        {
+          step: "第 2 天",
+          title: "扎维特西迪萨利赫 – 蒂德里 – 萨赫勒沙丘（Erg Sahel）",
+          detail:
+            "早餐后正式随骆驼商队启程，沿沙地小径与开阔荒原向蒂德里前行，抵达壮美的萨赫勒沙丘（徒步约 4–5 小时，12–15 公里，轻松级）。欣赏大漠落日余晖，夜晚围坐篝火享用营地晚餐。",
+        },
+        {
+          step: "第 3 天",
+          title: "萨赫勒沙丘 – 阿比沙丘（Erg Abi）",
+          detail:
+            "继续沿静谧无人的沙漠古道前行，交替穿越绵延沙丘与戈壁砾石地貌（徒步约 4–5 小时，12–14 公里，轻松至中等级）。远离游人喧嚣，尽享撒哈拉深处的宁静与辽阔，夜宿阿比沙丘星空营地。",
+        },
+        {
+          step: "第 4 天",
+          title: "阿比沙丘 – 布努古村（Bounou）",
+          detail:
+            "收官徒步日，穿越沙漠边缘抵达传统夯土古村布努（徒步约 3–4 小时，8–10 公里，轻松级）。漫步古朴土墙村落，感受热情的沙漠风情，晚间入住传统沙漠营地并与团队共进告别晚宴。",
+        },
+        {
+          step: "第 5 天",
+          title: "布努 – 瓦尔扎扎特 – 马拉喀什",
+          detail:
+            "早餐后告别大漠，沿德拉河谷经瓦尔扎扎特再次翻越提济恩提什卡山口返回马拉喀什，傍晚抵达结束难忘的撒哈拉徒步之旅（车程约 6–7 小时）。",
+        },
+      ],
+    },
+    included: {
+      en: [
+        "Private 4x4 or road transfers between Marrakech and the Draa Valley trekking area",
+        "All meals during the trekking days (Day 1 dinner through Day 5 breakfast)",
+        "Drinking water throughout the desert trek",
+        "4 nights desert bivouac & traditional desert camp accommodation",
+        "Pack camels to carry luggage and camping equipment + local camel handlers",
+        "Experienced English/French-speaking desert trekking guide & dedicated camp cook",
+        "Camping equipment including tents and mattresses + full logistical support",
+      ],
+      fr: [
+        "Transferts privés (4x4 ou véhicule touristique) entre Marrakech et la vallée du Drâa",
+        "Tous les repas pendant les jours de trek (du dîner du Jour 1 au petit-déjeuner du Jour 5)",
+        "Eau potable fournie durant toute la randonnée désertique",
+        "4 nuits en bivouac désertique et campement traditionnel",
+        "Dromadaires de bât pour le portage des bagages et du camp + chameliers locaux",
+        "Guide de trek désert expérimenté et cuisinier dédié pendant la marche",
+        "Matériel de bivouac (tentes et matelas) et organisation logistique complète",
+      ],
+      de: [
+        "Private Transfers (4x4 oder Minivan) zwischen Marrakesch und dem Draa-Tal",
+        "Alle Mahlzeiten während der Trekkingtage (Abendessen Tag 1 bis Frühstück Tag 5)",
+        "Trinkwasser während des gesamten Wüstentrekkings",
+        "4 Nächte in Wüstenbiwaks und traditionellen Wüstencamps",
+        "Packkamele für Gepäck- und Camp-Transport inkl. lokaler Kamelführer",
+        "Erfahrener Wüsten-Trekkingguide und eigener Campkoch",
+        "Campingausrüstung inkl. Zelten und Schlafmatten sowie komplette Logistik",
+      ],
+      es: [
+        "Traslados privados (4x4 o vehículo) entre Marrakech y el Valle del Draa",
+        "Todas las comidas durante los días de trekking (cena Día 1 hasta desayuno Día 5)",
+        "Agua potable durante toda la travesía por el desierto",
+        "4 noches en vivacs y campamentos tradicionales del desierto",
+        "Dromedarios de carga para equipaje y campamento + camelleros locales",
+        "Guía experto de trekking en el desierto y cocinero dedicado",
+        "Equipo de acampada (tiendas y colchonetas) y logística integral",
+      ],
+      zh: [
+        "马拉喀什往返德拉河谷沙漠徒步区专车（越野车或舒适商务车）接送",
+        "徒步期间全程餐食（第 1 天晚餐至第 5 天早餐）及徒步饮用水",
+        "4 晚撒哈拉沙漠野营营地与传统沙漠营地住宿",
+        "骆驼驼队及当地牵驼人全程托运行李与营地装备",
+        "经验丰富的英语/法语沙漠徒步向导与专属营地厨师",
+        "露营装备（帐篷、防潮睡垫）及全程后勤保障",
+      ],
+    },
+    excluded: {
+      en: [
+        "International flights",
+        "Accommodation and meals in Marrakech before or after the trek",
+        "Lunches and drinks during the first and last road transfer days",
+        "Personal expenses, travel/medical insurance, and tips for guide, driver, cook & camel team",
+      ],
+      fr: [
+        "Vols internationaux",
+        "Hébergement et repas à Marrakech avant ou après le trek",
+        "Déjeuners et boissons lors des jours de transfert routier (Jours 1 et 5)",
+        "Dépenses personnelles, assurance voyage/médicale et pourboires à l'équipe",
+      ],
+      de: [
+        "Internationale Flüge",
+        "Unterkunft und Mahlzeiten in Marrakesch vor oder nach dem Trekking",
+        "Mittagessen und Getränke an den Transfertagen (Tag 1 und Tag 5)",
+        "Persönliche Ausgaben, Reise-/Krankenversicherung sowie Trinkgelder für das Team",
+      ],
+      es: [
+        "Vuelos internacionales",
+        "Alojamiento y comidas en Marrakech antes o después del trekking",
+        "Almuerzos y bebidas durante los días de traslado por carretera (Días 1 y 5)",
+        "Gastos personales, seguro de viaje/médico y propinas para el equipo",
+      ],
+      zh: [
+        "国际往返机票",
+        "徒步前后在马拉喀什的住宿与餐食",
+        "首尾两天公路转运途中的午餐与饮品",
+        "个人消费、旅行及医疗保险，以及向导、司机、厨师与驼队小费",
+      ],
+    },
+    goodToKnow: {
+      en: [
+        "Easy-to-moderate walking pace (8–15 km/day) suited to first-time desert trekkers, couples, and active families.",
+        "Best experienced between October and April when Sahara days are pleasantly warm and evenings are crisp around the campfire.",
+        "Base EUR pricing is per person (for 2 travelers) and scales down transparently for small groups of 4–8+.",
+      ],
+      fr: [
+        "Rythme de marche facile à modéré (8 à 15 km/jour), idéal pour une première randonnée chamelière, en couple ou en famille active.",
+        "Saison idéale d'octobre à avril : journées douces au soleil et soirées fraîches autour du feu de camp.",
+        "Tarif de base en EUR par personne (base 2 voyageurs), dégressif selon la taille de votre groupe.",
+      ],
+      de: [
+        "Leichtes bis moderates Gehtempo (8–15 km/Tag) – perfekt auch für Wüsten-Einsteiger, Paare und aktive Familien.",
+        "Beste Reisezeit von Oktober bis April mit angenehmen Tagestemperaturen und klaren Nächten am Lagerfeuer.",
+        "Der EUR-Basispreis gilt pro Person (bei 2 Reisenden) und sinkt transparent für Kleingruppen ab 4 Personen.",
+      ],
+      es: [
+        "Ritmo fácil a moderado (8–15 km/día), perfecto para viajeros que se estrenan en el trekking por el desierto, parejas o familias activas.",
+        "Temporada ideal de octubre a abril, con días templados y noches despejadas junto al fuego.",
+        "Precio base en EUR por persona (base 2 viajeros), con tarifa reducida transparente para grupos pequeños.",
+      ],
+      zh: [
+        "每日徒步 8–15 公里、难度轻松至中等，非常适合首次体验沙漠徒步的旅行者、情侣及亲子家庭。",
+        "最佳出行季节为每年 10 月至次年 4 月，白天温暖宜人，夜晚围炉赏星氛围极佳。",
+        "欧元基准价按 2 人同行单人核算，4–8 人及以上小团享透明阶梯优惠。",
+      ],
+    },
+  },
+  {
+    id: "ex-14",
+    slug: "mgoun-valley-and-gorges-8-day-trek",
+    category: "atlas-hiking",
+    priceEur: 650,
+    image: "/images/excursions/mgoun-valley-and-gorges-8-day-trek.jpg",
+    galleryImages: [
+      "/images/gallery/mgoun-boutaghrar-red-cliffs-valley.jpg",
+      "/images/gallery/mgoun-massif-snow-ridge-view.jpg",
+      "/images/gallery/mgoun-tanwout-pasture-camp-mules.jpg",
+      "/images/gallery/mgoun-achaabou-river-gorge-slot.jpg",
+    ],
+    featured: true,
+    title: {
+      en: "8-Day M'Goun Valley & Achaabou Gorges Traverse",
+      fr: "La Vallée et les Gorges du M'Goun — 8 Jours",
+      de: "8-Tage M'Goun-Tal & Achaabou-Schluchten Durchquerung",
+      es: "Travesía de 8 Días por el Valle y Gargantas del M'Goun",
+      zh: "8 天姆贡河谷与阿查布大峡谷穿越徒步",
+    },
+    duration: {
+      en: "8 Days / 7 Nights",
+      fr: "8 Jours / 7 Nuits",
+      de: "8 Tage / 7 Nächte",
+      es: "8 Días / 7 Noches",
+      zh: "8 天 / 7 晚",
+    },
+    location: {
+      en: "Marrakech · Aït Bougmez · Col d'Aït Imi · Ouzighimt · Achaabou Gorges · Boutaghrar",
+      fr: "Marrakech · Aït Bougmez · Col d'Aït Imi · Ouzighimt · Gorges d'Achaabou · Boutaghrar",
+      de: "Marrakesch · Aït Bougmez · Col d'Aït Imi · Ouzighimt · Achaabou-Schluchten · Boutaghrar",
+      es: "Marrakech · Aït Bougmez · Col d'Aït Imi · Ouzighimt · Gargantas de Achaabou · Boutaghrar",
+      zh: "马拉喀什 · 艾特布格梅兹 · 艾特伊米山口 · 乌齐吉姆特 · 阿查布峡谷 · 布塔格拉尔",
+    },
+    groupType: {
+      en: "Private or Small Group",
+      fr: "Privé ou Petit Groupe",
+      de: "Privat oder Kleingruppe",
+      es: "Privado o Grupo Reducido",
+      zh: "私人或精品小团",
+    },
+    difficulty: {
+      en: "Moderate",
+      fr: "Modéré",
+      de: "Mittel",
+      es: "Moderado",
+      zh: "中等",
+    },
+    overnightStyle: {
+      en: "Aït Imi & Boutaghrar Gîtes, Mountain Bivouacs & Marrakech Hotel",
+      fr: "Gîtes d'Aït Imi & Boutaghrar, Bivouacs & Hôtel à Marrakech",
+      de: "Gîtes in Aït Imi & Boutaghrar, Bergbiwaks & Hotel in Marrakesch",
+      es: "Gîtes en Aït Imi y Boutaghrar, Vivacs de Montaña y Hotel en Marrakech",
+      zh: "艾特伊米与布塔格拉尔山村旅舍、高山营地与马拉喀什酒店",
+    },
+    summary: {
+      en: "Traverse from the Central High Atlas to the warm southern slopes through the remote Ouzighimt Valley — one of Morocco's most authentic valleys of earthen villages and terraced fields. Cross Col d'Aït Imi (2,905m), descend Oulilimt's fairy chimneys, wade through the dramatic Achaabou river gorges, and emerge into the red-cliff oasis of Boutaghrar and the Valley of Roses.",
+      fr: "Une grande traversée du Haut Atlas central vers le versant sud à travers la célèbre vallée du M'Goun dite Ouzighimt, l'une des plus préservées du Maroc. Franchissez le col d'Aït Imi (2 905 m), descendez les cheminées de fée d'Oulilimt, traversez les gorges d'Achaabou (« le tuyau ») les pieds dans l'eau jusqu'au splendide site de Boutaghrar et la vallée des Roses.",
+      de: "Durchqueren Sie den Zentralen Hohen Atlas bis zu den warmen Südhängen durch das abgelegene Ouzighimt-Tal mit Lehmdörfern und Terrassenfeldern. Über den Col d'Aït Imi (2.905 m), vorbei an den Feenkaminen von Oulilimt und direkt durch das Flussbett der engen Achaabou-Schlucht bis nach Boutaghrar und ins Tal der Rosen.",
+      es: "Atraviesa el Alto Atlas Central hasta la cálida vertiente sur por el remoto valle de Ouzighimt, repleto de aldeas de adobe y campos en terrazas. Cruza el Col d'Aït Imi (2.905 m), desciende las chimeneas de hadas de Oulilimt y camina por el cauce de las gargantas de Achaabou hasta Boutaghrar y el Valle de las Rosas.",
+      zh: "从高阿特拉斯山中部纵穿至温暖的南麓，深入摩洛哥最原生态的乌齐吉姆特（Ouzighimt）山谷，邂逅层叠梯田与热情的夯土村落。翻越 2,905 米的艾特伊米山口，途经乌利利姆特风蚀石林，涉水穿越壮观的阿查布河谷窄峡（“管道峡谷”），最终步入红崖环绕的布塔格拉尔与玫瑰谷。",
+    },
+    highlights: {
+      en: [
+        "Cross Col d'Aït Imi (2,905m) with sweeping panoramas of Mount M'Goun and camp on Tanwout's high transhumant pasture",
+        "Descend the Oulilimt valley past sculpted geological fairy chimneys (cheminées de fée) to Aflafal",
+        "Walk village to village through the secluded High Ouzighimt Valley's earthen homes and terraced fields",
+        "Wade directly along the crystal river bed through the narrow Achaabou ('le tuyau') slot canyon and swim at remote Tighanimine",
+        "Emerge at Igharm Aqdim into warm southern valleys and spend a restorative night at Boutaghrar's red-cliff gîte",
+        "Return via Kelaat M'Gouna (Valley of Roses), Ouarzazate, and Tizi n'Tichka Pass to Marrakech",
+      ],
+      fr: [
+        "Franchissement du col d'Aït Imi (2 905 m) face au grand massif du M'Goun et bivouac à la pelouse de Tanwout auprès des transhumants",
+        "Descente du vallon d'Oulilimt et ses remarquables cheminées de fée jusqu'au site d'Aflafal",
+        "Marche de village en village et à travers les cultures en terrasses de la haute vallée d'Ouzighimt",
+        "Passage spectaculaire dans les gorges serrées d'Achaabou (« le tuyau ») dans le lit de la rivière et baignade à Tighanimine",
+        "Sortie sur le versant sud à Igharm Aqdim et dernière nuit montagnarde en gîte au superbe site de Boutaghrar",
+        "Retour panoramique par la vallée des Roses (Kelaat M'Gouna), Ouarzazate et le col du Tichka jusqu'à Marrakech",
+      ],
+      de: [
+        "Überquerung des Col d'Aït Imi (2.905 m) mit weitem Blick auf den M'Goun und Biwak auf der Sommerweide von Tanwout",
+        "Abstieg durch das Oulilimt-Tal mit eindrucksvollen Feenkaminen bis zum Lagerplatz von Aflafal",
+        "Von Dorf zu Dorf durch das abgelegene obere Ouzighimt-Tal mit Lehmhäusern und grünen Terrassenfeldern",
+        "Flussbettwanderung durch die spektakuläre Engstelle Achaabou („die Röhre“) und Badepause in Tighanimine",
+        "Ankunft auf der warmen Südseite bei Igharm Aqdim und gemütliche Gîte-Übernachtung im roten Felsental von Boutaghrar",
+        "Panoramarückfahrt durch das Tal der Rosen (Kelaat M'Gouna), Ouarzazate und über den Tichka-Pass nach Marrakesch",
+      ],
+      es: [
+        "Cruce del puerto de Aït Imi (2.905 m) frente al macizo del M'Goun y campamento en las praderas de Tanwout junto a pastores trashumantes",
+        "Descenso por el valle de Oulilimt entre singulares chimeneas de hadas hasta el bello paraje de Aflafal",
+        "Caminata de aldea en aldea por los bancales verdes y casas de adobe del remoto alto valle de Ouzighimt",
+        "Paso por el tramo más estrecho de las gargantas de Achaabou («el tubo») siguiendo el río y baño refrescante en Tighanimine",
+        "Salida hacia la vertiente sur en Igharm Aqdim y última noche de montaña en gîte en el espectacular enclave de Boutaghrar",
+        "Regreso escénico por el Valle de las Rosas (Kelaat M'Gouna), Ouarzazate y el puerto de Tichka hacia Marrakech",
+      ],
+      zh: [
+        "翻越 2,905 米艾特伊米山口饱览姆贡山全景，并在坦乌特高山草甸与游牧牧民共度营地之夜",
+        "下穿乌利利姆特（Oulilimt）山谷，欣赏奇特的自然风蚀石柱（仙女烟囱）并露营阿弗拉法尔",
+        "穿行隐世的乌齐吉姆特高地山谷，逐村探访传统夯土村落与青翠梯田",
+        "涉水穿行最险峻窄长的阿查布（Achaabou）河道大峡谷，并在幽静的蒂加尼明村享受午后溪涧畅游",
+        "经伊加尔姆阿克迪姆步入温暖南坡，入住红岩绝壁映衬下的布塔格拉尔山谷旅舍",
+        "乘车经玫瑰谷（凯拉姆古纳）、瓦尔扎扎特与提济恩提什卡山口返回马拉喀什",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          step: "Day 1",
+          title: "Arrival in Marrakech → Transfer to Aït Bougmez (Aït Imi)",
+          detail:
+            "Arrival in Marrakech and immediate scenic transfer into the Central High Atlas to the lush Aït Bougmez Valley. Settle into a welcoming village gîte in Aït Imi for your first mountain night.",
+        },
+        {
+          step: "Day 2",
+          title: "Col d'Aït Imi (2,905m) → Tanwout High Pasture",
+          detail:
+            "Begin trekking with our muleteer team by ascending Col d'Aït Imi (2,905m), rewarded with a magnificent panorama of Mount M'Goun. Continue across to the grassy alpine meadow of Tanwout to camp alongside seasonal transhumant shepherds.",
+        },
+        {
+          step: "Day 3",
+          title: "Oulilimt Valley & Fairy Chimneys → Aflafal",
+          detail:
+            "Cross toward the head of the Oulilimt valley at the foot of Mount M'Goun and descend past dramatic wind-carved rock formations known as fairy chimneys (cheminées de fée). Overnight bivouac at the scenic springs of Aflafal.",
+        },
+        {
+          step: "Day 4",
+          title: "High Ouzighimt Valley Villages → Taghzout",
+          detail:
+            "Rejoin inhabited mountain villages in the Upper Ouzighimt Valley. Walk at an unhurried rhythm from village to village across lush terraced fields and earthen kasbahs to Taghzout, gateway to the M'Goun Gorges.",
+        },
+        {
+          step: "Day 5",
+          title: "Achaabou Narrow River Gorges → Tighanimine",
+          detail:
+            "Walk directly through the shallow river bed inside the narrowest, most dramatic corridor of the M'Goun Gorges — locally nicknamed Achaabou ('le tuyau'). Emerge at Tighanimine, the most secluded village in the valley, with a refreshing afternoon swim in the river!",
+        },
+        {
+          step: "Day 6",
+          title: "Lower Gorges via Agrzegga & Igharm Aqdim → Boutaghrar",
+          detail:
+            "Pass through the final narrow gorge section past Agrzegga before emerging at the grand earthen village of Igharm Aqdim, where warm southern breezes greet your face. Follow the valley floor to the stunning red-cliff oasis of Boutaghrar for your final mountain night in a cozy gîte.",
+        },
+        {
+          step: "Day 7",
+          title: "Boutaghrar → Valley of Roses → Ouarzazate → Marrakech",
+          detail:
+            "Meet our private vehicle and follow the lower M'Goun Valley into Kelaat M'Gouna (Valley of Roses). Continue via Ouarzazate and cross the High Atlas over Tizi n'Tichka Pass, arriving in Marrakech in the late afternoon for an overnight hotel stay.",
+        },
+        {
+          step: "Day 8",
+          title: "Marrakech Departure",
+          detail:
+            "Transfer for your onward flight home, concluding your Central High Atlas valley and gorges traverse.",
+        },
+      ],
+      fr: [
+        {
+          step: "Jour 1",
+          title: "Arrivée à Marrakech → Vallée des Aït Bougmez (Aït Imi)",
+          detail:
+            "Arrivée à Marrakech et transfert immédiat vers la vallée des Aït Bougmez au cœur du Haut Atlas central. Installation et nuit en gîte authentique à Aït Imi.",
+        },
+        {
+          step: "Jour 2",
+          title: "Col d'Aït Imi (2 905 m) → Pelouse de Tanwout",
+          detail:
+            "Début de la marche par la montée du col d'Aït Imi (2 905 m), offrant une vue splendide sur la grande chaîne du M'Goun. Passage ensuite vers la pelouse d'altitude de Tanwout pour la nuit en bivouac auprès des bergers transhumants.",
+        },
+        {
+          step: "Jour 3",
+          title: "Vallon d'Oulilimt & Cheminées de Fée → Aflafal",
+          detail:
+            "Traversée vers le fond du vallon d'Oulilimt au pied du mont M'Goun, puis descente au milieu de ses superbes cheminées de fée sculptées par l'érosion. Nuit en bivouac sur le beau site d'Aflafal.",
+        },
+        {
+          step: "Jour 4",
+          title: "Haute Vallée d'Ouzighimt → Taghzout",
+          detail:
+            "On retrouve les villages de la haute vallée d'Ouzighimt. Marche de village en village à travers les champs en terrasses et l'architecture en pisé jusqu'à Taghzout, à l'entrée des gorges du M'Goun.",
+        },
+        {
+          step: "Jour 5",
+          title: "Gorges d'Achaabou (« le Tuyau ») → Tighanimine",
+          detail:
+            "Passage par la partie la plus serrée des gorges dite Achaabou (« le tuyau »), où le sentier chemine directement dans le lit de la rivière. Arrivée au village de Tighanimine, le plus reculé de la vallée, avec après-midi détente et baignade !",
+        },
+        {
+          step: "Jour 6",
+          title: "Agrzegga & Igharm Aqdim → Boutaghrar",
+          detail:
+            "Passage du dernier tronçon étroit des gorges après Agrzegga, puis sortie sur le grand village d'Igharm Aqdim où l'air chaud du sud nous réchauffe le visage. Poursuite dans la vallée jusqu'au magnifique site de Boutaghrar ; dernière nuit montagnarde en gîte.",
+        },
+        {
+          step: "Jour 7",
+          title: "Boutaghrar → Vallée des Roses → Ouarzazate → Marrakech",
+          detail:
+            "Notre véhicule nous retrouve pour descendre la basse vallée du M'Goun jusqu'à la vallée des Roses (Kelaat M'Gouna). Continuation vers Ouarzazate et traversée du Haut Atlas par le col du Tichka jusqu'à Marrakech en fin d'après-midi ; nuit en hôtel.",
+        },
+        {
+          step: "Jour 8",
+          title: "Départ de Marrakech",
+          detail:
+            "Transfert pour votre vol retour et fin de votre traversée des vallées et gorges du M'Goun.",
+        },
+      ],
+      de: [
+        {
+          step: "Tag 1",
+          title: "Ankunft Marrakesch → Aït Bougmez (Aït Imi)",
+          detail:
+            "Ankunft in Marrakesch und direkter Transfer in den Zentralen Hohen Atlas ins Aït-Bougmez-Tal. Erste Übernachtung in einer familiären Gîte in Aït Imi.",
+        },
+        {
+          step: "Tag 2",
+          title: "Col d'Aït Imi (2.905 m) → Sommerweide Tanwout",
+          detail:
+            "Start der Wanderung mit dem Aufstieg zum Col d'Aït Imi (2.905 m) samt herrlichem Blick auf das M'Goun-Massiv. Weiter zur grünen Almweide von Tanwout für das Biwak nahe der Nomadenhirten.",
+        },
+        {
+          step: "Tag 3",
+          title: "Oulilimt-Tal & Feenkamine → Aflafal",
+          detail:
+            "Querung zum Talschluss von Oulilimt am Fuß des M'Goun und Abstieg vorbei an bizarren Feenkaminen bis zum schönen Lagerplatz von Aflafal.",
+        },
+        {
+          step: "Tag 4",
+          title: "Oberes Ouzighimt-Tal → Taghzout",
+          detail:
+            "Wir erreichen wieder die Lehmdörfer des oberen Ouzighimt-Tals und wandern entspannt von Dorf zu Dorf durch grüne Terrassenfelder bis nach Taghzout am Eingang der M'Goun-Schluchten.",
+        },
+        {
+          step: "Tag 5",
+          title: "Achaabou-Flussschlucht → Tighanimine",
+          detail:
+            "Durchquerung des schmalsten Abschnitts der Schlucht namens Achaabou („die Röhre“), wo der Weg direkt im Flussbett verläuft. Ankunft im abgelegenen Bergdorf Tighanimine mit Bademöglichkeit am Nachmittag.",
+        },
+        {
+          step: "Tag 6",
+          title: "Agrzegga & Igharm Aqdim → Boutaghrar",
+          detail:
+            "Durch die letzte enge Passage hinter Agrzegga öffnet sich das Tal beim großen Dorf Igharm Aqdim in die warme Luft des Südens. Weiter talabwärts bis nach Boutaghrar mit letzter Bergübernachtung in einer Gîte.",
+        },
+        {
+          step: "Tag 7",
+          title: "Boutaghrar → Tal der Rosen → Ouarzazate → Marrakesch",
+          detail:
+            "Abholung durch unser Fahrzeug und Fahrt durch das untere M'Goun-Tal ins Tal der Rosen (Kelaat M'Gouna), weiter über Ouarzazate und den Tichka-Pass bis Marrakesch am späten Nachmittag (Hotelübernachtung).",
+        },
+        {
+          step: "Tag 8",
+          title: "Abreise ab Marrakesch",
+          detail:
+            "Transfer zum Flughafen für Ihren Rückflug nach Hause.",
+        },
+      ],
+      es: [
+        {
+          step: "Día 1",
+          title: "Llegada a Marrakech → Valle de Aït Bougmez (Aït Imi)",
+          detail:
+            "Llegada a Marrakech y traslado inmediato hacia el Alto Atlas Central hasta el valle de Aït Bougmez. Noche en gîte tradicional en Aït Imi.",
+        },
+        {
+          step: "Día 2",
+          title: "Col d'Aït Imi (2.905 m) → Pradera de Tanwout",
+          detail:
+            "Inicio de la travesía ascendiendo al Col d'Aït Imi (2.905 m), con vistas espléndidas del macizo del M'Goun. Continuación a la pradera alpina de Tanwout para acampar junto a pastores trashumantes.",
+        },
+        {
+          step: "Día 3",
+          title: "Valle de Oulilimt y Chimeneas de Hadas → Aflafal",
+          detail:
+            "Travesía hacia el valle de Oulilimt a los pies del M'Goun y descenso entre singulares chimeneas de hadas hasta el bello campamento de Aflafal.",
+        },
+        {
+          step: "Día 4",
+          title: "Alto Valle de Ouzighimt → Taghzout",
+          detail:
+            "Caminata de aldea en aldea por los pueblos de adobe y campos en terrazas del alto valle de Ouzighimt hasta Taghzout, a las puertas de las gargantas del M'Goun.",
+        },
+        {
+          step: "Día 5",
+          title: "Gargantas de Achaabou («el Tubo») → Tighanimine",
+          detail:
+            "Paso por el tramo más estrecho de las gargantas (Achaabou), caminando directamente por el cauce del río hasta Tighanimine, la aldea más recóndita del valle, con tarde de baño en el río.",
+        },
+        {
+          step: "Día 6",
+          title: "Agrzegga e Igharm Aqdim → Boutaghrar",
+          detail:
+            "Superamos el último estrecho tras Agrzegga para salir al gran pueblo de Igharm Aqdim bajo la cálida brisa del sur, continuando hasta el precioso enclave de Boutaghrar para dormir en gîte.",
+        },
+        {
+          step: "Día 7",
+          title: "Boutaghrar → Valle de las Rosas → Ouarzazate → Marrakech",
+          detail:
+            "Recogida en vehículo y descenso por el Valle de las Rosas (Kelaat M'Gouna), Ouarzazate y el puerto de Tizi n'Tichka hasta llegar a Marrakech a última hora de la tarde; noche en hotel.",
+        },
+        {
+          step: "Día 8",
+          title: "Salida desde Marrakech",
+          detail:
+            "Traslado para tu vuelo de regreso, poniendo fin a esta travesía del Alto Atlas.",
+        },
+      ],
+      zh: [
+        {
+          step: "第 1 天",
+          title: "抵达马拉喀什 → 艾特布格梅兹（艾特伊米村）",
+          detail:
+            "抵达马拉喀什后即刻乘车前往高阿特拉斯山中部的艾特布格梅兹山谷，入住艾特伊米（Aït Imi）传统山村旅舍。",
+        },
+        {
+          step: "第 2 天",
+          title: "翻越艾特伊米山口（2,905米）→ 坦乌特高山草甸",
+          detail:
+            "与骡队一同启程，攀登 2,905 米的艾特伊米山口，远眺宏伟的姆贡山群峰，随后前往绿草如茵的坦乌特（Tanwout）草甸，与季节性牧民毗邻露营。",
+        },
+        {
+          step: "第 3 天",
+          title: "乌利利姆特山谷与仙女烟囱石林 → 阿弗拉法尔",
+          detail:
+            "横穿姆贡峰脚下的乌利利姆特（Oulilimt）山谷，沿途欣赏鬼斧神工的风蚀石林“仙女烟囱”，傍晚在风景如画的阿弗拉法尔（Aflafal）扎营。",
+        },
+        {
+          step: "第 4 天",
+          title: "乌齐吉姆特高地村落群 → 塔格祖特",
+          detail:
+            "步入隐世的乌齐吉姆特（Ouzighimt）高地山谷，逐村穿行于夯土民居与层层绿色梯田之间，抵达姆贡大峡谷入口处的塔格祖特（Taghzout）。",
+        },
+        {
+          step: "第 5 天",
+          title: "涉水穿越阿查布窄峡（“管道峡谷”）→ 蒂加尼明",
+          detail:
+            "迎着清凉溪流步入姆贡峡谷最狭窄壮观的阿查布（Achaabou）河道峡谷，随后抵达山谷最深处的蒂加尼明（Tighanimine）古村，午后尽情在清澈河水中畅游休憩！",
+        },
+        {
+          step: "第 6 天",
+          title: "阿格泽加与伊加尔姆阿克迪姆 → 布塔格拉尔",
+          detail:
+            "穿过阿格泽加后最后一段险峡，步出至南麓大村伊加尔姆阿克迪姆，迎面而来的是温暖的南方山风；沿河谷继续前行至红岩绿洲布塔格拉尔（Boutaghrar）入住山村旅舍。",
+        },
+        {
+          step: "第 7 天",
+          title: "布塔格拉尔 → 玫瑰谷 → 瓦尔扎扎特 → 马拉喀什",
+          detail:
+            "专车接驳下穿姆贡河谷至玫瑰谷（凯拉姆古纳），经瓦尔扎扎特翻越提济恩提什卡山口，傍晚返回马拉喀什入住舒适酒店。",
+        },
+        {
+          step: "第 8 天",
+          title: "马拉喀什送机返程",
+          detail:
+            "安排送机返程，圆满结束高阿特拉斯姆贡河谷与峡谷穿越之旅。",
+        },
+      ],
+    },
+    included: {
+      en: [
+        "Certified local mountain guide, expedition cook, and muleteers with pack mules",
+        "All private ground transfers (Marrakech → Aït Bougmez & Boutaghrar → Marrakech via Ouarzazate)",
+        "Full-board meals throughout the mountain trek (Days 1–7 mountain stages)",
+        "Accommodations: Aït Imi gîte, scenic mountain bivouacs (tents & mattresses), Boutaghrar gîte & 1 night hotel in Marrakech",
+        "Complete camp logistics and kitchen team",
+      ],
+      fr: [
+        "Guide de montagne diplômé, cuisinier d'expédition et muletiers avec mulets de bât",
+        "Tous les transferts routiers (Marrakech → Aït Bougmez & Boutaghrar → Marrakech par Ouarzazate)",
+        "Pension complète pendant toute la randonnée en montagne",
+        "Hébergements : gîte à Aït Imi, bivouacs en montagne (tentes & matelas), gîte à Boutaghrar et 1 nuit en hôtel à Marrakech",
+        "Organisation logistique et matériel collectif de campement",
+      ],
+      de: [
+        "Zertifizierter Bergführer, Expeditionskoch sowie Maultiertreiber und Packmaultiere",
+        "Alle privaten Transfers (Marrakesch → Aït Bougmez & Boutaghrar → Marrakesch über Ouarzazate)",
+        "Vollpension während der gesamten Gebirgsdurchquerung",
+        "Unterkünfte: Gîte in Aït Imi, Bergbiwaks (Zelte & Matten), Gîte in Boutaghrar & 1 Hotelübernachtung in Marrakesch",
+        "Komplette Camp- und Küchenlogistik",
+      ],
+      es: [
+        "Guía de montaña certificado, cocinero de expedición y muleros con mulas de carga",
+        "Todos los traslados terrestres (Marrakech → Aït Bougmez y Boutaghrar → Marrakech vía Ouarzazate)",
+        "Pensión completa durante todas las jornadas de trekking en montaña",
+        "Alojamientos: gîte en Aït Imi, vivacs de montaña (tiendas y colchonetas), gîte en Boutaghrar y 1 noche de hotel en Marrakech",
+        "Logística completa de campamento y cocina",
+      ],
+      zh: [
+        "持证当地高山向导、专属营地厨师及骡队与骡夫全程行李托运",
+        "全程专车接驳（马拉喀什 → 艾特布格梅兹，布塔格拉尔经瓦尔扎扎特返回马拉喀什）",
+        "山地徒步全程三餐（全膳食）",
+        "全程住宿：艾特伊米旅舍、高山露营营地（含帐篷睡垫）、布塔格拉尔旅舍及马拉喀什 1 晚酒店",
+        "全套营地后勤与餐厨支持",
+      ],
+    },
+    excluded: {
+      en: [
+        "International flights",
+        "Meals in Marrakech",
+        "Bottled drinks, personal expenses, and travel/medical insurance",
+        "Tips for the local guide, cook, muleteers, and driver",
+      ],
+      fr: [
+        "Vols internationaux",
+        "Repas à Marrakech",
+        "Boissons, dépenses personnelles et assurance voyage / rapatriement",
+        "Pourboires pour l'équipe locale (guide, cuisinier, muletiers, chauffeur)",
+      ],
+      de: [
+        "Internationale Flüge",
+        "Mahlzeiten in Marrakesch",
+        "Getränke, persönliche Ausgaben sowie Reise- und Krankenversicherung",
+        "Trinkgelder für Guide, Koch, Maultiertreiber und Fahrer",
+      ],
+      es: [
+        "Vuelos internacionales",
+        "Comidas en Marrakech",
+        "Bebidas, gastos personales y seguro de viaje / médico",
+        "Propinas para el guía, cocinero, muleros y conductor",
+      ],
+      zh: [
+        "国际往返机票",
+        "马拉喀什市区内餐食",
+        "瓶装饮料、个人消费及旅行/医疗保险",
+        "当地向导、厨师、骡夫及司机小费",
+      ],
+    },
+    goodToKnow: {
+      en: [
+        "Bring sturdy water sandals or quick-dry river shoes for wading through the shallow crystal river bed of the Achaabou Gorges.",
+        "This classic traverse avoids the 4,071m summit climb, focusing on scenic high passes (2,905m), remote Amazigh valleys, and river gorges.",
+        "Best experienced from late May through October when river levels inside the M'Goun Gorges are safe and refreshingly pleasant.",
+      ],
+      fr: [
+        "Prévoyez une paire de sandales d'eau ou vieilles baskets pour marcher confortablement dans le lit de la rivière aux gorges d'Achaabou.",
+        "Cette traversée classique ne gravit pas le sommet à 4 071 m : elle privilégie le col d'Aït Imi (2 905 m), les villages d'Ouzighimt et les gorges.",
+        "Meilleure période de fin mai à octobre, lorsque le niveau d'eau des gorges du M'Goun est idéal pour la marche et la baignade.",
+      ],
+      de: [
+        "Bitte feste Wassersandalen oder leichte Fluss-Schuhe für die Flussbettwanderung in der Achaabou-Schlucht mitbringen.",
+        "Diese klassische Durchquerung verzichtet auf den 4.071-m-Gipfel und konzentriert sich auf Pässe bis 2.905 m, abgelegene Dörfer und Schluchten.",
+        "Beste Reisezeit von Ende Mai bis Oktober, wenn der Wasserstand in den M'Goun-Schluchten ideal und angenehm ist.",
+      ],
+      es: [
+        "Lleva sandalias acuáticas firmes o zapatillas de secado rápido para caminar por el cauce del río en las gargantas de Achaabou.",
+        "Esta travesía clásica no sube a la cumbre de 4.071 m y se centra en pasos panorámicos (2.905 m), aldeas remotas y gargantas fluviales.",
+        "Temporada ideal de finales de mayo a octubre, cuando el caudal de las gargantas del M'Goun permite caminar y bañarse con seguridad.",
+      ],
+      zh: [
+        "请务必携带防滑溯溪凉鞋或速干涉水鞋，以便舒适穿行阿查布峡谷的清凉浅水河道。",
+        "本路线无需攀登 4,071 米主峰，更侧重 2,905 米全景山口、隐世阿马齐格河谷与峡谷涉水乐趣。",
+        "最佳出行季为 5 月底至 10 月，此时姆贡峡谷水位安全清澈，非常适合徒步与溪涧畅游。",
+      ],
+    },
+  },
+  {
+    id: "ex-15",
+    slug: "mgoun-summit-climb-ouzoud-8-days",
+    category: "atlas-hiking",
+    priceEur: 690,
+    image: "/images/excursions/mgoun-summit-climb-ouzoud-8-days.jpg",
+    galleryImages: [
+      "/images/gallery/mgoun-massif-snow-ridge-view.jpg",
+      "/images/gallery/mgoun-oulilimt-fairy-chimneys-mules.jpg",
+      "/images/gallery/ait-bougmez-happy-valley-panorama.jpg",
+      "/images/gallery/ait-bougmez-amazigh-woman-smile.jpg",
+      "/images/gallery/ouzoud-waterfalls-cascades-atlas.jpg",
+    ],
+    featured: true,
+    title: {
+      en: "8-Day Mount M'Goun Summit Climb & Ouzoud Waterfalls",
+      fr: "Ascension du Mont M'Goun (4 071 m) & Cascades d'Ouzoud — 8 Jours",
+      de: "8-Tage M'Goun-Gipfelbesteigung (4.071 m) & Ouzoud-Wasserfälle",
+      es: "Ascensión al Monte M'Goun (4.071 m) y Cascadas de Ouzoud — 8 Días",
+      zh: "8 天姆贡峰（4,071米）登顶环线与乌祖德瀑布之旅",
+    },
+    duration: {
+      en: "8 Days / 7 Nights",
+      fr: "8 Jours / 7 Nuits",
+      de: "8 Tage / 7 Nächte",
+      es: "8 Días / 7 Noches",
+      zh: "8 天 / 7 晚",
+    },
+    location: {
+      en: "Marrakech · Aït Bougmez · Arous · Tarkedit · M'Goun Summit (4,071m) · Ouzoud",
+      fr: "Marrakech · Aït Bougmez · Arous · Tarkedit · Sommet du M'Goun (4 071 m) · Ouzoud",
+      de: "Marrakesch · Aït Bougmez · Arous · Tarkedit · M'Goun-Gipfel (4.071 m) · Ouzoud",
+      es: "Marrakech · Aït Bougmez · Arous · Tarkedit · Cumbre M'Goun (4.071 m) · Ouzoud",
+      zh: "马拉喀什 · 艾特布格梅兹 · 阿鲁斯 · 塔克迪特 · 姆贡峰（4,071米）· 乌祖德瀑布",
+    },
+    groupType: {
+      en: "Private or Small Group",
+      fr: "Privé ou Petit Groupe",
+      de: "Privat oder Kleingruppe",
+      es: "Privado o Grupo Reducido",
+      zh: "私人或精品小团",
+    },
+    difficulty: {
+      en: "Challenging",
+      fr: "Soutenu",
+      de: "Anspruchsvoll",
+      es: "Exigente",
+      zh: "挑战级",
+    },
+    overnightStyle: {
+      en: "Marrakech Medina Riad, Mountain Camps & Aït Bougmez Village House",
+      fr: "Riad en Médina à Marrakech, Bivouacs & Maison de Village à Aït Bougmez",
+      de: "Medina-Riad in Marrakesch, Bergcamps & Dorfhaus in Aït Bougmez",
+      es: "Riad en Marrakech, Campamentos de Montaña y Casa Rural en Aït Bougmez",
+      zh: "马拉喀什麦地那庭院、高山营地与艾特布格梅兹村舍",
+    },
+    summary: {
+      en: "Climb Ighil M'Goun (Amsoud, 4,071m), one of Morocco's highest summits, on a spectacular circular ridge trek starting and finishing in the mud-brick villages of the Aït Bougmez Valley. Acclimatize over Aghoury Pass (3,400m) and Tarkedit Plateau, walk the panoramic non-technical summit crest, cross Aït Imi Pass, and celebrate on the return drive with lunch beside the Ouzoud Waterfalls.",
+      fr: "Gravissez l'Ighil M'Goun (Amsoud, 4 071 m), l'un des plus hauts sommets du Maroc, lors d'une boucle grandiose au départ et à l'arrivée des villages en terre de la vallée des Aït Bougmez. Acclimatez-vous par le col d'Aghoury (3 400 m) et le plateau de Tarkedit, parcourez la crête sommitale sans difficulté technique et savourez un déjeuner face aux cascades d'Ouzoud sur la route du retour.",
+      de: "Besteigen Sie den Ighil M'Goun (4.071 m), einen der höchsten Gipfel Marokkos, auf einer eindrucksvollen Rundtour ab und bis zu den Lehmdörfern des Aït-Bougmez-Tals. Über den Aghoury-Pass (3.400 m) und das Tarkedit-Plateau erreichen Sie ohne technische Kletterei den weiten Gipfelgrat und genießen auf dem Rückweg ein Mittagessen an den Ouzoud-Wasserfällen.",
+      es: "Asciende al Ighil M'Goun (4.071 m), una de las cumbres más altas de Marruecos, en una espectacular ruta circular desde las aldeas de adobe del valle de Aït Bougmez. Aclimátate por el paso de Aghoury (3.400 m) y la meseta de Tarkedit, camina la cresta panorámica sin equipo técnico y celebra el regreso almorzando junto a las cascadas de Ouzoud.",
+      zh: "开启壮观的高阿特拉斯山环线，从艾特布格梅兹传统夯土村落出发并回归，登顶摩洛哥最高峰之一——姆贡峰（Ighil M'Goun / Amsoud，4,071 米）。经 3,400 米阿古里山口与塔克迪特高原科学适应海拔，沿视野震撼的非技术性山脊登顶，翻越艾特伊米山口返回山谷，返程途中更在壮丽的乌祖德瀑布旁享用庆功午餐。",
+    },
+    highlights: {
+      en: [
+        "Summit Mount M'Goun (4,071m) via its iconic high ridge — achievable on foot with sturdy boots, no technical climbing gear needed",
+        "Approach through Arous Valley to Azib n'Ikkis shepherd camp and cross the 3,400m Aghoury Pass to Tarkedit Plateau (2,900m)",
+        "Experience authentic nomadic life along quiet valleys shared with goat & sheep flocks and stone shepherd dwellings",
+        "Cross Aït Imi Pass (2,905m) looking back at the summit you conquered, then stay in a welcoming Aït Bougmez village house",
+        "Includes medina riad stays in Marrakech plus a celebratory return-day lunch beside the Ouzoud Waterfalls",
+      ],
+      fr: [
+        "Ascension du Mont M'Goun (4 071 m) par sa spectaculaire arête sommitale — accessible en bonnes chaussures de marche, sans matériel d'alpinisme",
+        "Approche par la vallée d'Arous et les bergeries d'Ikkis, puis passage du col d'Aghoury (3 400 m) vers le plateau de Tarkedit (2 900 m)",
+        "Rencontre avec les bergers transhumants, troupeaux et habitats troglodytes de pierre dans la haute vallée",
+        "Retour par le col d'Aït Imi (2 905 m) avec vue rétrospective sur le sommet gravi et nuit en maison villageoise à Aït Bougmez",
+        "Inclut des nuits en riad dans la médina de Marrakech et un déjeuner festif face aux cascades d'Ouzoud au retour",
+      ],
+      de: [
+        "Gipfelbesteigung des M'Goun (4.071 m) über den spektakulären Grat – ohne Kletterausrüstung, nur mit guten Bergschuhen machbar",
+        "Aufstieg durch das Arous-Tal über die Hirtenhütten von Ikkis und den Aghoury-Pass (3.400 m) zum Tarkedit-Plateau (2.900 m)",
+        "Friedliche Talwanderung vorbei an Ziegen- und Schafherden sowie einfachen Steinhütten der Transhumanten",
+        "Rückkehr über den Aït-Imi-Pass (2.905 m) mit Rückblick auf den bezwungenen Gipfel und Nacht in einem Dorfhaus in Aït Bougmez",
+        "Inklusive Riad-Übernachtungen in der Medina von Marrakesch und Mittagessen an den Ouzoud-Wasserfällen auf der Rückfahrt",
+      ],
+      es: [
+        "Cumbre del Monte M'Goun (4.071 m) por su espectacular cresta panorámica, realizable solo con buenas botas de montaña sin material técnico",
+        "Aproximación por el valle de Arous y las majadas de Ikkis, cruzando el paso de Aghoury (3.400 m) hacia la meseta de Tarkedit (2.900 m)",
+        "Encuentro con pastores trashumantes, rebaños y refugios de piedra en tranquilos valles alpinos",
+        "Regreso por el puerto de Aït Imi (2.905 m) contemplando la cumbre alcanzada y noche en casa tradicional de Aït Bougmez",
+        "Incluye noches en riad de la medina de Marrakech y almuerzo de celebración junto a las cascadas de Ouzoud",
+      ],
+      zh: [
+        "沿标志性全景山脊登顶海拔 4,071 米姆贡峰，无需专业冰雪技术装备，一双好登山靴即可圆梦 4,000 米级雪山",
+        "经阿鲁斯山谷与伊基斯牧民营地，翻越 3,400 米阿古里山口抵达 2,900 米塔克迪特高原大本营",
+        "漫步宁静高山峡谷，偶遇成群山羊绵羊与栖居于山洞石屋中的游牧牧民",
+        "翻越 2,905 米艾特伊米山口回望亲脚征服的巅峰，夜宿热情好客的艾特布格梅兹传统村舍",
+        "包含马拉喀什麦地那庭院住宿，以及返程途中在乌祖德大瀑布畔享用的庆功午餐",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          step: "Day 1",
+          title: "Arrival in Marrakech Medina",
+          detail:
+            "Arrival in Marrakech and welcome transfer to a traditional riad inside the historic medina to rest before heading into the High Atlas.",
+        },
+        {
+          step: "Day 2",
+          title: "Drive to Aït Bougmez → Arous Valley → Ikkis Shepherd Camp",
+          detail:
+            "Scenic drive up into the Central High Atlas with sweeping first views of Mount M'Goun from the high pass above the valley. Continue into Aït Bougmez and meet our muleteers in Arous Valley to begin walking uphill past the shepherd houses at Ikkis to our first mountain camp.",
+        },
+        {
+          step: "Day 3",
+          title: "Aghoury Pass (3,400m) → Tarkedit Plateau Base Camp (2,900m)",
+          detail:
+            "A dramatic high-altitude ascent over the 3,400m pass on Aghoury Mountain, revealing expansive panoramas of the M'Goun ridge and surrounding massif. Descend smoothly to our camp on the 2,900m Tarkedit Plateau with a free afternoon to rest, hydrate, and prepare for summit day.",
+        },
+        {
+          step: "Day 4",
+          title: "Mount M'Goun Summit Climb (4,071m) → Valley Camp",
+          detail:
+            "An early alpine start for the highlight of the expedition. After roughly three hours of steady climbing, gain the sweeping summit ridge with breathtaking views across the Central High Atlas — no technical climbing gear needed, only solid boots and determination. Stand proudly on the 4,071m summit before descending to the head of the valley for camp.",
+        },
+        {
+          step: "Day 5",
+          title: "Peaceful Valley Descent & Transhumant Shepherds",
+          detail:
+            "A restorative, unhurried walking day descending the tranquil high valley where flocks of goats and sheep have right-of-way along the trail, passing traditional stone huts and cave shelters of summer transhumant families. Settle into a serene valley camp.",
+        },
+        {
+          step: "Day 6",
+          title: "Aït Imi Pass (2,905m) → Aït Bougmez Village House",
+          detail:
+            "Climb the moderate Aït Imi Pass (2,905m) and pause to look back across the ridges at the mighty summit climbed two days earlier. Descend to a cold, crystal-clear mountain spring for lunch, then reach the smiling earthen villages of Aït Bougmez in the afternoon for a warm night in a local village house.",
+        },
+        {
+          step: "Day 7",
+          title: "Aït Bougmez → Ouzoud Waterfalls Lunch → Marrakech",
+          detail:
+            "Drive back toward Marrakech, breaking the journey for a celebratory lunch beside the spectacular cascading Ouzoud Waterfalls before arriving back in Marrakech for your final riad night.",
+        },
+        {
+          step: "Day 8",
+          title: "End of Trip & Departure",
+          detail:
+            "Onward departure transfer from Marrakech, concluding your 4,071m Mount M'Goun summit adventure.",
+        },
+      ],
+      fr: [
+        {
+          step: "Jour 1",
+          title: "Arrivée à Marrakech",
+          detail:
+            "Arrivée à Marrakech et installation dans un riad au cœur de la médina avant le départ vers le Haut Atlas.",
+        },
+        {
+          step: "Jour 2",
+          title: "Route vers Aït Bougmez → Vallée d'Arous → Camp d'Ikkis",
+          detail:
+            "Route panoramique vers le Haut Atlas central avec premier panorama sur le massif du M'Goun au col. Descente vers la vallée des Aït Bougmez et rencontre des muletiers dans la vallée d'Arous ; première montée jusqu'au campement après les bergeries d'Ikkis.",
+        },
+        {
+          step: "Jour 3",
+          title: "Col d'Aghoury (3 400 m) → Plateau de Tarkedit (2 900 m)",
+          detail:
+            "Montée soutenue jusqu'au col d'Aghoury à 3 400 m offrant une vue grandiose sur la crête du M'Goun et toute la chaîne. Descente rapide vers le camp de base du plateau de Tarkedit (2 900 m) et après-midi libre pour se reposer avant le sommet.",
+        },
+        {
+          step: "Jour 4",
+          title: "Ascension du Sommet du M'Goun (4 071 m) → Camp de Vallée",
+          detail:
+            "Départ matinal pour le grand objectif du voyage. Après environ trois heures de marche, on atteint la longue arête panoramique dominant le Haut Atlas central — une ascension d'altitude sans matériel technique particulier, seulement de bonnes chaussures. Instant inoubliable au sommet à 4 071 m avant la descente vers le début de la vallée pour le bivouac.",
+        },
+        {
+          step: "Jour 5",
+          title: "Descente Paisible & Rencontre avec les Transhumants",
+          detail:
+            "Journée plus douce en descendant la vallée, où les troupeaux de chèvres et moutons ont la priorité sur le sentier, au milieu des bergeries en pierre et grottes des transhumants. Bivouac dans un cadre paisible.",
+        },
+        {
+          step: "Jour 6",
+          title: "Col d'Aït Imi (2 905 m) → Maison de Village à Aït Bougmez",
+          detail:
+            "Franchissement du col d'Aït Imi (2 905 m) pour un dernier regard admiratif sur le sommet gravi deux jours plus tôt. Déjeuner près d'une source fraîche et limpide, puis arrivée dans l'après-midi au cœur des villages accueillants des Aït Bougmez ; nuit en maison villageoise.",
+        },
+        {
+          step: "Jour 7",
+          title: "Aït Bougmez → Déjeuner aux Cascades d'Ouzoud → Marrakech",
+          detail:
+            "Retour en véhicule vers Marrakech avec une pause déjeuner privilégiée face aux spectaculaires cascades d'Ouzoud ; dernière nuit en riad à Marrakech.",
+        },
+        {
+          step: "Jour 8",
+          title: "Fin du Séjour & Départ",
+          detail:
+            "Fin de votre expédition au sommet du M'Goun et transfert départ à Marrakech.",
+        },
+      ],
+      de: [
+        {
+          step: "Tag 1",
+          title: "Ankunft in der Medina von Marrakesch",
+          detail:
+            "Ankunft in Marrakesch und Übernachtung in einem traditionellen Riad in der Medina.",
+        },
+        {
+          step: "Tag 2",
+          title: "Fahrt nach Aït Bougmez → Arous-Tal → Camp Ikkis",
+          detail:
+            "Fahrt in den Zentralen Hohen Atlas mit erstem Gipfelblick am Pass vor dem Tal. Im Arous-Tal treffen wir die Maultiertreiber und wandern talaufwärts bis zum Camp hinter den Hirtenhütten von Ikkis.",
+        },
+        {
+          step: "Tag 3",
+          title: "Aghoury-Pass (3.400 m) → Tarkedit-Plateau (2.900 m)",
+          detail:
+            "Aufstieg zum hohen Aghoury-Pass auf 3.400 m mit herrlichem Panorama auf den M'Goun-Grat. Zügiger Abstieg zum Lager am Tarkedit-Plateau (2.900 m) und freier Nachmittag zur Erholung für den Gipfeltag.",
+        },
+        {
+          step: "Tag 4",
+          title: "Gipfelbesteigung M'Goun (4.071 m) → Talcamp",
+          detail:
+            "Früher Start zum Höhepunkt der Tour. Nach rund drei Stunden erreichen wir den weiten Grat mit Rundumblick über den Hohen Atlas – ein unvergessliches 4.000er-Erlebnis ohne technische Kletterausrüstung. Abstieg zum Talanfang ins Camp.",
+        },
+        {
+          step: "Tag 5",
+          title: "Entspannter Talabstieg & Transhumanten",
+          detail:
+            "Erholsamer Wandertag talabwärts zwischen Ziegen- und Schafherden sowie einfachen Steinhütten und Höhlen der Sommerhirten zu einem ruhigen Lagerplatz.",
+        },
+        {
+          step: "Tag 6",
+          title: "Aït-Imi-Pass (2.905 m) → Dorfhaus in Aït Bougmez",
+          detail:
+            "Überquerung des Aït-Imi-Passes (2.905 m) mit Rückblick auf den bezwungenen Gipfel. Mittagessen an einer klaren Bergquelle, nachmittags Ankunft in den freundlichen Lehmdörfern von Aït Bougmez und Nacht in einem Dorfhaus.",
+        },
+        {
+          step: "Tag 7",
+          title: "Aït Bougmez → Mittagessen an den Ouzoud-Wasserfällen → Marrakesch",
+          detail:
+            "Rückfahrt Richtung Marrakesch mit Mittagspause an den eindrucksvollen Ouzoud-Wasserfällen; letzte Übernachtung im Riad in Marrakesch.",
+        },
+        {
+          step: "Tag 8",
+          title: "Ende der Reise & Abreise",
+          detail:
+            "Abschied und Abreisetransfer in Marrakesch.",
+        },
+      ],
+      es: [
+        {
+          step: "Día 1",
+          title: "Llegada a Marrakech",
+          detail:
+            "Llegada a Marrakech y noche en un riad tradicional dentro de la medina histórica.",
+        },
+        {
+          step: "Día 2",
+          title: "Rumbo a Aït Bougmez → Valle de Arous → Campamento de Ikkis",
+          detail:
+            "Traslado hacia el Alto Atlas Central con primeras vistas del M'Goun desde el paso. Encuentro con los muleros en el valle de Arous y ascenso hasta el campamento tras las majadas de pastores en Ikkis.",
+        },
+        {
+          step: "Día 3",
+          title: "Paso de Aghoury (3.400 m) → Meseta de Tarkedit (2.900 m)",
+          detail:
+            "Ascenso exigente hasta el paso de Aghoury (3.400 m) con amplias vistas sobre la cresta del M'Goun. Descenso rápido al campamento base en la meseta de Tarkedit (2.900 m) y tarde libre para descansar.",
+        },
+        {
+          step: "Día 4",
+          title: "Cumbre del Monte M'Goun (4.071 m) → Campamento del Valle",
+          detail:
+            "Salida temprana para el gran objetivo del viaje. Tras unas tres horas alcanzamos la cresta panorámica sobre el Alto Atlas Central sin necesidad de equipo técnico especial. Cumbre inolvidable a 4.071 m y descenso al inicio del valle para acampar.",
+        },
+        {
+          step: "Día 5",
+          title: "Descenso Relajado por el Valle y Pastores Trashumantes",
+          detail:
+            "Jornada tranquila descendiendo el valle entre rebaños de cabras y ovejas y las cabañas de piedra de las familias trashumantes hasta un campamento apacible.",
+        },
+        {
+          step: "Día 6",
+          title: "Paso de Aït Imi (2.905 m) → Casa Rural en Aït Bougmez",
+          detail:
+            "Ascenso al paso de Aït Imi (2.905 m) para contemplar de nuevo la gran cumbre alcanzada. Almuerzo junto a un manantial de agua fría y cristalina y tarde en los pueblos acogedores de Aït Bougmez con noche en casa tradicional.",
+        },
+        {
+          step: "Día 7",
+          title: "Aït Bougmez → Almuerzo en Cascadas de Ouzoud → Marrakech",
+          detail:
+            "Regreso por carretera a Marrakech con parada especial para almorzar frente a las espectaculares cascadas de Ouzoud; última noche en riad en Marrakech.",
+        },
+        {
+          step: "Día 8",
+          title: "Fin del Viaje y Salida",
+          detail:
+            "Fin de tu expedición a la cumbre del M'Goun y traslado de salida en Marrakech.",
+        },
+      ],
+      zh: [
+        {
+          step: "第 1 天",
+          title: "抵达马拉喀什麦地那",
+          detail:
+            "抵达马拉喀什，入住麦地那老城传统庭院旅馆（Riad），养精蓄锐准备进山。",
+        },
+        {
+          step: "第 2 天",
+          title: "前往艾特布格梅兹 → 阿鲁斯山谷 → 伊基斯牧民营地",
+          detail:
+            "驱车驶入高阿特拉斯山中部，在山口远眺目标主峰姆贡峰；下至艾特布格梅兹并在阿鲁斯山谷与骡队汇合，沿山谷上行至伊基斯（Ikkis）牧羊人石屋外的首晚营地。",
+        },
+        {
+          step: "第 3 天",
+          title: "翻越阿古里山口（3,400米）→ 塔克迪特高原大本营（2,900米）",
+          detail:
+            "向高海拔进发，翻越 3,400 米的阿古里山口，姆贡山脊与群峰全景尽收眼底；随后快速下降至 2,900 米塔克迪特高原扎营，午后自由休整为冲顶做好准备。",
+        },
+        {
+          step: "第 4 天",
+          title: "冲顶姆贡峰（4,071米）→ 山谷营地",
+          detail:
+            "清晨迎着星光出发冲顶！约三小时稳步攀登后登上开阔壮丽的高山山脊，无需复杂技术装备、仅凭优质登山靴即可亲身站上 4,071 米之巅，收获终身难忘的登顶时刻，随后下撤至山谷起点安营。",
+        },
+        {
+          step: "第 5 天",
+          title: "悠闲下谷与游牧牧民邂逅",
+          detail:
+            "轻松恢复日，沿宁静山谷下行，时常礼让成群山羊与绵羊通过小径，探访山洞与石屋中的游牧牧民生活，夜宿幽静河谷营地。",
+        },
+        {
+          step: "第 6 天",
+          title: "翻越艾特伊米山口（2,905米）→ 艾特布格梅兹村舍",
+          detail:
+            "轻松翻越 2,905 米的艾特伊米山口，回望两日前亲手登顶的雄伟山峰；下至清冽甘甜的山泉旁享用午餐，午后回到热情友善的艾特布格梅兹村落，入住当地传统民居。",
+        },
+        {
+          step: "第 7 天",
+          title: "艾特布格梅兹 → 乌祖德瀑布午餐 → 马拉喀什",
+          detail:
+            "乘车返回马拉喀什，途中专程在壮观的乌祖德大瀑布（Ouzoud Waterfalls）旁享用庆功午餐，傍晚回到马拉喀什入住庭院旅馆。",
+        },
+        {
+          step: "第 8 天",
+          title: "行程圆满结束与返程",
+          detail:
+            "马拉喀什送机返程，圆满结束 4,071 米姆贡峰登顶与乌祖德瀑布之旅。",
+        },
+      ],
+    },
+    included: {
+      en: [
+        "Certified High Atlas mountain guide, expedition cook, and muleteers with pack mules",
+        "Private round-trip transfers between Marrakech, Aït Bougmez, and Ouzoud Waterfalls",
+        "2 nights in a traditional Marrakech medina riad (Day 1 & Day 7)",
+        "4 nights in scenic mountain camps (tents & mattresses) + 1 night in an Aït Bougmez village house",
+        "Full-board meals during the mountain trek + celebratory lunch stop at Ouzoud Waterfalls",
+      ],
+      fr: [
+        "Guide de haute montagne diplômé, cuisinier d'expédition et muletiers avec mulets de bât",
+        "Transferts privés aller-retour entre Marrakech, Aït Bougmez et les cascades d'Ouzoud",
+        "2 nuits en riad traditionnel dans la médina de Marrakech (Jours 1 et 7)",
+        "4 nuits en camps de montagne (tentes & matelas) + 1 nuit en maison de village à Aït Bougmez",
+        "Pension complète pendant tout le trek + déjeuner aux cascades d'Ouzoud sur la route retour",
+      ],
+      de: [
+        "Zertifizierter Hochgebirgsführer, Expeditionskoch sowie Maultiertreiber mit Packmaultieren",
+        "Private Hin- und Rücktransfers zwischen Marrakesch, Aït Bougmez und den Ouzoud-Wasserfällen",
+        "2 Nächte in einem traditionellen Medina-Riad in Marrakesch (Tag 1 & Tag 7)",
+        "4 Nächte in Bergcamps (Zelte & Schlafmatten) + 1 Nacht in einem Dorfhaus in Aït Bougmez",
+        "Vollpension während des gesamten Trekkings inkl. Mittagessen an den Ouzoud-Wasserfällen",
+      ],
+      es: [
+        "Guía de alta montaña certificado, cocinero de expedición y muleros con mulas de carga",
+        "Traslados privados ida y vuelta entre Marrakech, Aït Bougmez y las cascadas de Ouzoud",
+        "2 noches en riad tradicional en la medina de Marrakech (Días 1 y 7)",
+        "4 noches en campamentos de montaña (tiendas y colchonetas) + 1 noche en casa tradicional en Aït Bougmez",
+        "Pensión completa durante todo el trekking + almuerzo en las cascadas de Ouzoud",
+      ],
+      zh: [
+        "持证高阿特拉斯高山向导、随队厨师及骡队全程托运行李",
+        "马拉喀什往返艾特布格梅兹及乌祖德瀑布全程专车接驳",
+        "马拉喀什麦地那传统庭院旅馆 2 晚住宿（第 1 晚及第 7 晚）",
+        "4 晚高山营地露营（含帐篷与睡垫）+ 1 晚艾特布格梅兹当地村舍住宿",
+        "高山徒步全程三餐及返程乌祖德瀑布庆功午餐",
+      ],
+    },
+    excluded: {
+      en: [
+        "International flights and personal travel/high-altitude medical insurance",
+        "City dinners in Marrakech (Days 1 & 7)",
+        "Personal trekking gear, warm sleeping bag, bottled drinks, and team tips",
+      ],
+      fr: [
+        "Vols internationaux et assurance voyage / haute altitude",
+        "Dîners libres en ville à Marrakech (Jours 1 et 7)",
+        "Équipement personnel de randonnée, sac de couchage chaud, boissons et pourboires",
+      ],
+      de: [
+        "Internationale Flüge sowie persönliche Reise- und Höhen-Krankenversicherung",
+        "Abendessen in Marrakesch (Tag 1 & Tag 7)",
+        "Persönliche Trekkingausrüstung, warmer Schlafsack, Getränke und Trinkgelder",
+      ],
+      es: [
+        "Vuelos internacionales y seguro personal de viaje / alta montaña",
+        "Cenas en la ciudad de Marrakech (Días 1 y 7)",
+        "Equipo personal de trekking, saco de dormir cálido, bebidas y propinas",
+      ],
+      zh: [
+        "国际往返机票及个人旅行/高海拔医疗保险",
+        "马拉喀什市区内晚餐（第 1 晚与第 7 晚）",
+        "个人登山装备、保暖睡袋、瓶装饮品及团队小费",
+      ],
+    },
+    goodToKnow: {
+      en: [
+        "No technical mountaineering skills or crampons are required in summer/autumn — sturdy ankle-support hiking boots and good fitness are all you need.",
+        "Unlike the south-side traverse to Kelaa M'Gouna, this 8-day loop returns directly to Aït Bougmez and adds a scenic lunch at the Ouzoud Waterfalls.",
+        "Best climbed from June through October when the 4,071m ridge is free of winter snow.",
+      ],
+      fr: [
+        "Aucune compétence technique d'alpinisme requise en été/automne : de bonnes chaussures de marche et une bonne condition physique suffisent.",
+        "Contrairement à la traversée sud vers Kelaat M'Gouna, cette boucle de 8 jours revient aux Aït Bougmez et inclut la halte aux cascades d'Ouzoud.",
+        "Meilleure saison de juin à octobre, lorsque l'arête à 4 071 m est dégagée de la neige hivernale.",
+      ],
+      de: [
+        "Im Sommer und Herbst ist keine technische Kletterausrüstung nötig – feste Bergstiefel und gute Kondition genügen für den 4.071-m-Gipfel.",
+        "Im Gegensatz zur Süd-Durchquerung kehrt diese 8-tägige Rundtour nach Aït Bougmez zurück und beinhaltet die Mittagspause an den Ouzoud-Wasserfällen.",
+        "Optimale Besteigungszeit von Juni bis Oktober bei schneefreiem Gipfelgrat.",
+      ],
+      es: [
+        "En verano y otoño no se requiere equipo técnico de alpinismo: bastan unas buenas botas de montaña y buena forma física.",
+        "A diferencia de la travesía sur hacia Kelaat M'Gouna, esta ruta circular de 8 días regresa a Aït Bougmez e incluye almuerzo en las cascadas de Ouzoud.",
+        "Mejor época de junio a octubre, cuando la cresta de 4.071 m está libre de nieve invernal.",
+      ],
+      zh: [
+        "夏秋季攀登无需冰爪绳索等专业攀冰技术，一双护踝登山靴与良好体能即可安全登顶 4,071 米主峰。",
+        "与向南穿越至凯拉姆古纳的 7 天路线不同，本 8 天环线返回艾特布格梅兹并特别包含乌祖德大瀑布午餐停留。",
+        "最佳登顶季为 6 月至 10 月，高海拔山脊积雪消融、视野开阔。",
+      ],
+    },
+  },
 ];
 
 export function getExperiencePillars(locale: Locale): ExperiencePillar[] {
