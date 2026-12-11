@@ -287,7 +287,12 @@ export async function getTestimonials(
 
     const published = snap.docs
       .filter((doc) => doc.data().published !== false)
-      .slice(0, 6)
+      .sort((a, b) =>
+        String(b.data().createdAt || "").localeCompare(
+          String(a.data().createdAt || "")
+        )
+      )
+      .slice(0, 9)
       .map((doc) => {
         const data = doc.data();
         return {

@@ -102,4 +102,6 @@ export interface AdminTestimonial {
   quote: string;
   dateLabel: string;
   published: boolean;
+  verifiedBookingCode?: string;
+  source?: string;
 }

@@ -1,18 +1,37 @@
 import { ExternalLink, Quote, ShieldCheck, Star } from "lucide-react";
+import { getLocalizedExcursions } from "@/data/excursions";
 import { siteConfig } from "@/data/siteConfig";
 import type { TestimonialItem } from "@/data/testimonials";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
 import AmazighDivider from "@/components/AmazighDivider";
+import LeaveReviewModal from "@/components/LeaveReviewModal";
 
 interface TestimonialsSectionProps {
+  locale?: Locale;
   dict: Dictionary;
   testimonials: TestimonialItem[];
+  tourOptions?: string[];
 }
 
 export default function TestimonialsSection({
+  locale = "en",
   dict,
   testimonials,
+  tourOptions,
 }: TestimonialsSectionProps) {
+  const options =
+    tourOptions && tourOptions.length > 0
+      ? tourOptions
+      : getLocalizedExcursions(locale).map((e) => e.title);
+
+  const avgRating =
+    testimonials.length > 0
+      ? (
+          testimonials.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) /
+          testimonials.length
+        ).toFixed(1)
+      : "4.9";
+
   return (
     <section
       id="reviews"
@@ -31,35 +50,38 @@ export default function TestimonialsSection({
             {dict.testimonials.subtitle}
           </p>
 
-          {/* Verified Direct Guest Rating Trust Pill */}
-          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-gold/50 bg-white px-5 py-2 shadow-sm">
-            <span className="flex items-center gap-0.5 text-gold">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-3.5 w-3.5 fill-gold text-gold" />
-              ))}
-            </span>
-            <span className="text-xs font-bold text-forest">
-              4.9 / 5
-            </span>
-            <span className="h-3 w-[1px] bg-sand" aria-hidden="true" />
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-muted">
-              <ShieldCheck className="h-3.5 w-3.5 text-gold-dark" />
-              Aït Bougmez &amp; Marrakech · Verified Direct Guests
-            </span>
-          </div>
-          {siteConfig.tripadvisor && (
-            <div className="mt-4">
+          {/* Verified Direct Guest Rating Trust Pill + Leave a Review Trigger */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-gold/50 bg-white px-5 py-2 shadow-sm">
+              <span className="flex items-center gap-0.5 text-gold">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-gold text-gold" />
+                ))}
+              </span>
+              <span className="text-xs font-bold text-forest">
+                {avgRating} / 5
+              </span>
+              <span className="h-3 w-[1px] bg-sand" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-muted">
+                <ShieldCheck className="h-3.5 w-3.5 text-gold-dark" />
+                Aït Bougmez &amp; Marrakech · Verified Direct Guests
+              </span>
+            </div>
+
+            <LeaveReviewModal locale={locale} tourOptions={options} />
+
+            {siteConfig.tripadvisor && (
               <a
                 href={siteConfig.tripadvisor}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-forest/20 bg-white px-4 py-1.5 text-xs font-semibold text-forest transition hover:border-gold hover:text-gold-dark"
+                className="inline-flex items-center gap-1.5 rounded-full border border-forest/20 bg-white px-4 py-2 text-xs font-semibold text-forest transition hover:border-gold hover:text-gold-dark"
               >
                 TripAdvisor Reviews
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">

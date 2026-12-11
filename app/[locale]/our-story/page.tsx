@@ -179,7 +179,11 @@ export default async function OurStoryPage({
       </section>
 
       <LocalGuidesSection locale={locale} guides={guides} />
-      <TestimonialsSection dict={dict} testimonials={testimonials} />
+      <TestimonialsSection
+        locale={locale}
+        dict={dict}
+        testimonials={testimonials}
+      />
 
       {/* Warm CTA Banner */}
       <section className="bg-white py-14 sm:py-24">

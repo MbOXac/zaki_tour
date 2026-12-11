@@ -87,7 +87,12 @@ export default async function LocalizedHomePage({
       />
       <WhyZakiSection dict={dict} />
       <StorySection locale={locale} dict={dict} />
-      <TestimonialsSection dict={dict} testimonials={testimonials} />
+      <TestimonialsSection
+        locale={locale}
+        dict={dict}
+        testimonials={testimonials}
+        tourOptions={excursions.map((e) => e.title)}
+      />
       <FaqAccordion locale={locale} />
       <InquirySection dict={dict} pillars={pillars} />
     </>
