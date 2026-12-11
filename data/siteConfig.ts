@@ -1,3 +1,9 @@
+function cleanSocialUrl(raw?: string): string {
+  const trimmed = (raw || "").trim();
+  if (!trimmed || !/^https?:\/\//i.test(trimmed)) return "";
+  return trimmed;
+}
+
 export const siteConfig = {
   name: "Zaki Tours & Adventures",
   shortName: "Zaki Tours",
@@ -5,8 +11,9 @@ export const siteConfig = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "Zakitour02@gmail.com",
   phoneDisplay: "+212 6 59 39 98 91",
   whatsappRaw: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+212659399891",
-  instagram: "https://instagram.com",
-  facebook: "https://facebook.com",
+  instagram: cleanSocialUrl(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+  facebook: cleanSocialUrl(process.env.NEXT_PUBLIC_FACEBOOK_URL),
+  tripadvisor: cleanSocialUrl(process.env.NEXT_PUBLIC_TRIPADVISOR_URL),
   colors: {
     forest: "#173D32",
     forestDark: "#102B23",
@@ -17,6 +24,12 @@ export const siteConfig = {
     white: "#FFFFFF",
   },
 } as const;
+
+export function getConfiguredSocialUrls(): string[] {
+  return [siteConfig.instagram, siteConfig.facebook, siteConfig.tripadvisor].filter(
+    Boolean
+  );
+}
 
 export function normalizeMoroccanPhone(raw: string): string {
   const digits = raw.replace(/\D/g, "");

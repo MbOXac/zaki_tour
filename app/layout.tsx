@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { siteConfig } from "@/data/siteConfig";
 import { getSiteUrl } from "@/lib/i18n/config";
 import "./globals.css";
+
+const rawGaId = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "").trim();
+const GA_MEASUREMENT_ID = /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : "";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -45,6 +49,17 @@ export default function RootLayout({
     >
       <body className="min-h-screen overflow-x-clip bg-white text-forest antialiased">
         {children}
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="zaki-ga4-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true});`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

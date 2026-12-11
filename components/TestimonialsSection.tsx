@@ -1,4 +1,5 @@
-import { Quote, ShieldCheck, Star } from "lucide-react";
+import { ExternalLink, Quote, ShieldCheck, Star } from "lucide-react";
+import { siteConfig } from "@/data/siteConfig";
 import type { TestimonialItem } from "@/data/testimonials";
 import type { Dictionary } from "@/lib/i18n";
 import AmazighDivider from "@/components/AmazighDivider";
@@ -46,6 +47,19 @@ export default function TestimonialsSection({
               Aït Bougmez &amp; Marrakech · Verified Direct Guests
             </span>
           </div>
+          {siteConfig.tripadvisor && (
+            <div className="mt-4">
+              <a
+                href={siteConfig.tripadvisor}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-forest/20 bg-white px-4 py-1.5 text-xs font-semibold text-forest transition hover:border-gold hover:text-gold-dark"
+              >
+                TripAdvisor Reviews
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          )}
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">

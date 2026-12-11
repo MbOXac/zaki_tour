@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { getExperiencePillars } from "@/data/excursions";
-import { siteConfig } from "@/data/siteConfig";
+import { getConfiguredSocialUrls, siteConfig } from "@/data/siteConfig";
 import {
   getDictionary,
   getSiteUrl,
@@ -36,6 +36,7 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
   const pillars = getExperiencePillars(locale);
 
+  const socialUrls = getConfiguredSocialUrls();
   const agencySchema = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
@@ -46,6 +47,7 @@ export default async function LocaleLayout({
     description: dict.meta.homeDescription,
     areaServed: ["Morocco", "High Atlas", "Aït Bougmez", "Marrakech", "Sahara"],
     availableLanguage: ["English", "French", "German", "Spanish", "Chinese"],
+    ...(socialUrls.length > 0 ? { sameAs: socialUrls } : {}),
   };
 
   return (

@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/catalog",
     "/our-story",
     "/contact",
+    "/privacy",
+    "/terms",
   ];
   const experienceSubPaths = experienceCategorySlugs.map(
     (cat) => `/experiences/${cat}`

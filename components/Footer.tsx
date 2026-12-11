@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { ExperiencePillar } from "@/data/excursions";
+import { getLegalContent } from "@/data/legal";
 import { getGmailUrl, getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { getGrowthDict } from "@/lib/i18n/growthFeatures";
@@ -14,6 +15,12 @@ interface FooterProps {
 
 export default function Footer({ locale, dict, pillars }: FooterProps) {
   const year = new Date().getFullYear();
+  const legal = getLegalContent(locale);
+  const socialLinks = [
+    { label: "Instagram", href: siteConfig.instagram },
+    { label: "Facebook", href: siteConfig.facebook },
+    { label: "TripAdvisor", href: siteConfig.tripadvisor },
+  ].filter((item) => Boolean(item.href));
 
   return (
     <footer className="border-t border-gold/25 bg-forest text-sand">
@@ -179,14 +186,47 @@ export default function Footer({ locale, dict, pillars }: FooterProps) {
                   {dict.footer.gmailConcierge}
                 </a>
               </li>
+              {socialLinks.length > 0 && (
+                <li className="flex flex-wrap gap-2 pt-2">
+                  {socialLinks.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-sand/25 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-sand/85 transition hover:border-gold hover:text-gold"
+                    >
+                      {social.label}
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  ))}
+                </li>
+              )}
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gold/15 pt-8 text-xs text-sand/65 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gold/15 pt-8 text-xs text-sand/65 md:flex-row">
           <p>
             © {year} {siteConfig.name}. {dict.footer.rightsReserved}
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href={`/${locale}/privacy`}
+              className="transition hover:text-gold"
+            >
+              {legal.privacy.navLabel}
+            </Link>
+            <span className="text-gold/30" aria-hidden="true">
+              ·
+            </span>
+            <Link
+              href={`/${locale}/terms`}
+              className="transition hover:text-gold"
+            >
+              {legal.terms.navLabel}
+            </Link>
+          </div>
           <p className="tracking-[0.2em] uppercase text-gold/80">
             {dict.footer.bottomTagline}
           </p>

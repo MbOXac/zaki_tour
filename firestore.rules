@@ -1,0 +1,84 @@
+rules_version = '2';
+
+// =============================================================================
+// Zaki Tours & Adventures — Cloud Firestore Security Rules
+// =============================================================================
+//
+// Architecture & Access Model (Server-Only / Admin SDK)
+// -----------------------------------------------------------------------------
+// - Browser client SDK (`lib/firebaseClient.ts`) is strictly limited to
+//   Firebase Authentication (`firebase/auth`) for `/admin` sign-in and ID token
+//   retrieval. The client never imports or calls `firebase/firestore`.
+// - 100% of Firestore reads and writes execute server-side in Next.js server
+//   components, repositories (`lib/*Repo.ts`, `lib/bookingSession.ts`), and
+//   Route Handlers (`app/api/**`) using the Firebase Admin SDK
+//   (`firebase-admin/firestore` via `lib/firebaseAdmin.ts`).
+// - Firebase Admin SDK requests authenticate with service-account credentials
+//   and bypass client Security Rules by design.
+// - Consequently, ALL direct client-side Firestore access (unauthenticated and
+//   authenticated alike) is unconditionally denied.
+//
+// Protected Collections (Assumed Data Model)
+// -----------------------------------------------------------------------------
+// Sensitive / PII & Financial (server-only via Admin SDK):
+//   - `inquiries`    : Customer trip inquiries and contact PII (email, phone)
+//   - `bookings`     : Customer reservations, booking codes, pricing, PII
+//   - `expenses`     : Internal operational and financial expense records
+//
+// Catalog & Public Content (rendered/served exclusively via server Admin SDK):
+//   - `excursions`   : Tour packages, itineraries, pricing, metadata
+//   - `departures`   : Scheduled group departure dates and seat availability
+//   - `team`         : Guides and team member profiles
+//   - `gallery`      : Photo gallery media records
+//   - `testimonials` : Customer reviews and ratings
+//
+// NOTE: If direct client-side Firestore access is ever introduced in the
+// future, replace the specific collection rules below with strict
+// authentication, authorization (RBAC/ownership), field-level schema
+// validators (applied to BOTH `create` and `update`), immutable field locks,
+// and string/list size bounds.
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Sensitive PII & financial collections — strictly deny all client access
+    match /inquiries/{inquiryId} {
+      allow read, write: if false;
+    }
+
+    match /bookings/{bookingId} {
+      allow read, write: if false;
+    }
+
+    match /expenses/{expenseId} {
+      allow read, write: if false;
+    }
+
+    // Catalog & content collections — served exclusively via server Admin SDK
+    match /excursions/{excursionId} {
+      allow read, write: if false;
+    }
+
+    match /departures/{departureId} {
+      allow read, write: if false;
+    }
+
+    match /team/{memberId} {
+      allow read, write: if false;
+    }
+
+    match /gallery/{itemId} {
+      allow read, write: if false;
+    }
+
+    match /testimonials/{testimonialId} {
+      allow read, write: if false;
+    }
+
+    // Default deny-all fallback for any nested subcollections or other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
