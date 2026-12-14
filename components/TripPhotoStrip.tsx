@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Camera, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import FallbackImage from "@/components/FallbackImage";
@@ -53,6 +54,8 @@ export default function TripPhotoStrip({
 
   useEffect(() => {
     if (activeIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveIdx(null);
       if (e.key === "ArrowRight") {
@@ -65,7 +68,10 @@ export default function TripPhotoStrip({
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [activeIdx, photos.length]);
 
   if (!photos || photos.length === 0) return null;
@@ -135,83 +141,89 @@ export default function TripPhotoStrip({
         })}
       </div>
 
-      {/* Lightbox Modal */}
-      {activePhoto && activeIdx !== null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/95 p-4 backdrop-blur-md"
-          onClick={() => setActiveIdx(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            type="button"
-            onClick={() => setActiveIdx(null)}
-            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-forest/80 text-white transition hover:border-gold hover:text-gold"
-            aria-label="Close photo viewer"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          {photos.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveIdx((activeIdx - 1 + photos.length) % photos.length);
-                }}
-                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-forest/80 text-white transition hover:border-gold hover:text-gold sm:left-6"
-                aria-label="Previous photo"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveIdx((activeIdx + 1) % photos.length);
-                }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-forest/80 text-white transition hover:border-gold hover:text-gold sm:right-6"
-                aria-label="Next photo"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </>
-          )}
-
+      {/* Lightbox Modal (portaled to body so it always centers in the viewport) */}
+      {activePhoto &&
+        activeIdx !== null &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-gold/30 bg-forest shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-forest-deep/95 p-4 backdrop-blur-md sm:p-8"
+            onClick={() => setActiveIdx(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePhoto.title || activePhoto.alt}
           >
-            <div className="relative aspect-[4/3] w-full bg-forest-deep">
-              <FallbackImage
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 900px"
-                className="object-contain"
-              />
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-4 text-white">
-              <div className="max-w-2xl">
-                {activePhoto.title && (
-                  <p className="font-serif text-lg font-medium text-gold">
-                    {activePhoto.title}
-                  </p>
-                )}
-                {activePhoto.caption && (
-                  <p className="mt-1 text-xs leading-relaxed text-sand/85 sm:text-sm">
-                    {activePhoto.caption}
-                  </p>
-                )}
+            <button
+              type="button"
+              onClick={() => setActiveIdx(null)}
+              className="fixed right-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-forest/90 text-white shadow-lg transition hover:border-gold hover:text-gold sm:right-6 sm:top-6"
+              aria-label="Close photo viewer"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            {photos.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveIdx((activeIdx - 1 + photos.length) % photos.length);
+                  }}
+                  className="fixed left-3 top-1/2 z-20 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-forest/90 text-white shadow-lg transition hover:border-gold hover:text-gold sm:left-6"
+                  aria-label="Previous photo"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveIdx((activeIdx + 1) % photos.length);
+                  }}
+                  className="fixed right-3 top-1/2 z-20 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-forest/90 text-white shadow-lg transition hover:border-gold hover:text-gold sm:right-6"
+                  aria-label="Next photo"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+
+            <div
+              className="mx-auto flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-gold/35 bg-forest shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="relative h-[min(68vh,600px)] w-full shrink-0 bg-forest-deep">
+                <FallbackImage
+                  key={activePhoto.src}
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 900px"
+                  className="object-contain object-center p-2 sm:p-3"
+                />
               </div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-sand/70">
-                {activeIdx + 1} / {photos.length}
-              </span>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-4 text-white">
+                <div className="max-w-2xl">
+                  {activePhoto.title && (
+                    <p className="font-serif text-lg font-medium text-gold">
+                      {activePhoto.title}
+                    </p>
+                  )}
+                  {activePhoto.caption && (
+                    <p className="mt-1 text-xs leading-relaxed text-sand/85 sm:text-sm">
+                      {activePhoto.caption}
+                    </p>
+                  )}
+                </div>
+                <span className="text-xs font-semibold uppercase tracking-widest text-sand/70">
+                  {activeIdx + 1} / {photos.length}
+                </span>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

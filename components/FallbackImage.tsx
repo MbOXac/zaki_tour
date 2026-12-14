@@ -13,16 +13,17 @@ export default function FallbackImage({
   alt,
   ...rest
 }: FallbackImageProps) {
-  const [imgSrc, setImgSrc] = useState(src);
+  const [failedSrc, setFailedSrc] = useState<ImageProps["src"] | null>(null);
+  const resolvedSrc = failedSrc === src ? fallbackSrc : src;
 
   return (
     <Image
       {...rest}
-      src={imgSrc}
+      src={resolvedSrc}
       alt={alt}
       onError={() => {
-        if (imgSrc !== fallbackSrc) {
-          setImgSrc(fallbackSrc);
+        if (resolvedSrc !== fallbackSrc) {
+          setFailedSrc(src);
         }
       }}
     />
