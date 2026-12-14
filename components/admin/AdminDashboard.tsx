@@ -47,6 +47,16 @@ import AdminLogin from "@/components/admin/AdminLogin";
 import ImageUploader from "@/components/admin/ImageUploader";
 import AdminGalleryPanel from "@/components/admin/AdminGalleryPanel";
 import AdminDeparturesPanel from "@/components/admin/AdminDeparturesPanel";
+import {
+  ADMIN_CURRENCIES,
+  ADMIN_CURRENCY_STORAGE_KEY,
+  DEFAULT_ADMIN_RATES,
+  formatAdminMoney,
+  fromEur,
+  getCurrencyUnit,
+  toEur,
+  type AdminCurrency,
+} from "@/components/admin/adminCurrency";
 import type {
   AdminBooking,
   AdminExcursion,
@@ -169,7 +179,8 @@ export default function AdminDashboard() {
     bestSeasons: ["spring", "summer", "autumn"] as SeasonKey[],
     gearChecklist: "",
     priceEur: "75",
-    image: "/images/atlas-hiking.jpg",
+    image: "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
+    galleryImages: [] as string[],
     summary: "",
     highlights: "",
     featured: true,
@@ -200,6 +211,91 @@ export default function AdminDashboard() {
     rating: "5",
     quote: "",
   });
+
+  const [adminCurrency, setAdminCurrencyState] = useState<AdminCurrency>("EUR");
+  const [rates, setRates] =
+    useState<Record<AdminCurrency, number>>(DEFAULT_ADMIN_RATES);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(
+        ADMIN_CURRENCY_STORAGE_KEY
+      ) as AdminCurrency | null;
+      if (saved === "EUR" || saved === "MAD" || saved === "USD") {
+        setAdminCurrencyState(saved);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/rates")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { rates?: Record<string, number> } | null) => {
+        if (!active || !data?.rates) return;
+        setRates({
+          EUR: 1,
+          MAD:
+            typeof data.rates.MAD === "number" && data.rates.MAD > 0
+              ? data.rates.MAD
+              : DEFAULT_ADMIN_RATES.MAD,
+          USD:
+            typeof data.rates.USD === "number" && data.rates.USD > 0
+              ? data.rates.USD
+              : DEFAULT_ADMIN_RATES.USD,
+        });
+      })
+      .catch(() => {
+        // Keep static fallback rates
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const setAdminCurrency = useCallback(
+    (next: AdminCurrency) => {
+      if (next === adminCurrency) return;
+      const convertDraft = (raw: string) => {
+        const num = Number(raw);
+        if (!raw.trim() || !Number.isFinite(num)) return raw;
+        const eurVal = toEur(num, adminCurrency, rates);
+        return String(fromEur(eurVal, next, rates));
+      };
+      setBookingDraft((d) => ({
+        ...d,
+        totalEur: convertDraft(d.totalEur),
+        depositEur: convertDraft(d.depositEur),
+      }));
+      setExcursionDraft((d) => ({
+        ...d,
+        priceEur: convertDraft(d.priceEur),
+      }));
+      setTeamDraft((d) => ({
+        ...d,
+        dailyRateEur: convertDraft(d.dailyRateEur),
+      }));
+      setExpenseDraft((d) => ({
+        ...d,
+        amountEur: convertDraft(d.amountEur),
+      }));
+      setAdminCurrencyState(next);
+      try {
+        window.localStorage.setItem(ADMIN_CURRENCY_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage write errors
+      }
+    },
+    [adminCurrency, rates]
+  );
+
+  const fmtMoney = useCallback(
+    (amountEur: number) => formatAdminMoney(amountEur, adminCurrency, rates),
+    [adminCurrency, rates]
+  );
+  const currencyUnit = getCurrencyUnit(adminCurrency);
 
   const showNotice = useCallback((msg: string) => {
     setToast(msg);
@@ -365,8 +461,8 @@ export default function AdminDashboard() {
       endDate: "",
       travelers: String(inq.travelers || 2),
       assignedGuide: team[0]?.name || "",
-      totalEur: "250",
-      depositEur: "80",
+      totalEur: String(fromEur(250, adminCurrency, rates)),
+      depositEur: String(fromEur(80, adminCurrency, rates)),
       notes: inq.message || "",
       sourceInquiryId: inq.id,
     });
@@ -379,8 +475,12 @@ export default function AdminDashboard() {
     const payload = {
       ...bookingDraft,
       travelers: Number(bookingDraft.travelers) || 2,
-      totalEur: Number(bookingDraft.totalEur) || 0,
-      depositEur: Number(bookingDraft.depositEur) || 0,
+      totalEur: toEur(Number(bookingDraft.totalEur) || 0, adminCurrency, rates),
+      depositEur: toEur(
+        Number(bookingDraft.depositEur) || 0,
+        adminCurrency,
+        rates
+      ),
     };
 
     if (demoMode) {
@@ -467,8 +567,9 @@ export default function AdminDashboard() {
       maxAltitudeMeters: "",
       bestSeasons: ["spring", "summer", "autumn"],
       gearChecklist: "",
-      priceEur: "75",
-      image: "/images/atlas-hiking.jpg",
+      priceEur: String(fromEur(75, adminCurrency, rates)),
+      image: "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
+      galleryImages: [],
       summary: "",
       highlights: "",
       featured: true,
@@ -494,8 +595,9 @@ export default function AdminDashboard() {
           ? exc.bestSeasons
           : ["spring", "summer", "autumn"],
       gearChecklist: (exc.gearChecklist || []).join("\n"),
-      priceEur: String(exc.priceEur ?? 0),
-      image: exc.image || "/images/atlas-hiking.jpg",
+      priceEur: String(fromEur(exc.priceEur ?? 0, adminCurrency, rates)),
+      image: exc.image || "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
+      galleryImages: Array.isArray(exc.galleryImages) ? exc.galleryImages : [],
       summary: exc.summary || "",
       highlights: (exc.highlights || []).join("\n"),
       featured: Boolean(exc.featured),
@@ -543,7 +645,11 @@ export default function AdminDashboard() {
     const payload = {
       ...excursionDraft,
       categoryLabel: catObj.label,
-      priceEur: Number(excursionDraft.priceEur) || 0,
+      priceEur: toEur(
+        Number(excursionDraft.priceEur) || 0,
+        adminCurrency,
+        rates
+      ),
       maxAltitudeMeters:
         Number.isFinite(parsedAlt) && parsedAlt > 0
           ? Math.round(parsedAlt)
@@ -709,7 +815,11 @@ export default function AdminDashboard() {
     e.preventDefault();
     const payload = {
       ...teamDraft,
-      dailyRateEur: Number(teamDraft.dailyRateEur) || 0,
+      dailyRateEur: toEur(
+        Number(teamDraft.dailyRateEur) || 0,
+        adminCurrency,
+        rates
+      ),
     };
 
     if (demoMode) {
@@ -722,7 +832,7 @@ export default function AdminDashboard() {
         role: "Mountain Guide",
         phone: "",
         languages: "EN, FR, Amazigh",
-        dailyRateEur: "65",
+        dailyRateEur: String(fromEur(65, adminCurrency, rates)),
         region: "Aït Bougmez / High Atlas",
       });
       showNotice("Team member added (demo).");
@@ -740,7 +850,7 @@ export default function AdminDashboard() {
         role: "Mountain Guide",
         phone: "",
         languages: "EN, FR, Amazigh",
-        dailyRateEur: "65",
+        dailyRateEur: String(fromEur(65, adminCurrency, rates)),
         region: "Aït Bougmez / High Atlas",
       });
       showNotice("Guide / driver added.");
@@ -765,8 +875,10 @@ export default function AdminDashboard() {
 
   async function handleAddExpense(e: FormEvent) {
     e.preventDefault();
-    const amountEur = Number(expenseDraft.amountEur);
-    if (!expenseDraft.label.trim() || !amountEur || amountEur <= 0) return;
+    const rawAmount = Number(expenseDraft.amountEur);
+    if (!expenseDraft.label.trim() || !rawAmount || rawAmount <= 0) return;
+    const amountEur = toEur(rawAmount, adminCurrency, rates);
+    if (!amountEur || amountEur <= 0) return;
 
     const payload = { ...expenseDraft, amountEur };
 
@@ -1076,15 +1188,42 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={loadAllData}
-            disabled={syncing}
-            className="inline-flex items-center gap-2 rounded-full border border-sand bg-sand-soft px-4 py-2 text-xs font-semibold text-forest transition hover:border-forest"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`} />
-            Refresh
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Admin Currency Switcher (EUR / MAD DH / USD) */}
+            <div
+              className="inline-flex items-center rounded-full border border-sand bg-sand-soft p-0.5"
+              role="group"
+              aria-label="Admin Display Currency"
+            >
+              {ADMIN_CURRENCIES.map((c) => {
+                const active = adminCurrency === c.code;
+                return (
+                  <button
+                    key={c.code}
+                    type="button"
+                    onClick={() => setAdminCurrency(c.code)}
+                    className={`rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wider transition ${
+                      active
+                        ? "bg-forest text-gold shadow-sm"
+                        : "text-forest/75 hover:text-forest"
+                    }`}
+                  >
+                    {c.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={loadAllData}
+              disabled={syncing}
+              className="inline-flex items-center gap-2 rounded-full border border-sand bg-sand-soft px-4 py-2 text-xs font-semibold text-forest transition hover:border-forest"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`} />
+              Refresh
+            </button>
+          </div>
         </header>
 
         {toast && (
@@ -1127,10 +1266,10 @@ export default function AdminDashboard() {
                     Booked Revenue
                   </p>
                   <p className="mt-2 font-serif text-4xl font-semibold text-forest">
-                    €{kpis.totalRevenue.toLocaleString()}
+                    {fmtMoney(kpis.totalRevenue)}
                   </p>
                   <p className="mt-1 text-xs text-muted">
-                    Expenses: €{kpis.totalExpenses.toLocaleString()}
+                    Expenses: {fmtMoney(kpis.totalExpenses)}
                   </p>
                 </div>
 
@@ -1139,7 +1278,7 @@ export default function AdminDashboard() {
                     Net Trip Margin
                   </p>
                   <p className="mt-2 font-serif text-4xl font-semibold text-white">
-                    €{kpis.netMargin.toLocaleString()}
+                    {fmtMoney(kpis.netMargin)}
                   </p>
                   <p className="mt-1 text-xs text-sand/80">
                     {excursions.filter((e) => e.active).length} active catalog tours
@@ -1228,10 +1367,10 @@ export default function AdminDashboard() {
                         </div>
                         <div className="shrink-0 text-right">
                           <p className="text-sm font-semibold text-forest">
-                            €{b.totalEur}
+                            {fmtMoney(b.totalEur)}
                           </p>
                           <p className="text-[11px] text-muted">
-                            Spent €{b.spentEur || 0}
+                            Spent {fmtMoney(b.spentEur || 0)}
                           </p>
                         </div>
                       </div>
@@ -1288,7 +1427,7 @@ export default function AdminDashboard() {
                         "Custom Zones",
                         "Pace",
                         "Stay",
-                        "Est. EUR",
+                        `Est. (${adminCurrency})`,
                         "Dietary",
                         "Message",
                       ],
@@ -1307,7 +1446,7 @@ export default function AdminDashboard() {
                         i.customTripSpec?.pace || "",
                         i.customTripSpec?.accommodation || "",
                         i.customTripSpec
-                          ? `€${Math.round(i.customTripSpec.estimatedMinEur)}–€${Math.round(i.customTripSpec.estimatedMaxEur)}`
+                          ? `${fmtMoney(i.customTripSpec.estimatedMinEur)}–${fmtMoney(i.customTripSpec.estimatedMaxEur)}`
                           : "",
                         i.customTripSpec?.dietaryNotes || "",
                         i.message,
@@ -1410,10 +1549,13 @@ export default function AdminDashboard() {
                                   Proposal PDF
                                 </a>
                                 <span className="rounded-full bg-forest px-3 py-1 font-mono text-[11px] font-bold text-gold">
-                                  Est. €
-                                  {Math.round(inq.customTripSpec.estimatedMinEur)}–€
-                                  {Math.round(inq.customTripSpec.estimatedMaxEur)}{" "}
-                                  EUR
+                                  Est.{" "}
+                                  {fmtMoney(inq.customTripSpec.estimatedMinEur)}
+                                  –
+                                  {fmtMoney(inq.customTripSpec.estimatedMaxEur)}
+                                  {adminCurrency !== "EUR"
+                                    ? ` (€${Math.round(inq.customTripSpec.estimatedMinEur)}–€${Math.round(inq.customTripSpec.estimatedMaxEur)})`
+                                    : ""}
                                 </span>
                               </div>
                             </div>
@@ -1608,10 +1750,10 @@ export default function AdminDashboard() {
                         "Start Date",
                         "Travelers",
                         "Guide",
-                        "Total EUR",
-                        "Deposit EUR",
-                        "Spent EUR",
-                        "Net EUR",
+                        `Total (${adminCurrency})`,
+                        `Deposit (${adminCurrency})`,
+                        `Spent (${adminCurrency})`,
+                        `Net (${adminCurrency})`,
                         "Status",
                       ],
                       bookings.map((b) => [
@@ -1622,10 +1764,10 @@ export default function AdminDashboard() {
                         b.startDate,
                         b.travelers,
                         b.assignedGuide,
-                        b.totalEur,
-                        b.depositEur,
-                        b.spentEur,
-                        b.totalEur - (b.spentEur || 0),
+                        fromEur(b.totalEur, adminCurrency, rates),
+                        fromEur(b.depositEur, adminCurrency, rates),
+                        fromEur(b.spentEur || 0, adminCurrency, rates),
+                        fromEur(b.totalEur - (b.spentEur || 0), adminCurrency, rates),
                         b.status,
                       ])
                     )
@@ -1725,7 +1867,7 @@ export default function AdminDashboard() {
                       <input
                         type="number"
                         min="0"
-                        placeholder="Total €"
+                        placeholder={`Total (${currencyUnit})`}
                         value={bookingDraft.totalEur}
                         onChange={(e) =>
                           setBookingDraft((d) => ({
@@ -1738,7 +1880,7 @@ export default function AdminDashboard() {
                       <input
                         type="number"
                         min="0"
-                        placeholder="Deposit €"
+                        placeholder={`Deposit (${currencyUnit})`}
                         value={bookingDraft.depositEur}
                         onChange={(e) =>
                           setBookingDraft((d) => ({
@@ -1775,7 +1917,7 @@ export default function AdminDashboard() {
                       <th className="px-5 py-3.5">Code &amp; PIN</th>
                       <th className="px-5 py-3.5">Traveler &amp; Tour</th>
                       <th className="px-5 py-3.5">Dates &amp; Guide</th>
-                      <th className="px-5 py-3.5">Financials (€)</th>
+                      <th className="px-5 py-3.5">Financials ({currencyUnit})</th>
                       <th className="px-5 py-3.5">Status</th>
                     </tr>
                   </thead>
@@ -1825,14 +1967,20 @@ export default function AdminDashboard() {
                           </td>
                           <td className="px-5 py-4 align-top text-xs">
                             <p className="font-semibold text-forest">
-                              Total: €{b.totalEur} (Dep: €{b.depositEur || 0})
+                              Total: {fmtMoney(b.totalEur)} (Dep:{" "}
+                              {fmtMoney(b.depositEur || 0)})
                             </p>
                             <p className="text-muted">
-                              Spent: €{b.spentEur || 0} ·{" "}
+                              Spent: {fmtMoney(b.spentEur || 0)} ·{" "}
                               <span className="font-semibold text-emerald-700">
-                                Net: €{profit}
+                                Net: {fmtMoney(profit)}
                               </span>
                             </p>
+                            {adminCurrency !== "EUR" && (
+                              <p className="mt-0.5 text-[10px] text-muted/80">
+                                Base: €{b.totalEur} · Net €{profit}
+                              </p>
+                            )}
                           </td>
                           <td className="px-5 py-4 align-top">
                             <select
@@ -1868,7 +2016,7 @@ export default function AdminDashboard() {
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm text-muted">
-                  Manage live excursions &amp; EUR prices synced directly with the public website.
+                  Manage live excursions &amp; prices ({adminCurrency}) synced directly with the public website.
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <div className="inline-flex items-center gap-1 rounded-xl border border-gold/50 bg-sand-soft/70 px-2.5 py-1.5">
@@ -1974,7 +2122,7 @@ export default function AdminDashboard() {
                     <input
                       type="number"
                       min="0"
-                      placeholder="Starting Price (EUR)"
+                      placeholder={`Starting Price (${currencyUnit})`}
                       value={excursionDraft.priceEur}
                       onChange={(e) =>
                         setExcursionDraft((d) => ({
@@ -2066,6 +2214,69 @@ export default function AdminDashboard() {
                     />
                   </div>
 
+                  {/* Multi-Photo Trip Gallery (6–7 Photos) */}
+                  <div className="rounded-2xl border border-sand bg-sand-soft/35 p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-forest">
+                        Trip Gallery Photos ({excursionDraft.galleryImages.length} photos)
+                      </label>
+                      <span className="text-[11px] text-muted">
+                        Recommended: 6–7 photos shown in hero &amp; trip gallery
+                      </span>
+                    </div>
+
+                    {excursionDraft.galleryImages.length > 0 && (
+                      <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-6">
+                        {excursionDraft.galleryImages.map((imgUrl, idx) => (
+                          <div
+                            key={`${imgUrl}-${idx}`}
+                            className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-sand bg-forest"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={imgUrl}
+                              alt={`Trip photo ${idx + 1}`}
+                              className="h-full w-full object-cover"
+                            />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExcursionDraft((d) => ({
+                                  ...d,
+                                  galleryImages: d.galleryImages.filter(
+                                    (_, i) => i !== idx
+                                  ),
+                                }))
+                              }
+                              className="absolute right-1 top-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-white shadow transition hover:bg-red-700"
+                              title="Remove photo"
+                              aria-label="Remove photo"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <ImageUploader
+                      value=""
+                      onChange={(url) => {
+                        const clean = url.trim();
+                        if (!clean) return;
+                        setExcursionDraft((d) => ({
+                          ...d,
+                          galleryImages: d.galleryImages.includes(clean)
+                            ? d.galleryImages
+                            : [...d.galleryImages, clean],
+                        }));
+                      }}
+                      folder="zaki-tours/excursions"
+                      getAuthToken={getAuthToken}
+                      demoMode={demoMode}
+                    />
+                  </div>
+
                   <textarea
                     rows={3}
                     placeholder="Short editorial description..."
@@ -2137,7 +2348,12 @@ export default function AdminDashboard() {
                         className="h-full w-full object-cover"
                       />
                       <span className="absolute right-3 bottom-3 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-bold text-forest">
-                        €{exc.priceEur}
+                        {fmtMoney(exc.priceEur)}
+                        {adminCurrency !== "EUR" && (
+                          <span className="ml-1 font-normal text-muted">
+                            (€{exc.priceEur})
+                          </span>
+                        )}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-5">
@@ -2276,7 +2492,7 @@ export default function AdminDashboard() {
                   <input
                     type="number"
                     min="0"
-                    placeholder="Daily Rate €"
+                    placeholder={`Daily Rate (${currencyUnit})`}
                     value={teamDraft.dailyRateEur}
                     onChange={(e) =>
                       setTeamDraft((d) => ({
@@ -2314,7 +2530,7 @@ export default function AdminDashboard() {
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="rounded-xl bg-sand-soft px-3 py-1.5 text-xs font-semibold text-forest">
-                        €{member.dailyRateEur}/day
+                        {fmtMoney(member.dailyRateEur)}/day
                       </span>
                       <button
                         type="button"
@@ -2368,7 +2584,7 @@ export default function AdminDashboard() {
                     required
                     type="number"
                     min="1"
-                    placeholder="Amount € *"
+                    placeholder={`Amount (${currencyUnit}) *`}
                     value={expenseDraft.amountEur}
                     onChange={(e) =>
                       setExpenseDraft((d) => ({
@@ -2415,20 +2631,26 @@ export default function AdminDashboard() {
               <div className="space-y-4 lg:col-span-8">
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-semibold text-forest">
-                    Total Recorded: €{kpis.totalExpenses.toLocaleString()}
+                    Total Recorded: {fmtMoney(kpis.totalExpenses)}
                   </p>
                   <button
                     type="button"
                     onClick={() =>
                       exportToExcelCsv(
                         "zaki-expenses.csv",
-                        ["Date", "Description", "Category", "Booking", "Amount EUR"],
+                        [
+                          "Date",
+                          "Description",
+                          "Category",
+                          "Booking",
+                          `Amount (${adminCurrency})`,
+                        ],
                         expenses.map((e) => [
                           e.date,
                           e.label,
                           e.category,
                           e.bookingCode || "",
-                          e.amountEur,
+                          fromEur(e.amountEur, adminCurrency, rates),
                         ])
                       )
                     }
@@ -2456,7 +2678,7 @@ export default function AdminDashboard() {
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="font-semibold text-forest">
-                          €{exp.amountEur}
+                          {fmtMoney(exp.amountEur)}
                         </span>
                         <button
                           type="button"
@@ -2609,6 +2831,8 @@ export default function AdminDashboard() {
               demoMode={demoMode}
               getAuthToken={getAuthToken}
               showNotice={showNotice}
+              currency={adminCurrency}
+              rates={rates}
             />
           )}
 

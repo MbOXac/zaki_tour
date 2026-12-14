@@ -65,6 +65,7 @@ export interface AdminExcursion {
   gearChecklist?: string[];
   priceEur: number;
   image: string;
+  galleryImages?: string[];
   summary: string;
   highlights: string[];
   active: boolean;

@@ -387,6 +387,15 @@ const rawExcursions: RawExcursion[] = [
     category: "atlas-hiking",
     priceEur: 220,
     image: "/images/excursions/ait-bougmez-happy-valley-trek.jpg",
+    galleryImages: [
+      "/images/gallery/ait-bougmez-happy-valley-overlook.jpg",
+      "/images/gallery/ait-bougmez-valley-floor-trekkers.jpg",
+      "/images/gallery/ait-bougmez-earthen-village-homes.jpg",
+      "/images/gallery/ait-bougmez-hillside-village-orchards.jpg",
+      "/images/gallery/ait-bougmez-traditional-kasbah-tower.jpg",
+      "/images/gallery/ait-bougmez-kasbah-blue-doorway.jpg",
+      "/images/gallery/ait-bougmez-mudbrick-village-alley.jpg",
+    ],
     featured: true,
     title: {
       en: "Aït Bougmez “Happy Valley” & Mountain Villages Trek",
@@ -488,6 +497,14 @@ const rawExcursions: RawExcursion[] = [
     category: "atlas-hiking",
     priceEur: 85,
     image: "/images/excursions/imlil-high-atlas-valleys-trek.jpg",
+    galleryImages: [
+      "/images/excursions/imlil-high-atlas-valleys-trek.jpg",
+      "/images/gallery/high-atlas-mountain-guide-trail.jpg",
+      "/images/gallery/high-atlas-green-terraced-valley.jpg",
+      "/images/gallery/high-atlas-loaded-white-pack-mule.jpg",
+      "/images/gallery/atlas-guide-scouting-binoculars.jpg",
+      "/images/gallery/high-atlas-ridge-panorama.jpg",
+    ],
     featured: true,
     title: {
       en: "Imlil & Three Valleys Day Trek",
@@ -569,6 +586,14 @@ const rawExcursions: RawExcursion[] = [
     category: "desert-adventures",
     priceEur: 95,
     image: "/images/excursions/agafay-stone-desert-sunset-dinner.jpg",
+    galleryImages: [
+      "/images/excursions/agafay-stone-desert-sunset-dinner.jpg",
+      "/images/gallery/sahara-camel-caravan-dusk-dunes.jpg",
+      "/images/gallery/sahara-guide-walking-with-camels.jpg",
+      "/images/gallery/moroccan-group-outdoor-feast-table.jpg",
+      "/images/gallery/moroccan-outdoor-carpet-meal-sharing.jpg",
+      "/images/gallery/moroccan-rug-salon-group-gathering.jpg",
+    ],
     featured: true,
     title: {
       en: "Agafay Desert Sunset Camel Ride & Dinner",
@@ -650,6 +675,15 @@ const rawExcursions: RawExcursion[] = [
     category: "desert-adventures",
     priceEur: 420,
     image: "/images/excursions/merzouga-erg-chebbi-luxury-camp.jpg",
+    galleryImages: [
+      "/images/excursions/merzouga-erg-chebbi-luxury-camp.jpg",
+      "/images/gallery/sahara-sculpted-golden-sand-dunes.jpg",
+      "/images/gallery/sahara-footprints-along-dune-ridge.jpg",
+      "/images/gallery/sahara-camel-caravan-dusk-dunes.jpg",
+      "/images/gallery/sahara-travelers-on-dune-crest.jpg",
+      "/images/gallery/sahara-quiet-moment-on-dunes.jpg",
+      "/images/gallery/sahara-group-descending-dune-ridge.jpg",
+    ],
     featured: true,
     title: {
       en: "Merzouga Erg Chebbi Sahara & Desert Camp",
@@ -736,6 +770,14 @@ const rawExcursions: RawExcursion[] = [
     category: "amazigh-culture",
     priceEur: 85,
     image: "/images/excursions/amazigh-village-immersion-cooking.jpg",
+    galleryImages: [
+      "/images/excursions/amazigh-village-immersion-cooking.jpg",
+      "/images/gallery/ait-bougmez-amazigh-woman-smile.jpg",
+      "/images/gallery/amazigh-village-street-welcome.jpg",
+      "/images/gallery/moroccan-group-outdoor-feast-table.jpg",
+      "/images/gallery/moroccan-rug-salon-group-gathering.jpg",
+      "/images/gallery/high-atlas-carved-wooden-stone-door.jpg",
+    ],
     featured: true,
     title: {
       en: "Amazigh Village Immersion & Family Cooking",
@@ -817,6 +859,15 @@ const rawExcursions: RawExcursion[] = [
     category: "multiday-tours",
     priceEur: 560,
     image: "/images/excursions/marrakech-kasbahs-dades-sahara-4-days.jpg",
+    galleryImages: [
+      "/images/excursions/marrakech-kasbahs-dades-sahara-4-days.jpg",
+      "/images/gallery/high-atlas-earthen-kasbah-towers.jpg",
+      "/images/gallery/high-atlas-stone-lane-kasbah.jpg",
+      "/images/gallery/sahara-loaded-camels-dune-crest.jpg",
+      "/images/gallery/sahara-desert-4x4-expedition-crew.jpg",
+      "/images/gallery/sahara-sculpted-golden-sand-dunes.jpg",
+      "/images/gallery/morocco-valley-shade-group-picnic.jpg",
+    ],
     featured: true,
     title: {
       en: "Kasbahs, Valleys & Sahara Private Circuit",
@@ -908,6 +959,15 @@ const rawExcursions: RawExcursion[] = [
     category: "multiday-tours",
     priceEur: 1290,
     image: "/images/excursions/grand-morocco-private-expedition-8-days.jpg",
+    galleryImages: [
+      "/images/excursions/grand-morocco-private-expedition-8-days.jpg",
+      "/images/gallery/ait-bougmez-happy-valley-panorama.jpg",
+      "/images/gallery/mgoun-boutaghrar-red-cliffs-valley.jpg",
+      "/images/gallery/sahara-camel-caravan-dusk-dunes.jpg",
+      "/images/gallery/sahara-traveler-overlooking-dunes.jpg",
+      "/images/gallery/morocco-atlantic-coastal-cliff-trek.jpg",
+      "/images/gallery/morocco-coastal-dunes-caidal-camp.jpg",
+    ],
     featured: false,
     title: {
       en: "Grand Morocco Private Tour: Atlas, Sahara & Cities",
@@ -994,6 +1054,14 @@ const rawExcursions: RawExcursion[] = [
     category: "multiday-tours",
     priceEur: 1150,
     image: "/images/excursions/marrakech-high-atlas-8-day-mountain-biking.jpg",
+    galleryImages: [
+      "/images/excursions/marrakech-high-atlas-8-day-mountain-biking.jpg",
+      "/images/gallery/morocco-outdoor-adventure-group-helmets.jpg",
+      "/images/gallery/high-atlas-alpine-plateau.jpg",
+      "/images/gallery/atlas-canyon-stone-ledge-trail.jpg",
+      "/images/gallery/high-atlas-green-terraced-valley.jpg",
+      "/images/gallery/atlas-peak-golden-sunset-clouds.jpg",
+    ],
     featured: true,
     title: {
       en: "8-Day Marrakech & High Atlas Mountain Biking Tour",
@@ -1431,6 +1499,15 @@ const rawExcursions: RawExcursion[] = [
     category: "atlas-hiking",
     priceEur: 620,
     image: "/images/excursions/mgoun-7-day-trek.jpg",
+    galleryImages: [
+      "/images/excursions/mgoun-7-day-trek.jpg",
+      "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
+      "/images/gallery/mgoun-summit-4071m-twin-marker.jpg",
+      "/images/gallery/mgoun-summit-ridge-trekkers-ascent.jpg",
+      "/images/gallery/mgoun-oulilimt-fairy-chimneys-mules.jpg",
+      "/images/gallery/mgoun-achaabou-river-gorge-slot.jpg",
+      "/images/gallery/mgoun-boutaghrar-red-cliffs-valley.jpg",
+    ],
     featured: true,
     title: {
       en: "7-Day M'Goun Trekking Adventure",
@@ -1900,6 +1977,15 @@ const rawExcursions: RawExcursion[] = [
     category: "atlas-hiking",
     priceEur: 580,
     image: "/images/excursions/ait-bougmez-valley-discovery.jpg",
+    galleryImages: [
+      "/images/excursions/ait-bougmez-valley-discovery.jpg",
+      "/images/gallery/ouzoud-waterfalls-cascades-atlas.jpg",
+      "/images/gallery/ait-bougmez-happy-valley-overlook.jpg",
+      "/images/gallery/ait-bougmez-happy-valley-panorama.jpg",
+      "/images/gallery/ait-bougmez-peak-valley-trees.jpg",
+      "/images/gallery/ait-bougmez-earthen-village-homes.jpg",
+      "/images/gallery/ait-bougmez-amazigh-woman-smile.jpg",
+    ],
     featured: true,
     title: {
       en: "6-Day Aït Bougmez Valley & Waterfalls Discovery",
@@ -2277,6 +2363,15 @@ const rawExcursions: RawExcursion[] = [
     category: "desert-adventures",
     priceEur: 560,
     image: "/images/excursions/draa-valley-dunes-oasis.jpg",
+    galleryImages: [
+      "/images/excursions/draa-valley-dunes-oasis.jpg",
+      "/images/gallery/sahara-oasis-shrubs-camel-trek.jpg",
+      "/images/gallery/sahara-guide-walking-with-camels.jpg",
+      "/images/gallery/sahara-loaded-camels-dune-crest.jpg",
+      "/images/gallery/sahara-sunlit-orange-dune-shrub.jpg",
+      "/images/gallery/sahara-sandfish-skink-desert-wildlife.jpg",
+      "/images/gallery/high-atlas-earthen-kasbah-towers.jpg",
+    ],
     featured: true,
     title: {
       en: "Draa Valley Dunes, Oasis & Kasbahs",
@@ -2664,6 +2759,8 @@ const rawExcursions: RawExcursion[] = [
       "/images/gallery/sahara-guide-walking-with-camels.jpg",
       "/images/gallery/sahara-travelers-on-dune-crest.jpg",
       "/images/gallery/sahara-sculpted-golden-sand-dunes.jpg",
+      "/images/gallery/sahara-group-descending-dune-ridge.jpg",
+      "/images/gallery/sahara-quiet-moment-on-dunes.jpg",
     ],
     featured: true,
     title: {
@@ -3031,6 +3128,8 @@ const rawExcursions: RawExcursion[] = [
       "/images/gallery/mgoun-massif-snow-ridge-view.jpg",
       "/images/gallery/mgoun-tanwout-pasture-camp-mules.jpg",
       "/images/gallery/mgoun-achaabou-river-gorge-slot.jpg",
+      "/images/gallery/mgoun-oulilimt-fairy-chimneys-mules.jpg",
+      "/images/gallery/atlas-rock-gorge-cliff-trail.jpg",
     ],
     featured: true,
     title: {
@@ -3481,6 +3580,8 @@ const rawExcursions: RawExcursion[] = [
     image: "/images/excursions/mgoun-summit-climb-ouzoud-8-days.jpg",
     galleryImages: [
       "/images/gallery/mgoun-massif-snow-ridge-view.jpg",
+      "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
+      "/images/gallery/mgoun-summit-4071m-twin-marker.jpg",
       "/images/gallery/mgoun-oulilimt-fairy-chimneys-mules.jpg",
       "/images/gallery/ait-bougmez-happy-valley-panorama.jpg",
       "/images/gallery/ait-bougmez-amazigh-woman-smile.jpg",
@@ -3925,6 +4026,7 @@ const rawExcursions: RawExcursion[] = [
     image: "/images/excursions/mgoun-rose-valley-5-day-trek.jpg",
     galleryImages: [
       "/images/gallery/ait-bougmez-happy-valley-overlook.jpg",
+      "/images/gallery/ouzoud-waterfalls-cascades-atlas.jpg",
       "/images/gallery/ait-bougmez-valley-floor-trekkers.jpg",
       "/images/gallery/high-atlas-loaded-white-pack-mule.jpg",
       "/images/gallery/mgoun-achaabou-river-gorge-slot.jpg",

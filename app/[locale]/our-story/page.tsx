@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Compass, HeartHandshake, Mountain } from "lucide-react";
-import { getTestimonials } from "@/lib/excursionsRepo";
+import { getExcursions, getTestimonials } from "@/lib/excursionsRepo";
 import {
   buildSeoAlternates,
   getDictionary,
@@ -60,7 +60,8 @@ export default async function OurStoryPage({
   const locale: Locale = rawLocale;
 
   const dict = getDictionary(locale);
-  const [testimonials, guides] = await Promise.all([
+  const [excursions, testimonials, guides] = await Promise.all([
+    getExcursions(locale),
     getTestimonials(locale),
     getPublicGuides(),
   ]);
@@ -183,6 +184,10 @@ export default async function OurStoryPage({
         locale={locale}
         dict={dict}
         testimonials={testimonials}
+        tripOptions={excursions.map((item) => ({
+          slug: item.slug,
+          title: item.title,
+        }))}
       />
 
       {/* Warm CTA Banner */}

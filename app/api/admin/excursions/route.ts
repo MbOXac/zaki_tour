@@ -69,6 +69,9 @@ export async function GET(request: NextRequest) {
           gearChecklist: toAdminStringArray(d.gearChecklist),
           priceEur: Number(d.priceEur || 0),
           image: String(d.image || "/images/atlas-hiking.jpg"),
+          galleryImages: Array.isArray(d.galleryImages)
+            ? d.galleryImages.map(String).filter(Boolean)
+            : [],
           summary: toAdminString(d.summary, ""),
           highlights: toAdminStringArray(d.highlights),
           active: d.active !== false,
@@ -144,6 +147,9 @@ export async function POST(request: NextRequest) {
             .filter(Boolean),
       priceEur: Math.max(0, Number(body.priceEur || 0)),
       image: String(body.image || "/images/atlas-hiking.jpg").trim(),
+      galleryImages: Array.isArray(body.galleryImages)
+        ? body.galleryImages.map(String).map((s) => s.trim()).filter(Boolean)
+        : [],
       summary: String(body.summary || "").trim(),
       highlights: Array.isArray(body.highlights)
         ? body.highlights.map(String).filter(Boolean)
@@ -227,6 +233,12 @@ export async function PATCH(request: NextRequest) {
     }
     if (Array.isArray(body.bestSeasons)) {
       update.bestSeasons = normalizeSeasons(body.bestSeasons);
+    }
+    if (Array.isArray(body.galleryImages)) {
+      update.galleryImages = body.galleryImages
+        .map(String)
+        .map((s) => s.trim())
+        .filter(Boolean);
     }
     if (Array.isArray(body.gearChecklist)) {
       update.gearChecklist = body.gearChecklist.map(String).filter(Boolean);

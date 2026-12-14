@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
           Array.isArray(doc.galleryImages) &&
           doc.galleryImages.length > 0 &&
           (!Array.isArray(existing.galleryImages) ||
-            existing.galleryImages.length === 0)
+            existing.galleryImages.length < doc.galleryImages.length)
         ) {
           patch.galleryImages = doc.galleryImages;
         }

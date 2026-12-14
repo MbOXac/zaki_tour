@@ -61,6 +61,7 @@ export async function POST(request: NextRequest) {
       .slice(0, 120);
     const displayName = String(body.author || "").trim().slice(0, 80);
     const country = String(body.country || "").trim().slice(0, 60);
+    const selectedTour = String(body.tourTaken || "").trim().slice(0, 140);
     const quote = String(body.quote || "").trim().slice(0, 1200);
     const rawRating = Number(body.rating ?? 5);
     const rating = Number.isFinite(rawRating)
@@ -127,7 +128,7 @@ export async function POST(request: NextRequest) {
     const reviewDoc = {
       author: displayName.length >= 2 ? displayName : record.travelerName,
       country: country || "International Traveler",
-      tourTaken: record.excursionTitle || "Morocco Private Tour",
+      tourTaken: selectedTour || record.excursionTitle || "Morocco Private Tour",
       rating,
       quote,
       dateLabel: new Date().toLocaleDateString("en-US", {

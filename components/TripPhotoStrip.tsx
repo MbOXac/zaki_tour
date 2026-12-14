@@ -84,20 +84,32 @@ export default function TripPhotoStrip({
       <AmazighDivider align="left" className="my-4" />
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {photos.map((photo, idx) => (
+        {photos.map((photo, idx) => {
+          const isFeaturedLead = idx === 0 && photos.length % 2 === 1 && photos.length >= 3;
+          return (
           <button
             key={photo.src}
             type="button"
             onClick={() => setActiveIdx(idx)}
-            className="group relative overflow-hidden rounded-2xl border border-sand bg-sand-soft text-left transition hover:border-gold focus:outline-none focus:ring-2 focus:ring-gold"
+            className={`group relative overflow-hidden rounded-2xl border border-sand bg-sand-soft text-left transition hover:border-gold focus:outline-none focus:ring-2 focus:ring-gold ${
+              isFeaturedLead ? "sm:col-span-2" : ""
+            }`}
             aria-label={`${copy.zoomHint}: ${photo.title || photo.alt}`}
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-forest">
+            <div
+              className={`relative w-full overflow-hidden bg-forest ${
+                isFeaturedLead ? "aspect-[16/9]" : "aspect-[4/3]"
+              }`}
+            >
               <FallbackImage
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(max-width: 640px) 100vw, 35vw"
+                sizes={
+                  isFeaturedLead
+                    ? "(max-width: 640px) 100vw, 60vw"
+                    : "(max-width: 640px) 100vw, 35vw"
+                }
                 className="object-cover transition duration-500 group-hover:scale-105"
               />
               <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-forest/75 text-white opacity-90 backdrop-blur-sm transition group-hover:bg-gold group-hover:text-forest">
@@ -119,7 +131,8 @@ export default function TripPhotoStrip({
               </div>
             )}
           </button>
-        ))}
+          );
+        })}
       </div>
 
       {/* Lightbox Modal */}

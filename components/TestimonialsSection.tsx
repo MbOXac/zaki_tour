@@ -3,18 +3,22 @@ import { siteConfig } from "@/data/siteConfig";
 import type { TestimonialItem } from "@/data/testimonials";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import AmazighDivider from "@/components/AmazighDivider";
-import LeaveReviewModal from "@/components/LeaveReviewModal";
+import LeaveReviewModal, {
+  type ReviewTripOption,
+} from "@/components/LeaveReviewModal";
 
 interface TestimonialsSectionProps {
   locale?: Locale;
   dict: Dictionary;
   testimonials: TestimonialItem[];
+  tripOptions?: ReviewTripOption[];
 }
 
 export default function TestimonialsSection({
   locale = "en",
   dict,
   testimonials,
+  tripOptions = [],
 }: TestimonialsSectionProps) {
   const avgRating =
     testimonials.length > 0
@@ -60,7 +64,7 @@ export default function TestimonialsSection({
               </span>
             </div>
 
-            <LeaveReviewModal locale={locale} />
+            <LeaveReviewModal locale={locale} tripOptions={tripOptions} />
 
             {siteConfig.tripadvisor && (
               <a
