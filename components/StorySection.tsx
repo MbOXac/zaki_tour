@@ -19,11 +19,11 @@ export default function StorySection({ locale, dict }: StorySectionProps) {
             <div className="rounded-3xl border border-sand bg-sand-soft p-3 shadow-2xl shadow-forest/10 sm:p-4">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                 <FallbackImage
-                  src="/images/gallery/moroccan-rug-salon-group-gathering.jpg"
-                  alt="Zaki Tours Amazigh guides and guests gathered together on traditional Moroccan carpets"
+                  src="/images/gallery/atlas-guide-scouting-binoculars.jpg"
+                  alt="Zaki Tours local High Atlas guide in a blue turban scouting mountain trails with binoculars"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover object-[50%_20%]"
                 />
               </div>
             </div>

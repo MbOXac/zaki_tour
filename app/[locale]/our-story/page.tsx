@@ -128,11 +128,11 @@ export default async function OurStoryPage({
               <div className="rounded-3xl border border-sand bg-white p-3 shadow-xl shadow-forest/5 sm:p-4">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                   <FallbackImage
-                    src="/images/excursions/ait-bougmez-happy-valley-trek.jpg"
-                    alt="Traditional earthen Amazigh village and green valley orchards in Aït Bougmez"
+                    src="/images/gallery/atlas-guide-scouting-binoculars.jpg"
+                    alt="Zaki Tours local High Atlas guide in a blue turban scouting mountain trails with binoculars"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover object-[50%_20%]"
                   />
                 </div>
               </div>
