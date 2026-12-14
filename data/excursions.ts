@@ -127,7 +127,7 @@ interface RawExcursion {
 const rawPillars: RawPillar[] = [
   {
     slug: "atlas-hiking",
-    image: "/images/atlas-hiking.jpg",
+    image: "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
     title: {
       en: "Atlas Hiking & Trekking",
       fr: "Randonnée & Trekking dans l’Atlas",
@@ -180,7 +180,7 @@ const rawPillars: RawPillar[] = [
   },
   {
     slug: "desert-adventures",
-    image: "/images/desert-adventures.jpg",
+    image: "/images/gallery/sahara-camel-caravan-dusk-dunes.jpg",
     title: {
       en: "Desert Adventures",
       fr: "Aventures dans le Désert",
@@ -233,7 +233,7 @@ const rawPillars: RawPillar[] = [
   },
   {
     slug: "amazigh-culture",
-    image: "/images/amazigh-culture.jpg",
+    image: "/images/gallery/ait-bougmez-happy-valley-overlook.jpg",
     title: {
       en: "Amazigh Culture & Local Experiences",
       fr: "Culture Amazighe & Expériences Locales",
@@ -286,7 +286,7 @@ const rawPillars: RawPillar[] = [
   },
   {
     slug: "multiday-tours",
-    image: "/images/multiday-tours.jpg",
+    image: "/images/gallery/mgoun-boutaghrar-red-cliffs-valley.jpg",
     title: {
       en: "Multi-Day Tours & Private Trips",
       fr: "Circuits Plusieurs Jours & Voyages Privés",
@@ -2654,516 +2654,6 @@ const rawExcursions: RawExcursion[] = [
     },
   },
   {
-    id: "ex-12",
-    slug: "essaouira-atlantic-coast-ramparts-trek",
-    category: "multiday-tours",
-    priceEur: 590,
-    image: "/images/excursions/essaouira-atlantic-coast-ramparts-trek.jpg",
-    galleryImages: [
-      "/images/gallery/morocco-atlantic-coastal-cliff-trek.jpg",
-      "/images/gallery/morocco-atlantic-coast-hikers-overlook.jpg",
-      "/images/gallery/morocco-coastal-dunes-caidal-camp.jpg",
-      "/images/gallery/moroccan-outdoor-carpet-meal-sharing.jpg",
-    ],
-    featured: true,
-    title: {
-      en: "Essaouira Atlantic Coast & Ramparts Trek",
-      fr: "Rivages et Remparts d'Essaouira",
-      de: "Essaouira: Atlantikküste & Festungsmauern Trekking",
-      es: "Costas y Murallas de Essaouira — Trek Atlántico",
-      zh: "索维拉大西洋海岸与古城墙徒步之旅",
-    },
-    duration: {
-      en: "8 Days / 7 Nights",
-      fr: "8 Jours / 7 Nuits",
-      de: "8 Tage / 7 Nächte",
-      es: "8 Días / 7 Noches",
-      zh: "8 天 / 7 晚",
-    },
-    location: {
-      en: "Marrakech · Tafdna · Sidi Kaouki · Cap Sim · Essaouira",
-      fr: "Marrakech · Tafdna · Sidi Kaouki · Cap Sim · Essaouira",
-      de: "Marrakesch · Tafdna · Sidi Kaouki · Cap Sim · Essaouira",
-      es: "Marrakech · Tafdna · Sidi Kaouki · Cap Sim · Essaouira",
-      zh: "马拉喀什 · 塔夫德纳 · 西迪卡乌基 · 西姆角 · 索维拉",
-    },
-    groupType: {
-      en: "Private or Small Group",
-      fr: "Privé ou Petit Groupe",
-      de: "Privat oder Kleingruppe",
-      es: "Privado o Grupo Reducido",
-      zh: "私人或精品小团",
-    },
-    difficulty: {
-      en: "Moderate",
-      fr: "Modéré",
-      de: "Mittel",
-      es: "Moderado",
-      zh: "中等",
-    },
-    overnightStyle: {
-      en: "Marrakech & Essaouira Riads + Coastal Bivouac Camps",
-      fr: "Riads à Marrakech & Essaouira + Bivouacs Côtiers",
-      de: "Riads in Marrakesch & Essaouira + Küstenbiwaks",
-      es: "Riads en Marrakech y Essaouira + Vivacs Costeros",
-      zh: "马拉喀什与索维拉庭院旅馆 + 大西洋海滨营地",
-    },
-    summary: {
-      en: "Walk Morocco's wild Atlantic coast south of historic Essaouira (ancient Mogador) through the land of the Haha Amazigh tribe and rare argan forests. Enjoy a mild year-round 20–25°C climate as pack camels carry camp gear along deserted beaches, Ihihane villages, wind-sculpted sea cliffs, and a freshwater waterfall bivouac before arriving beneath Essaouira's ramparts.",
-      fr: "Parcourez la côte atlantique sauvage au sud d'Essaouira (l'ancienne Mogador), au cœur du pays de la tribu Haha et des forêts d'arganiers. Sous un climat doux toute l'année (20 à 25 °C), marchez avec nos dromadaires de bât de plages désertes en villages des Ihihanes et falaises sculptées par le vent jusqu'aux remparts d'Essaouira.",
-      de: "Erwandern Sie Marokkos wilde Atlantikküste südlich des historischen Essaouira (altes Mogador) im Land des Haha-Stammes und der seltenen Arganwälder. Bei ganzjährig milden 20–25 °C begleiten Packkamele Ihre Tour über einsame Strände, Ihihane-Dörfer und windgeformte Klippen bis zu den Stadtmauern von Essaouira.",
-      es: "Recorre a pie la costa atlántica salvaje al sur de la histórica Essaouira (antigua Mogador), en tierras de la tribu amazigh Haha y sus bosques de argán. Bajo un clima templado todo el año (20–25 °C), camina junto a dromedarios de carga por playas desiertas, aldeas ihihanes y acantilados esculpidos hasta las murallas de Essaouira.",
-      zh: "徒步探索摩洛哥历史名城索维拉（古摩加多尔）以南的原生态大西洋海岸，深入哈哈（Haha）阿马齐格部落领地与珍稀阿甘树林。这里全年气候宜人（20–25°C），骆驼驼队全程运载营地装备，带您穿行无人金色海滩、海滨村落与风蚀海崖，最终抵达索维拉古城墙。",
-    },
-    highlights: {
-      en: [
-        "Year-round mild Atlantic climate (20–25°C) — ideal even when inland Morocco is hot or the High Atlas is snowy",
-        "Trek across the Tagant argan-tree plateau where coastal winds shape the rare trees toward the ocean",
-        "Swim at secluded Tigart-n-Boufous cove and rinse beneath a natural freshwater waterfall beside a dune beach bivouac",
-        "Walk dramatic balcony cliff trails and deserted golden beaches escorted by our local guide, cook, and pack camels",
-        "Pass Sidi Ahmed Sayh, Sidi Kaouki, and camp near the Cap Sim lighthouse before walking through eucalyptus & mimosa groves into Essaouira",
-        "Includes 2 nights in a comfortable Marrakech riad, 1 night in Essaouira medina, and 4 nights in scenic coastal bivouacs",
-      ],
-      fr: [
-        "Climat océanique doux toute l'année (20 à 25 °C) — idéal quand l'intérieur est brûlant ou la montagne enneigée",
-        "Traversée du plateau de Tagant et sa forêt d'arganiers penchés par les vents dominants de l'Atlantique",
-        "Baignade sur la crique isolée de Tigart-n-Boufous et bivouac splendide avec dunes et cascade d'eau douce",
-        "Sentiers en balcon sur des falaises sculptées et plages désertes, accompagnés par notre guide, cuisinier et dromadaires de bât",
-        "Étapes par Sidi Ahmed Sayh, Sidi Kaouki et bivouac au pied du phare de Cap Sim avant les forêts d'eucalyptus et mimosas vers Essaouira",
-        "Inclut 2 nuits en riad/hôtel confortable à Marrakech, 1 nuit à Essaouira et 4 nuits en bivouacs côtiers",
-      ],
-      de: [
-        "Ganzjährig mildes Atlantikklima (20–25 °C) – perfekt bei Sommerhitze im Inland oder Winterkälte im Gebirge",
-        "Wanderung über das Tagant-Plateau durch windgebeugte Arganwälder im Land der Haha-Berber",
-        "Baden an der einsamen Bucht von Tigart-n-Boufous und Biwak mit Süßwasserfall und Dünen direkt am Strand",
-        "Spektakuläre Klippenpfade und einsame Strände mit lokalem Guide, Expeditionskoch und Packkamelen",
-        "Über Sidi Ahmed Sayh, Sidi Kaouki und Biwak am Leuchtturm von Cap Sim durch Eukalyptus- und Mimosenwälder nach Essaouira",
-        "Inklusive 2 Nächten in einem komfortablen Riad/Hotel in Marrakesch, 1 Nacht in Essaouira und 4 Küstenbiwaks",
-      ],
-      es: [
-        "Clima atlántico suave todo el año (20–25 °C), ideal cuando hace calor en el interior o frío en el Atlas",
-        "Ascenso a la meseta de Tagant entre bosques de argán moldeados por los vientos dominantes del océano",
-        "Baño en la playa solitaria de Tigart-n-Boufous y vivac espectacular con dunas y cascada de agua dulce",
-        "Caminos en balcón sobre acantilados esculpidos y playas desiertas con guía local, cocinero y dromedarios de carga",
-        "Etapas por Sidi Ahmed Sayh, Sidi Kaouki y campamento junto al faro de Cap Sim antes de entrar a Essaouira entre eucaliptos y mimosas",
-        "Incluye 2 noches en riad/hotel confortable en Marrakech, 1 noche en Essaouira y 4 noches en vivacs costeros",
-      ],
-      zh: [
-        "大西洋沿岸全年 20–25°C 温和气候，无论盛夏避暑或冬季暖行皆宜",
-        "穿越塔甘特（Tagant）高原珍稀阿甘树林，感受海风雕琢的自然奇观",
-        "在静谧无人的蒂加尔特海滩（Tigart-n-Boufous）畅游，并在拥有天然淡水瀑布的海滨沙丘营地露营",
-        "由当地专业向导、营地厨师及骆驼驼队全程护航，徒步风蚀悬崖栈道与开阔金色海滩",
-        "途经西迪艾哈迈德萨伊海滩、西迪卡乌基与西姆角灯塔营地，穿过桉树与含羞草林步入索维拉古城",
-        "包含马拉喀什 2 晚舒适庭院/酒店、索维拉 1 晚特色住宿及 4 晚大西洋海滨营地体验",
-      ],
-    },
-    itinerary: {
-      en: [
-        {
-          step: "Day 1",
-          title: "Arrival in Marrakech",
-          detail:
-            "Arrival in Marrakech and welcome transfer to a traditional riad in the heart of the city. Evening at leisure to settle in before the Atlantic coast trek.",
-        },
-        {
-          step: "Day 2",
-          title: "Transfer to the Atlantic Coast & Tafdna Fishing Village",
-          detail:
-            "Private road transfer westward toward Morocco's Atlantic shore and the coastal territory of the Haha Amazigh tribe. Arrive beside the quiet fishing village of Tafdna, where our first coastal camp is pitched.",
-        },
-        {
-          step: "Day 3",
-          title: "Tagant Argan Plateau, Tigart-n-Boufous & Sidi Ahmed Sayh",
-          detail:
-            "Our coastal trek begins with our pack camels. Just past Tafdna we climb onto the Tagant plateau through a forest of rare argan trees leaning with the prevailing ocean wind. Descend rapidly to the tiny secluded beach of Tigart-n-Boufous for a quiet swim all to ourselves, then follow a cliffside corniche trail to the broad beach of Sidi Ahmed Sayh, where the local saint's shrine watches over our bivouac.",
-        },
-        {
-          step: "Day 4",
-          title: "Balcony Cliff Trails & Freshwater Waterfall Bivouac",
-          detail:
-            "Leave the beach behind and walk an exhilarating balcony trail high above Atlantic cliffs dramatically sculpted by wind and ocean currents. Reach one of the most memorable bivouacs of the journey — pitched right beside the sand with small dunes nearby and a natural freshwater waterfall to rinse off after an ocean swim.",
-        },
-        {
-          step: "Day 5",
-          title: "Beach-to-Beach Trek via Sidi Kaouki to Cap Sim Lighthouse",
-          detail:
-            "Continue trekking north from one sweeping deserted beach to the next — where cows and goats sometimes rest along the shore. Pass Sidi Kaouki, a lively water-sports spot watched over by another beloved saint of the Haha region, before approaching Cap Sim to pitch camp near the lighthouse.",
-        },
-        {
-          step: "Day 6",
-          title: "Eucalyptus & Mimosa Forests into Historic Essaouira",
-          detail:
-            "A fresher ocean breeze greets us as we approach Essaouira (ancient Mogador). Walk through fragrant eucalyptus and mimosa forests, cross the wide sweeping beach, and enter Essaouira in the early afternoon. Check into a comfortable hotel or family riad and explore the historic ramparts, fishing port, and UNESCO medina.",
-        },
-        {
-          step: "Day 7",
-          title: "Return to Marrakech & Free Afternoon",
-          detail:
-            "Enjoy a relaxed morning by the sea before our private return transfer back to Marrakech around midday. Free afternoon to explore the historic Red City's souks, gardens, and squares; overnight in a comfortable riad or hotel.",
-        },
-        {
-          step: "Day 8",
-          title: "Departure from Marrakech",
-          detail:
-            "End of your Atlantic coast and ramparts journey with onward departure transfer from Marrakech.",
-        },
-      ],
-      fr: [
-        {
-          step: "Jour 1",
-          title: "Arrivée à Marrakech",
-          detail:
-            "Arrivée à Marrakech et installation dans un riad confortable de la ville. Soirée libre pour prendre vos marques avant la randonnée côtière.",
-        },
-        {
-          step: "Jour 2",
-          title: "Transfert vers la Côte Atlantique & Village de Tafdna",
-          detail:
-            "Transfert en véhicule vers la côte atlantique et le pays de la tribu Haha. Installation de notre premier campement côtier tout près du village de pêcheurs de Tafdna.",
-        },
-        {
-          step: "Jour 3",
-          title: "Plateau de Tagant, Tigart-n-Boufous & Sidi Ahmed Sayh",
-          detail:
-            "Début de la marche avec nos dromadaires de bât. Juste après le village, nous montons sur le plateau de Tagant (forêt d'arganiers) où les arbres se penchent pour montrer la direction du vent dominant. Descente rapide vers la petite plage isolée de Tigart-n-Boufous pour une baignade en toute tranquillité, puis sentier en corniche jusqu'à la grande plage de Sidi Ahmed Sayh, où ce saint de la région veille sur notre bivouac.",
-        },
-        {
-          step: "Jour 4",
-          title: "Sentier en Balcon & Bivouac à la Cascade d'Eau Douce",
-          detail:
-            "Nous quittons la plage pour un superbe chemin en balcon surplombant des falaises sculptées par les vents et les courants marins. Arrivée sur un site de bivouac splendide : la plage toute proche, de petites dunes à proximité et une cascade d'eau douce naturelle pour la douche après la baignade.",
-        },
-        {
-          step: "Jour 5",
-          title: "De Plage en Plage par Sidi Kaouki jusqu'au Cap Sim",
-          detail:
-            "De plage déserte en plage déserte — où se reposent parfois vaches et chèvres — la marche se poursuit vers le nord. Passage par Sidi Kaouki, station de sports nautiques protégée par un autre saint de la région de Haha, avant de s'approcher du Cap Sim pour installer le bivouac au pied du phare.",
-        },
-        {
-          step: "Jour 6",
-          title: "Forêts d'Eucalyptus & Mimosas jusqu'à Essaouira",
-          detail:
-            "Le vent devient plus frais à l'approche d'Essaouira (l'ancienne Mogador). Après avoir traversé les forêts d'eucalyptus et de mimosas puis la grande plage, arrivée à Essaouira en début d'après-midi. Nuit en hôtel ou maison familiale confortable et visite libre des remparts et de la médina.",
-        },
-        {
-          step: "Jour 7",
-          title: "Retour à Marrakech & Après-Midi Libre",
-          detail:
-            "Transfert retour vers Marrakech en milieu de journée. Après-midi libre pour découvrir les souks, monuments et ruelles de cette ville historique ; nuit en riad ou hôtel confortable.",
-        },
-        {
-          step: "Jour 8",
-          title: "Fin du Voyage & Retour",
-          detail:
-            "Fin de votre randonnée entre rivages atlantiques et remparts d'Essaouira, et transfert pour votre vol retour.",
-        },
-      ],
-      de: [
-        {
-          step: "Tag 1",
-          title: "Ankunft in Marrakesch",
-          detail:
-            "Ankunft in Marrakesch und Übernachtung in einem komfortablen Riad mitten in der Stadt.",
-        },
-        {
-          step: "Tag 2",
-          title: "Transfer an die Atlantikküste & Fischerdorf Tafdna",
-          detail:
-            "Fahrt an die marokkanische Atlantikküste ins Gebiet des Haha-Stammes. Unser erstes Küstencamp wird neben dem beschaulichen Fischerdorf Tafdna errichtet.",
-        },
-        {
-          step: "Tag 3",
-          title: "Tagant-Arganplateau, Tigart-n-Boufous & Sidi Ahmed Sayh",
-          detail:
-            "Start der Küstenwanderung begleitet von Packkamelen. Hinter Tafdna steigen wir zum Tagant-Plateau durch einen Arganwald auf, dessen Bäume sich im vorherrschenden Meereswind neigen. Rascher Abstieg zur einsamen Bucht Tigart-n-Boufous für ein ungestörtes Bad, danach auf einem Klippenpfad zum weiten Strand von Sidi Ahmed Sayh für das Biwak.",
-        },
-        {
-          step: "Tag 4",
-          title: "Panoramapfad über Klippen & Biwak am Süßwasserfall",
-          detail:
-            "Wir verlassen den Strand für einen beeindruckenden Höhenpfad über wind- und wellengeformten Atlantikklippen. Traumhafter Biwakplatz direkt neben Strand und kleinen Dünen – mit einem natürlichen Süßwasserfall als Dusche nach dem Schwimmen.",
-        },
-        {
-          step: "Tag 5",
-          title: "Von Strand zu Strand über Sidi Kaouki nach Cap Sim",
-          detail:
-            "Weiter nordwärts von Strand zu Strand vorbei an Sidi Kaouki, einem beliebten Wassersportort und Heiligtum der Haha-Region. Zum Übernachten nähern wir uns Cap Sim und schlagen das Biwak am Fuß des Leuchtturms auf.",
-        },
-        {
-          step: "Tag 6",
-          title: "Eukalyptus- & Mimosenwälder bis nach Essaouira",
-          detail:
-            "Frischere Meeresbrise auf dem Weg nach Essaouira (altes Mogador). Durch duftende Eukalyptus- und Mimosenwälder und über den weiten Strand erreichen wir Essaouira am frühen Nachmittag. Übernachtung im komfortablen Hotel oder Familien-Riad und Stadtbesichtigung.",
-        },
-        {
-          step: "Tag 7",
-          title: "Rückkehr nach Marrakesch & Freier Nachmittag",
-          detail:
-            "Rücktransfer nach Marrakesch gegen Mittag. Freier Nachmittag zur Erkundung der historischen Königsstadt und Übernachtung im komfortablen Riad oder Hotel.",
-        },
-        {
-          step: "Tag 8",
-          title: "Ende der Reise & Abreise",
-          detail:
-            "Abschied von Marokko und Abreisetransfer ab Marrakesch.",
-        },
-      ],
-      es: [
-        {
-          step: "Día 1",
-          title: "Llegada a Marrakech",
-          detail:
-            "Llegada a Marrakech y noche en un riad tradicional en la ciudad antes de iniciar la ruta atlántica.",
-        },
-        {
-          step: "Día 2",
-          title: "Traslado a la Costa Atlántica y Aldea de Tafdna",
-          detail:
-            "Traslado por carretera hacia la costa atlántica y las tierras de la tribu Haha. Primer campamento costero junto al pueblo pesquero de Tafdna.",
-        },
-        {
-          step: "Día 3",
-          title: "Meseta de Tagant, Tigart-n-Boufous y Sidi Ahmed Sayh",
-          detail:
-            "Comienza la caminata con dromedarios de carga. Ascendemos a la meseta de Tagant entre bosques de argán inclinados por el viento dominante del océano. Descenso rápido a la pequeña playa desierta de Tigart-n-Boufous para un baño tranquilo, y luego sendero en cornisa hasta la gran playa de Sidi Ahmed Sayh, donde acampamos.",
-        },
-        {
-          step: "Día 4",
-          title: "Camino en Balcón y Vivac junto a la Cascada de Agua Dulce",
-          detail:
-            "Dejamos la playa por un espectacular sendero en balcón sobre acantilados esculpidos por el viento y las corrientes marinas. Llegada a un vivac inolvidable junto a la playa y pequeñas dunas, con una cascada de agua dulce natural para ducharse tras el baño.",
-        },
-        {
-          step: "Día 5",
-          title: "De Playa en Playa por Sidi Kaouki hasta el Faro de Cap Sim",
-          detail:
-            "Avanzamos hacia el norte de playa en playa hasta Sidi Kaouki, estación de deportes náuticos custodiada por otro santo venerado de la región Haha. Aproximación a Cap Sim para instalar el vivac al pie del faro.",
-        },
-        {
-          step: "Día 6",
-          title: "Bosques de Eucaliptos y Mimosas hacia Essaouira",
-          detail:
-            "La brisa marina refresca al acercarnos a Essaouira. Tras cruzar bosques de eucaliptos y mimosas y la gran playa, llegamos a Essaouira a primera hora de la tarde. Noche en hotel o casa familiar confortable y visita a las murallas y la medina.",
-        },
-        {
-          step: "Día 7",
-          title: "Regreso a Marrakech y Tarde Libre",
-          detail:
-            "Traslado de regreso a Marrakech hacia el mediodía. Tarde libre para disfrutar de esta ciudad histórica; noche en riad u hotel confortable.",
-        },
-        {
-          step: "Día 8",
-          title: "Fin del Viaje y Regreso",
-          detail:
-            "Fin del recorrido por las costas y murallas de Essaouira y traslado de salida en Marrakech.",
-        },
-      ],
-      zh: [
-        {
-          step: "第 1 天",
-          title: "抵达马拉喀什",
-          detail:
-            "抵达马拉喀什，入住市区舒适传统庭院旅馆（Riad），休整适应，为大西洋海岸徒步做好准备。",
-        },
-        {
-          step: "第 2 天",
-          title: "前往大西洋海岸与塔夫德纳（Tafdna）渔村",
-          detail:
-            "乘车向西前往大西洋沿岸及哈哈（Haha）阿马齐格部落区域，在宁静的塔夫德纳渔村旁搭建首晚海滨营地。",
-        },
-        {
-          step: "第 3 天",
-          title: "塔甘特阿甘树高原、蒂加尔特海滩与西迪艾哈迈德萨伊",
-          detail:
-            "与骆驼驼队正式启程徒步。离开渔村后登上塔甘特高原，穿过被大西洋海风吹拂而倾斜生长的珍稀阿甘树林；随后下至静谧无人的蒂加尔特（Tigart-n-Boufous）小海湾独享海泳，再沿悬崖栈道抵达开阔的西迪艾哈迈德萨伊海滩（Sidi Ahmed Sayh）安营扎寨。",
-        },
-        {
-          step: "第 4 天",
-          title: "风蚀海崖观景栈道与天然淡水瀑布营地",
-          detail:
-            "离开沙滩，沿凌空观景步道行进在风浪雕琢的壮观海崖之上。傍晚抵达全程最迷人的海滨营地：紧邻沙滩与小型沙丘，更有天然淡水瀑布可供海泳后冲淋休憩。",
-        },
-        {
-          step: "第 5 天",
-          title: "海滩连穿：经西迪卡乌基至西姆角（Cap Sim）灯塔",
-          detail:
-            "继续一路向北串连一片片无人金色沙滩（偶见牛羊悠闲卧于海畔），途经水上运动胜地西迪卡乌基（Sidi Kaouki），傍晚抵达西姆角，在灯塔脚下扎营过夜。",
-        },
-        {
-          step: "第 6 天",
-          title: "穿越桉树与含羞草林抵达索维拉古城",
-          detail:
-            "海风渐趋凉爽清爽，穿过芬芳的桉树林与含羞草林，踏过绵长的海滨沙滩，于午后初抵历史名城索维拉（古摩加多尔）。入住舒适酒店或家族庭院，漫游海防城墙、渔港与麦地那老城。",
-        },
-        {
-          step: "第 7 天",
-          title: "返回马拉喀什与自由探索",
-          detail:
-            "上午乘车返回马拉喀什，午间抵达。下午自由探索这座历史悠久的红城集市与古迹，夜宿舒适庭院或酒店。",
-        },
-        {
-          step: "第 8 天",
-          title: "行程圆满结束与返程",
-          detail:
-            "索维拉大西洋海岸与古城墙徒步之旅圆满结束，安排马拉喀什送机返程。",
-        },
-      ],
-    },
-    included: {
-      en: [
-        "Certified local English/French-speaking mountain & coastal guide",
-        "Dedicated expedition cook preparing fresh meals along the trail",
-        "Round-trip private vehicle transfers between Marrakech and the Essaouira Atlantic coast",
-        "Pack camels and camel drivers transporting luggage & camp gear along the coast",
-        "Full-board meals during the coastal trek (breakfasts, lunches, and dinners)",
-        "4 nights in scenic coastal bivouac camps (tents & camp mattresses provided)",
-        "Comfortable hotel or riad stays: 2 nights in Marrakech & 1 night in Essaouira",
-      ],
-      fr: [
-        "Services d'un guide local diplômé accompagnant tout le séjour",
-        "Un cuisinier dédié préparant des repas frais durant toute la randonnée",
-        "Transport en véhicule aller et retour entre Marrakech et la côte d'Essaouira",
-        "Dromadaires de bât et chameliers pour le portage des bagages et du camp sur la côte",
-        "Pension complète pendant toute la randonnée côtière",
-        "4 nuits en bivouacs côtiers (tentes et matelas fournis)",
-        "Hébergement en hôtel ou riad confortable : 2 nuits à Marrakech et 1 nuit à Essaouira",
-      ],
-      de: [
-        "Zertifizierter lokaler Wanderführer für die gesamte Tour",
-        "Eigener Expeditionskoch für frische Verpflegung unterwegs",
-        "Hin- und Rücktransfer im Fahrzeug zwischen Marrakesch und der Küste von Essaouira",
-        "Packkamele und Kamelführer für Gepäck- und Camp-Transport entlang der Küste",
-        "Vollpension während der gesamten Küstenwanderung",
-        "4 Nächte in traumhaften Küstenbiwaks (Zelte & Schlafmatten inklusive)",
-        "Komfortable Hotel- oder Riad-Unterkunft: 2 Nächte in Marrakesch & 1 Nacht in Essaouira",
-      ],
-      es: [
-        "Servicios de guía local certificado durante todo el recorrido",
-        "Cocinero de expedición preparando comidas frescas cada día de trekking",
-        "Traslados en vehículo ida y vuelta entre Marrakech y la costa de Essaouira",
-        "Dromedarios de carga y camelleros para el transporte de equipaje y campamento",
-        "Pensión completa durante toda la travesía costera",
-        "4 noches en vivacs costeros (tiendas y colchonetas incluidas)",
-        "Alojamiento en hotel o riad confortable: 2 noches en Marrakech y 1 noche en Essaouira",
-      ],
-      zh: [
-        "全程资深当地专业向导陪同讲解",
-        "专属随队营地厨师每日烹制新鲜餐食",
-        "马拉喀什往返索维拉大西洋海岸专车接送",
-        "海岸徒步全程骆驼驼队及牵驼人负责行李与营地装备运输",
-        "海岸徒步期间全程三餐（全膳食）",
-        "4 晚大西洋海滨精选营地露营（含帐篷与防潮睡垫）",
-        "舒适酒店或传统庭院住宿：马拉喀什 2 晚 + 索维拉 1 晚",
-      ],
-    },
-    excluded: {
-      en: [
-        "Meals in the cities of Marrakech and Essaouira",
-        "Bottled drinks and personal beverages",
-        "Tips for the local guide, cook, and camel team",
-        "International flights and personal travel/medical insurance",
-      ],
-      fr: [
-        "Repas en ville à Marrakech et à Essaouira",
-        "Boissons et dépenses personnelles",
-        "Pourboires pour l'équipe locale (guide, cuisinier, chameliers)",
-        "Vols internationaux et assurance voyage / rapatriement",
-      ],
-      de: [
-        "Mahlzeiten in den Städten Marrakesch und Essaouira",
-        "Getränke und persönliche Ausgaben",
-        "Trinkgelder für das lokale Team (Guide, Koch, Kamelführer)",
-        "Internationale Flüge sowie persönliche Reise- und Krankenversicherung",
-      ],
-      es: [
-        "Comidas en las ciudades de Marrakech y Essaouira",
-        "Bebidas y gastos personales",
-        "Propinas para el equipo local (guía, cocinero y camelleros)",
-        "Vuelos internacionales y seguro personal de viaje / médico",
-      ],
-      zh: [
-        "马拉喀什与索维拉市区内的个人餐食",
-        "瓶装饮料及个人消费",
-        "当地向导、厨师及驼队小费",
-        "国际往返机票及个人旅行/医疗保险",
-      ],
-    },
-    gearChecklist: {
-      en: [
-        "Broken-in lightweight hiking boots or sturdy trail shoes + sandals for beach walks",
-        "Daypack (20–30L) for water, camera, swimwear, and daily layers",
-        "Windproof shell or light fleece for the refreshing Atlantic breeze",
-        "Swimwear & quick-dry towel for secluded coves and the freshwater waterfall",
-        "Wide-brimmed sun hat, UV sunglasses, and high-SPF sunscreen",
-        "3-season sleeping bag for comfortable coastal bivouac nights",
-        "Headlamp with spare batteries & reusable water bottle (2L)",
-      ],
-      fr: [
-        "Chaussures de randonnée légères + sandales pour la plage et le bivouac",
-        "Sac à dos de jour (20–30 L) pour eau, maillot et coupe-vent",
-        "Coupe-vent léger et polaire pour la brise atlantique et les soirées",
-        "Maillot de bain et serviette microfibre pour les criques et la cascade d'eau douce",
-        "Chapeau de soleil, lunettes UV et crème solaire haute protection",
-        "Sac de couchage 3 saisons pour les nuits en bivouac côtier",
-        "Lampe frontale avec piles de rechange et gourde réutilisable (2 L)",
-      ],
-      de: [
-        "Eingelaufene leichte Wanderschuhe + Sandalen für Strand und Camp",
-        "Tagesrucksack (20–30 L) für Wasser, Badesachen und Windjacke",
-        "Winddichte Jacke oder leichtes Fleece für die frische Atlantikbrise",
-        "Badebekleidung & schnell trocknendes Handtuch für Buchten und Süßwasserfall",
-        "Sonnenhut, UV-Sonnenbrille und Sonnencreme mit hohem Lichtschutzfaktor",
-        "3-Jahreszeiten-Schlafsack für angenehme Küstenbiwak-Nächte",
-        "Stirnlampe mit Ersatzbatterien & wiederverwendbare Trinkflasche (2 L)",
-      ],
-      es: [
-        "Botas ligeras de senderismo o zapatillas de trail + sandalias para la playa",
-        "Mochila de día (20–30 L) para agua, bañador y cortavientos",
-        "Chaqueta cortavientos o forro ligero para la brisa atlántica",
-        "Bañador y toalla de secado rápido para las calas y la cascada de agua dulce",
-        "Sombrero de sol, gafas UV y protector solar de alta protección",
-        "Saco de dormir 3 estaciones para las noches de vivac en la costa",
-        "Linterna frontal con pilas de repuesto y cantimplora reutilizable (2 L)",
-      ],
-      zh: [
-        "轻便防滑徒步鞋 + 沙滩及营地凉鞋",
-        "20–30 升日用背包（装饮水、泳衣与防风外套）",
-        "轻薄防风外套或抓绒衫（应对大西洋海风与早晚温差）",
-        "泳衣与速干毛巾（用于静谧海湾游泳及淡水瀑布冲淋）",
-        "宽檐遮阳帽、防紫外线墨镜与高倍防晒霜",
-        "三季睡袋（适应海滨营地夜间气温）",
-        "头灯（含备用电池）与 2 升环保水壶",
-      ],
-    },
-    goodToKnow: {
-      en: [
-        "Base rate starts at €590 per person (based on 2 travelers, excluding city meals in Marrakech/Essaouira, drinks, and tips) and scales down transparently for small groups of 4–8+.",
-        "Thanks to Essaouira's stable 20–25°C oceanic climate, this coastal trek runs smoothly year-round — an ideal escape in winter, spring, summer, or autumn.",
-        "Pack camels carry all heavy luggage and camp equipment so you hike light with just your daypack.",
-      ],
-      fr: [
-        "Le tarif de base démarre à 590 € par personne (base 2 voyageurs, hors repas en ville à Marrakech/Essaouira, boissons et pourboires) et décroît selon la taille de votre groupe.",
-        "Grâce au climat océanique presque invariable d'Essaouira (20 à 25 °C), cette randonnée est agréable toute l'année, été comme hiver.",
-        "Les dromadaires transportent les bagages et le matériel de bivouac : vous marchez léger avec un simple sac à la journée.",
-      ],
-      de: [
-        "Der Richtpreis beginnt bei 590 € pro Person (bei 2 Reisenden, ohne Stadtmahlzeiten in Marrakesch/Essaouira, Getränke und Trinkgelder) und sinkt transparent bei größeren Gruppen.",
-        "Dank des stabilen Küstenklimas von Essaouira (20–25 °C) ist dieses Trekking das ganze Jahr über ideal durchführbar.",
-        "Packkamele tragen das Hauptgepäck und die Camp-Ausrüstung, sodass Sie tagsüber entspannt mit leichtem Tagesrucksack wandern.",
-      ],
-      es: [
-        "La tarifa base parte desde 590 € por persona (base 2 viajeros, sin comidas en ciudad en Marrakech/Essaouira, bebidas ni propinas) y baja de forma transparente para grupos pequeños.",
-        "Gracias al clima oceánico estable de Essaouira (20–25 °C), esta travesía costera es perfecta en cualquier estación del año.",
-        "Los dromedarios cargan con el equipaje principal y el campamento para que camines ligero con solo tu mochila de día.",
-      ],
-      zh: [
-        "基准价为每人 590 欧元起（按 2 人同行核算，不含马拉喀什与索维拉市区餐食、饮品及小费），多人小团可享透明阶梯优惠。",
-        "得益于索维拉全年 20–25°C 的宜人海洋气候，本路线四季皆宜，冬季暖和、盛夏清爽。",
-        "徒步全程由骆驼运载大件行李与营地装备，您只需轻装背负日用小包即可轻松前行。",
-      ],
-    },
-  },
-  {
     id: "ex-13",
     slug: "draa-valley-5-day-sahara-trek",
     category: "desert-adventures",
@@ -4427,28 +3917,726 @@ const rawExcursions: RawExcursion[] = [
       ],
     },
   },
+  {
+    id: "ex-16",
+    slug: "mgoun-rose-valley-5-day-trek",
+    category: "atlas-hiking",
+    priceEur: 490,
+    image: "/images/excursions/mgoun-rose-valley-5-day-trek.jpg",
+    galleryImages: [
+      "/images/gallery/ait-bougmez-happy-valley-overlook.jpg",
+      "/images/gallery/ait-bougmez-valley-floor-trekkers.jpg",
+      "/images/gallery/high-atlas-loaded-white-pack-mule.jpg",
+      "/images/gallery/mgoun-achaabou-river-gorge-slot.jpg",
+      "/images/gallery/mgoun-boutaghrar-red-cliffs-valley.jpg",
+    ],
+    featured: true,
+    title: {
+      en: "5-Day M'Goun & Rose Valley Trek",
+      fr: "Trek 5 Jours : M'Goun, Gorges & Vallée des Roses",
+      de: "5-Tage M'Goun-Schluchten & Rosental Trekking",
+      es: "Trek de 5 Días por el M'Goun y Valle de las Rosas",
+      zh: "5 天姆贡大峡谷与玫瑰谷穿越徒步",
+    },
+    duration: {
+      en: "5 Days / 4 Nights",
+      fr: "5 Jours / 4 Nuits",
+      de: "5 Tage / 4 Nächte",
+      es: "5 Días / 4 Noches",
+      zh: "5 天 / 4 晚",
+    },
+    location: {
+      en: "Marrakech · Ouzoud · Aït Bougmez · M'Goun Gorges · Rose Valley · Aït Benhaddou",
+      fr: "Marrakech · Ouzoud · Aït Bougmez · Gorges du M'Goun · Vallée des Roses · Aït Benhaddou",
+      de: "Marrakesch · Ouzoud · Aït Bougmez · M'Goun-Schluchten · Rosental · Aït Benhaddou",
+      es: "Marrakech · Ouzoud · Aït Bougmez · Gargantas del M'Goun · Valle de las Rosas · Aït Benhaddou",
+      zh: "马拉喀什 · 乌祖德瀑布 · 艾特布格梅兹 · 姆贡大峡谷 · 玫瑰谷 · 艾本哈杜",
+    },
+    groupType: {
+      en: "Private or Small Group",
+      fr: "Privé ou Petit Groupe",
+      de: "Privat oder Kleingruppe",
+      es: "Privado o Grupo Reducido",
+      zh: "私人或精品小团",
+    },
+    difficulty: {
+      en: "Moderate",
+      fr: "Modéré",
+      de: "Mittel",
+      es: "Moderado",
+      zh: "中等",
+    },
+    overnightStyle: {
+      en: "Mountain Bivouac Camps & Agerzga Family Guesthouse",
+      fr: "Bivouacs en Montagne & Maison Familiale à Agerzga",
+      de: "Bergbiwaks & Familiäres Gästehaus in Agerzga",
+      es: "Campamentos de Montaña y Casa Familiar en Agerzga",
+      zh: "高山露营营地与阿格泽加当地家族民宿",
+    },
+    summary: {
+      en: "A compact five-day High Atlas traverse from Marrakech through Ouzoud Waterfalls and the Aït Bougmez Happy Valley into the heart of the M'Goun Gorges. Wade clear canyon waters from Imi n'Irkt to Ifasfas Springs, share a homemade dinner with an Amazigh family in Agerzga village, and return via the Rose Valley, Ouarzazate, and UNESCO Aït Benhaddou.",
+      fr: "Une traversée condensée de cinq jours dans le Haut Atlas depuis Marrakech via les cascades d'Ouzoud et la vallée des Aït Bougmez jusqu'aux impressionnantes gorges du M'Goun. Marchez dans les eaux claires d'Imi n'Irkt aux sources d'Ifasfas, partagez une soirée en famille à Agerzga et rentrez par la vallée des Roses et Aït Benhaddou.",
+      de: "Eine kompakte 5-tägige Hoher-Atlas-Durchquerung ab Marrakesch über die Ouzoud-Wasserfälle und das Aït-Bougmez-Tal direkt durch die spektakulären M'Goun-Schluchten. Folgen Sie dem Fluss von Imi n'Irkt zu den Ifasfas-Quellen, übernachten Sie bei einer Amazigh-Familie in Agerzga und kehren Sie über Rosental und Aït Benhaddou zurück.",
+      es: "Una travesía de cinco días por el corazón del Alto Atlas desde Marrakech por las cascadas de Ouzoud y el valle de Aït Bougmez hasta las gargantas del M'Goun. Camina junto al río desde Imi n'Irkt a las fuentes de Ifasfas, cena con una familia en Agerzga y regresa por el Valle de las Rosas y Aït Benhaddou.",
+      zh: "五天精华纵穿高阿特拉斯山腹地：从马拉喀什出发，经乌祖德大瀑布与艾特布格梅兹“幸福山谷”直抵壮观的姆贡大峡谷。从伊米恩伊尔克特涉水溯溪至伊法斯法斯山泉，在阿格泽加村做客当地阿马齐格家庭共进家常晚餐，返程串联玫瑰谷、瓦尔扎扎特与世界遗产艾本哈杜古村。",
+    },
+    highlights: {
+      en: [
+        "Stop at Ouzoud Waterfalls and cross the lush Aït Bougmez 'Happy Valley' & Tizi n'Aït Imi Pass (~2,900m)",
+        "Trek past walnut groves, apple orchards, traditional irrigation channels, and mud-brick villages of the M'Goun Valley",
+        "Wade through the towering limestone corridor and clear mountain waters of the M'Goun Gorges to Ifasfas Springs",
+        "Spend an authentic evening and homemade traditional dinner with a welcoming Amazigh family in Agerzga village",
+        "Return through the scenic Rose Valley, Ouarzazate, and the UNESCO World Heritage Ksar of Aït Benhaddou",
+      ],
+      fr: [
+        "Halte aux cascades d'Ouzoud, vallée heureuse d'Aït Bougmez et passage par le col de Tizi n'Aït Imi (~2 900 m)",
+        "Marche entre noyers, vergers de pommiers, canaux d'irrigation traditionnels et villages en pisé de la vallée du M'Goun",
+        "Traversée spectaculaire des gorges du M'Goun les pieds dans l'eau claire jusqu'aux sources d'Ifasfas",
+        "Soirée authentique et dîner traditionnel fait maison chez une famille amazighe au village d'Agerzga",
+        "Retour panoramique par la vallée des Roses, Ouarzazate et le ksar UNESCO d'Aït Benhaddou",
+      ],
+      de: [
+        "Stopp an den Ouzoud-Wasserfällen, grünes Aït-Bougmez-Tal und Panoramablick am Tizi-n'Aït-Imi-Pass (~2.900 m)",
+        "Wanderung durch Walnusshaine, Apfelgärten, traditionelle Bewässerungskanäle und Lehmdörfer des M'Goun-Tals",
+        "Flusswanderung durch die beeindruckende Felsschlucht des M'Goun bis zu den Quellen von Ifasfas",
+        "Authentischer Abend mit hausgemachtem Abendessen bei einer Amazigh-Familie im Dorf Agerzga",
+        "Rückfahrt durch das Rosental, Ouarzazate und zum UNESCO-Welterbe Ksar Aït Benhaddou",
+      ],
+      es: [
+        "Parada en las cascadas de Ouzoud, el valle de Aït Bougmez y el paso de Tizi n'Aït Imi (~2.900 m)",
+        "Senderismo entre nogales, manzanos, acequias tradicionales y aldeas de adobe del valle del M'Goun",
+        "Paso por las imponentes gargantas del M'Goun cruzando aguas cristalinas hasta las fuentes de Ifasfas",
+        "Velada auténtica con cena casera tradicional junto a una familia local en la aldea de Agerzga",
+        "Regreso escénico por el Valle de las Rosas, Ouarzazate y el Ksar UNESCO de Aït Benhaddou",
+      ],
+      zh: [
+        "打卡乌祖德大瀑布，途经艾特布格梅兹“幸福山谷”并远眺 2,900 米艾特伊米山口与姆贡群峰",
+        "漫步姆贡河谷核桃树林、苹果园、古老灌溉水渠与传统阿马齐格山村",
+        "涉水穿行岩壁高耸、溪水清澈的姆贡大峡谷天然走廊，夜宿伊法斯法斯山泉营地",
+        "入住阿格泽加村当地家族民宿，品尝原汁原味的家庭手制传统晚餐",
+        "返程尽览玫瑰谷、瓦尔扎扎特及联合国世界遗产艾本哈杜筑垒古村",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          step: "Day 1",
+          title: "Marrakech – Ouzoud Waterfalls – Aït Bougmez – Aflafal Springs",
+          detail:
+            "Depart Marrakech into the High Atlas with a scenic stop at the Ouzoud Waterfalls. Continue through the lush Aït Bougmez 'Happy Valley' and over Tizi n'Aït Imi Pass (~2,900m) with grand views across the M'Goun Massif. Arrive at Aflafal Springs, meet your trekking crew and muleteers, and settle into your first mountain camp.",
+        },
+        {
+          step: "Day 2",
+          title: "Aflafal Springs – M'Goun Valley – Imi n'Irkt",
+          detail:
+            "Begin trekking along traditional trails through the M'Goun Valley, passing mud-brick Amazigh villages, walnut groves, apple orchards, and hand-built irrigation channels. Pause for a freshly cooked trail lunch before arriving at Imi n'Irkt, gateway to the M'Goun Gorges.",
+        },
+        {
+          step: "Day 3",
+          title: "Imi n'Irkt – M'Goun Gorges – Ifasfas Springs",
+          detail:
+            "Enter the soaring rock corridor of the M'Goun Gorges, following the river directly through cool, crystal-clear mountain waters with plenty of time for photos and canyon discovery. Emerge at peaceful Ifasfas Springs for an unforgettable mountain bivouac beneath the stars.",
+        },
+        {
+          step: "Day 4",
+          title: "Ifasfas Springs – Agerzga Village (Family Homestay)",
+          detail:
+            "Watch the narrow canyon open gradually into lush green valleys, terraced fields, and small mountain hamlets as you walk toward Agerzga. Spend a warm evening with a local Amazigh family, enjoying a traditional homemade dinner and authentic glimpse into High Atlas village life.",
+        },
+        {
+          step: "Day 5",
+          title: "Agerzga – Rose Valley – Ouarzazate – Aït Benhaddou – Marrakech",
+          detail:
+            "After breakfast, travel south through the famous Rose Valley and onward to Ouarzazate before exploring the iconic UNESCO earthen Ksar of Aït Benhaddou. Cross back over the High Atlas to arrive in Marrakech by evening.",
+        },
+      ],
+      fr: [
+        {
+          step: "Jour 1",
+          title: "Marrakech – Cascades d'Ouzoud – Aït Bougmez – Sources d'Aflafal",
+          detail:
+            "Départ de Marrakech vers le Haut Atlas avec halte aux cascades d'Ouzoud, puis traversée de la vallée d'Aït Bougmez et du col de Tizi n'Aït Imi (~2 900 m) face au massif du M'Goun. Arrivée aux sources d'Aflafal, rencontre de votre équipe muletière et premier bivouac en montagne.",
+        },
+        {
+          step: "Jour 2",
+          title: "Sources d'Aflafal – Vallée du M'Goun – Imi n'Irkt",
+          detail:
+            "Début de la marche à travers la vallée du M'Goun, entre villages amazighs, noyers, vergers de pommiers et canaux d'irrigation traditionnels. Déjeuner préparé sur le chemin puis arrivée à Imi n'Irkt, aux portes des gorges du M'Goun.",
+        },
+        {
+          step: "Jour 3",
+          title: "Imi n'Irkt – Gorges du M'Goun – Sources d'Ifasfas",
+          detail:
+            "Journée mémorable au cœur des spectaculaires gorges du M'Goun : suivez le lit de la rivière aux eaux cristallines entre les hautes parois rocheuses jusqu'au site paisible des sources d'Ifasfas pour la nuit en bivouac.",
+        },
+        {
+          step: "Jour 4",
+          title: "Sources d'Ifasfas – Village d'Agerzga (Chez l'Habitant)",
+          detail:
+            "À la sortie du canyon, le paysage s'ouvre sur des vallées verdoyantes et des champs en terrasses jusqu'au village d'Agerzga. Soirée conviviale et dîner traditionnel fait maison en maison d'hôtes familiale amazighe.",
+        },
+        {
+          step: "Jour 5",
+          title: "Agerzga – Vallée des Roses – Ouarzazate – Aït Benhaddou – Marrakech",
+          detail:
+            "Route à travers la vallée des Roses et Ouarzazate, suivie de la visite du célèbre ksar en terre d'Aït Benhaddou (UNESCO), avant de regagner Marrakech en fin de journée.",
+        },
+      ],
+      de: [
+        {
+          step: "Tag 1",
+          title: "Marrakesch – Ouzoud-Wasserfälle – Aït Bougmez – Aflafal-Quellen",
+          detail:
+            "Fahrt ab Marrakesch mit Besuch der Ouzoud-Wasserfälle, weiter durch das grüne Aït-Bougmez-Tal und über den Tizi-n'Aït-Imi-Pass (~2.900 m) zu den Aflafal-Quellen. Treffen mit dem Trekkingteam und erstes Bergcamp.",
+        },
+        {
+          step: "Tag 2",
+          title: "Aflafal-Quellen – M'Goun-Tal – Imi n'Irkt",
+          detail:
+            "Wanderung durch das M'Goun-Tal vorbei an Lehmdörfern, Walnussbäumen, Apfelgärten und traditionellen Kanälen. Frisches Mittagessen unterwegs und Ankunft in Imi n'Irkt am Eingang der Schluchten.",
+        },
+        {
+          step: "Tag 3",
+          title: "Imi n'Irkt – M'Goun-Schluchten – Ifasfas-Quellen",
+          detail:
+            "Höhepunkt des Treks: Durchquerung der hohen Felsschlucht des M'Goun direkt im klaren Bergfluss bis zu den ruhigen Quellen von Ifasfas für eine Nacht unter dem Sternenhimmel.",
+        },
+        {
+          step: "Tag 4",
+          title: "Ifasfas-Quellen – Dorf Agerzga (Familiengästehaus)",
+          detail:
+            "Das Tal weitet sich zu grünen Terrassenfeldern auf dem Weg nach Agerzga. Verbringen Sie einen herzlichen Abend mit hausgemachtem Essen bei einer einheimischen Amazigh-Familie.",
+        },
+        {
+          step: "Tag 5",
+          title: "Agerzga – Rosental – Ouarzazate – Aït Benhaddou – Marrakesch",
+          detail:
+            "Rückreise durch das Rosental und Ouarzazate mit Besichtigung des UNESCO-Welterbes Ksar Aït Benhaddou, anschließend Rückkehr nach Marrakesch.",
+        },
+      ],
+      es: [
+        {
+          step: "Día 1",
+          title: "Marrakech – Cascadas de Ouzoud – Aït Bougmez – Fuentes de Aflafal",
+          detail:
+            "Salida desde Marrakech con parada en las cascadas de Ouzoud, cruzando el valle de Aït Bougmez y el paso Tizi n'Aït Imi (~2.900 m) hasta las fuentes de Aflafal. Encuentro con el equipo y primer campamento de montaña.",
+        },
+        {
+          step: "Día 2",
+          title: "Fuentes de Aflafal – Valle del M'Goun – Imi n'Irkt",
+          detail:
+            "Caminata por el valle del M'Goun entre aldeas amazigh, nogales, manzanos y sistemas tradicionales de riego, con almuerzo recién preparado hasta Imi n'Irkt.",
+        },
+        {
+          step: "Día 3",
+          title: "Imi n'Irkt – Gargantas del M'Goun – Fuentes de Ifasfas",
+          detail:
+            "Travesía inolvidable por el estrecho corredor de roca de las gargantas del M'Goun cruzando sus aguas cristalinas hasta acampar en las tranquilas fuentes de Ifasfas.",
+        },
+        {
+          step: "Día 4",
+          title: "Fuentes de Ifasfas – Aldea de Agerzga (Casa Familiar)",
+          detail:
+            "El cañón se abre hacia valles verdes y bancales cultivados rumbo a Agerzga, donde compartirás una cálida velada y cena casera con una familia local.",
+        },
+        {
+          step: "Día 5",
+          title: "Agerzga – Valle de las Rosas – Ouarzazate – Aït Benhaddou – Marrakech",
+          detail:
+            "Viaje por el Valle de las Rosas y Ouarzazate con visita al histórico Ksar UNESCO de Aït Benhaddou antes de regresar a Marrakech.",
+        },
+      ],
+      zh: [
+        {
+          step: "第 1 天",
+          title: "马拉喀什 – 乌祖德瀑布 – 艾特布格梅兹 – 阿弗拉法尔山泉",
+          detail:
+            "离开马拉喀什驶入高阿特拉斯山，途中游览壮观的乌祖德大瀑布，经“幸福山谷”艾特布格梅兹翻越约 2,900 米的艾特伊米山口饱览姆贡群峰。抵达阿弗拉法尔山泉与当地徒步及骡队汇合，安营过夜。",
+        },
+        {
+          step: "第 2 天",
+          title: "阿弗拉法尔山泉 – 姆贡河谷 – 伊米恩伊尔克特",
+          detail:
+            "正式徒步穿越风景秀丽的姆贡河谷，沿途经过传统阿马齐格村落、核桃林、苹果园与古老灌溉水渠，享用现烹山间午餐后抵达姆贡大峡谷门户伊米恩伊尔克特（Imi n'Irkt）。",
+        },
+        {
+          step: "第 3 天",
+          title: "伊米恩伊尔克特 – 姆贡大峡谷 – 伊法斯法斯山泉",
+          detail:
+            "步入全程最令人难忘的姆贡大峡谷！在高耸岩壁形成的天然峡谷走廊中沿清冽山溪涉水前行，充足时间赏景拍照，随后抵达宁静的伊法斯法斯（Ifasfas）山泉露营。",
+        },
+        {
+          step: "第 4 天",
+          title: "伊法斯法斯山泉 – 阿格泽加村（当地家族民宿）",
+          detail:
+            "随着峡谷渐趋开阔，眼前转为青翠河谷、层叠梯田与古朴山村。徒步抵达阿格泽加（Agerzga）村，入住热情的当地阿马齐格家庭民宿，品尝传统家常晚餐，沉浸体验高山乡村生活。",
+        },
+        {
+          step: "第 5 天",
+          title: "阿格泽加 – 玫瑰谷 – 瓦尔扎扎特 – 艾本哈杜 – 马拉喀什",
+          detail:
+            "早餐后告别山区前往迷人的玫瑰谷，经“撒哈拉门户”瓦尔扎扎特，专程探访联合国世界文化遗产艾本哈杜（Aït Benhaddou）筑垒古村，随后乘车返回马拉喀什。",
+        },
+      ],
+    },
+    included: {
+      en: [
+        "Private transportation from Marrakech and throughout the itinerary",
+        "Experienced English/French-speaking local mountain guide & trekking crew",
+        "Pack mules and muleteers carrying luggage and camp equipment",
+        "All meals during the trekking days freshly prepared by your local cook",
+        "Mountain camp equipment (tents & mattresses) + local family guesthouse in Agerzga",
+        "Guided stops at Ouzoud Waterfalls, Rose Valley, and UNESCO Aït Benhaddou",
+      ],
+      fr: [
+        "Transport privé au départ de Marrakech et sur tout l'itinéraire",
+        "Guide de montagne local diplômé et équipe de trek dédiée",
+        "Mulets de bât et muletiers pour le portage des bagages et du camp",
+        "Pension complète pendant les jours de marche cuisinée sur place",
+        "Matériel de bivouac (tentes & matelas) + nuit en maison familiale à Agerzga",
+        "Visites des cascades d'Ouzoud, de la vallée des Roses et d'Aït Benhaddou",
+      ],
+      de: [
+        "Private Transfers ab/bis Marrakesch entlang der gesamten Route",
+        "Erfahrener lokaler Bergführer und engagiertes Trekkingteam",
+        "Packmaultiere und Maultiertreiber für Gepäck- und Camp-Transport",
+        "Vollpension während der Wandertage frisch zubereitet vom lokalen Koch",
+        "Campingausrüstung (Zelte & Matten) + lokales Familiengästehaus in Agerzga",
+        "Besuche der Ouzoud-Wasserfälle, des Rosentals und von Aït Benhaddou",
+      ],
+      es: [
+        "Transporte privado desde Marrakech y durante todo el recorrido",
+        "Guía local de montaña experimentado y equipo de apoyo",
+        "Mulas de carga y muleros para el equipaje y campamento",
+        "Todas las comidas durante los días de trekking preparadas por cocinero local",
+        "Equipo de acampada (tiendas y colchonetas) + casa familiar en Agerzga",
+        "Visitas a las cascadas de Ouzoud, Valle de las Rosas y Aït Benhaddou",
+      ],
+      zh: [
+        "马拉喀什往返及全程私人专车交通",
+        "经验丰富的当地英语/法语高山向导及徒步后勤团队",
+        "骡队及骡夫全程托运行李与营地装备",
+        "徒步期间全程三餐，由当地随队厨师每日新鲜烹制",
+        "高山露营装备（帐篷与防潮睡垫）+ 阿格泽加当地家族民宿住宿",
+        "包含乌祖德大瀑布、玫瑰谷与世界遗产艾本哈杜古村游览",
+      ],
+    },
+    excluded: {
+      en: [
+        "International flights and personal travel/trekking insurance",
+        "Meals in Marrakech and bottled drinks / personal beverages",
+        "Personal expenses, souvenirs, optional activities, and tips for the trekking team",
+      ],
+      fr: [
+        "Vols internationaux et assurance voyage / randonnée",
+        "Repas à Marrakech et boissons personnelles",
+        "Dépenses personnelles, souvenirs, activités optionnelles et pourboires",
+      ],
+      de: [
+        "Internationale Flüge und persönliche Reise-/Trekkingversicherung",
+        "Mahlzeiten in Marrakesch sowie persönliche Getränke",
+        "Persönliche Ausgaben, Souvenirs, optionale Aktivitäten und Trinkgelder",
+      ],
+      es: [
+        "Vuelos internacionales y seguro personal de viaje / montaña",
+        "Comidas en Marrakech y bebidas personales",
+        "Gastos personales, recuerdos, actividades opcionales y propinas al equipo",
+      ],
+      zh: [
+        "国际往返机票及个人旅行/徒步保险",
+        "马拉喀什市区内餐食及个人瓶装饮品",
+        "个人消费、纪念品、行程外自选项目及徒步团队小费",
+      ],
+    },
+    goodToKnow: {
+      en: [
+        "Pack quick-dry water sandals or trail shoes for wading through the shallow river bed inside the M'Goun Gorges on Day 3.",
+        "Ideal for travelers who want the best of Aït Bougmez, M'Goun Gorges, Rose Valley, and Aït Benhaddou in 5 compact days without a 4,000m summit push.",
+        "Base EUR pricing is per person (for 2 travelers) and scales down transparently for groups of 3–8+.",
+      ],
+      fr: [
+        "Prévoyez des sandales d'eau ou baskets à séchage rapide pour la marche dans la rivière des gorges du M'Goun le Jour 3.",
+        "Idéal pour découvrir Aït Bougmez, les gorges du M'Goun, la vallée des Roses et Aït Benhaddou en 5 jours sans ascension à 4 000 m.",
+        "Tarif de base en EUR par personne (base 2 voyageurs), dégressif pour les petits groupes de 3 à 8+.",
+      ],
+      de: [
+        "Für die Flusswanderung durch die M'Goun-Schluchten an Tag 3 bitte feste Wassersandalen oder schnell trocknende Schuhe einpacken.",
+        "Ideal für Reisende, die Aït Bougmez, M'Goun-Schluchten, Rosental und Aït Benhaddou kompakt in 5 Tagen ohne 4.000er-Gipfel erleben möchten.",
+        "Der EUR-Basispreis gilt pro Person (bei 2 Reisenden) und sinkt transparent für Gruppen ab 3 Personen.",
+      ],
+      es: [
+        "Lleva sandalias acuáticas o calzado de secado rápido para caminar por el cauce del río en las gargantas del M'Goun el Día 3.",
+        "Perfecto para combinar Aït Bougmez, gargantas del M'Goun, Valle de las Rosas y Aït Benhaddou en solo 5 días sin subir a los 4.000 m.",
+        "Precio base en EUR por persona (base 2 viajeros), con descuento transparente para grupos de 3 a 8+.",
+      ],
+      zh: [
+        "第 3 天需在姆贡大峡谷浅溪中涉水穿行，请务必携带防滑溯溪凉鞋或速干涉水鞋。",
+        "非常适合希望在 5 天紧凑行程内一次打卡艾特布格梅兹、姆贡大峡谷、玫瑰谷与艾本哈杜（无需攀登 4,000 米主峰）的旅行者。",
+        "欧元基准价按 2 人同行单人核算，3–8 人及以上团队享透明阶梯优惠。",
+      ],
+    },
+  },
+  {
+    id: "ex-17",
+    slug: "mgoun-summit-4-day-trek",
+    category: "atlas-hiking",
+    priceEur: 420,
+    image: "/images/excursions/mgoun-summit-4-day-trek.jpg",
+    galleryImages: [
+      "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
+      "/images/gallery/mgoun-summit-4071m-twin-marker.jpg",
+      "/images/gallery/mgoun-summit-ridge-trekkers-ascent.jpg",
+      "/images/gallery/mgoun-high-crest-trail-hikers.jpg",
+      "/images/gallery/mgoun-rocky-basin-cliff-crossing.jpg",
+      "/images/gallery/mgoun-high-atlas-ridges-overlook.jpg",
+      "/images/gallery/mgoun-summit-4071m-brass-plaque.jpg",
+    ],
+    featured: true,
+    title: {
+      en: "4-Day M'Goun Summit Trek (4,068 m)",
+      fr: "Ascension Express du Mont M'Goun (4 068 m) — 4 Jours",
+      de: "4-Tage M'Goun-Gipfeltrekking (4.068 m)",
+      es: "Ascensión al Monte M'Goun (4.068 m) — 4 Días",
+      zh: "4 天姆贡峰（4,068米）精锐登顶徒步",
+    },
+    duration: {
+      en: "4 Days / 3 Nights",
+      fr: "4 Jours / 3 Nuits",
+      de: "4 Tage / 3 Nächte",
+      es: "4 Días / 3 Noches",
+      zh: "4 天 / 3 晚",
+    },
+    location: {
+      en: "Marrakech · Aït Bougmez · Tarkeddit Plateau · Mount M'Goun Summit (4,068m)",
+      fr: "Marrakech · Aït Bougmez · Plateau de Tarkedit · Sommet du M'Goun (4 068 m)",
+      de: "Marrakesch · Aït Bougmez · Tarkeddit-Plateau · M'Goun-Gipfel (4.068 m)",
+      es: "Marrakech · Aït Bougmez · Meseta de Tarkeddit · Cumbre M'Goun (4.068 m)",
+      zh: "马拉喀什 · 艾特布格梅兹 · 塔克迪特高原 · 姆贡峰顶峰（4,068米）",
+    },
+    groupType: {
+      en: "Private or Small Group",
+      fr: "Privé ou Petit Groupe",
+      de: "Privat oder Kleingruppe",
+      es: "Privado o Grupo Reducido",
+      zh: "私人或精品小团",
+    },
+    difficulty: {
+      en: "Challenging",
+      fr: "Soutenu",
+      de: "Anspruchsvoll",
+      es: "Exigente",
+      zh: "挑战级",
+    },
+    overnightStyle: {
+      en: "High-Altitude Mountain Camps (Azib n'Ikkis, Tarkeddit & Oulilimt)",
+      fr: "Bivouacs d'Altitude (Azib n'Ikkis, Tarkedit & Oulilimt)",
+      de: "Hochgebirgscamps (Azib n'Ikkis, Tarkeddit & Oulilimt)",
+      es: "Campamentos de Alta Montaña (Azib n'Ikkis, Tarkeddit y Oulilimt)",
+      zh: "高海拔高山营地（伊基斯、塔克迪特与乌利利姆特）",
+    },
+    summary: {
+      en: "Conquer one of Morocco's highest summits — Mount M'Goun (4,068m / 4,071m) — in four focused, rewarding days from Marrakech. Starting from Agouti in the Aït Bougmez Happy Valley, ascend via Azib n'Ikkis (2,300m), Tizi n'Oughri Pass (3,400m), and Tarkeddit Plateau (2,900m) to stand atop the dramatic summit ridge before looping back through Oulilimt and Tizi n'Aït Imi (2,905m).",
+      fr: "Relevez le défi du Mont M'Goun (4 068 m / 4 071 m), l'un des plus hauts sommets du Maroc, en quatre jours intenses depuis Marrakech. Au départ d'Agouti dans la vallée d'Aït Bougmez, franchissez Azib n'Ikkis (2 300 m), le col de Tizi n'Oughri (3 400 m) et le plateau de Tarkedit (2 900 m) avant l'ascension de l'arête sommitale et le retour par Oulilimt et Tizi n'Aït Imi (2 905 m).",
+      de: "Bezwingen Sie einen der höchsten Gipfel Marokkos – den Mount M'Goun (4.068 m / 4.071 m) – in vier fokussierten Tagen ab Marrakesch. Ab Agouti im Aït-Bougmez-Tal geht es über Azib n'Ikkis (2.300 m), den Tizi-n'Oughri-Pass (3.400 m) und das Tarkeddit-Plateau (2.900 m) zum spektakulären Gipfelgrat und über Oulilimt sowie Tizi n'Aït Imi (2.905 m) zurück.",
+      es: "Conquista una de las cumbres más altas de Marruecos —el Monte M'Goun (4.068 m / 4.071 m)— en cuatro intensos días desde Marrakech. Desde Agouti en el valle de Aït Bougmez, asciende por Azib n'Ikkis (2.300 m), el paso Tizi n'Oughri (3.400 m) y la meseta de Tarkeddit (2.900 m) hasta la cresta cimera y regresa por Oulilimt y Tizi n'Aït Imi (2.905 m).",
+      zh: "用四天精锐节奏，从马拉喀什出发征服摩洛哥最高峰之一——姆贡峰（4,068米 / 4,071米）。从艾特布格梅兹山谷阿古提村启程，经伊基斯（2,300米）、乌格里山口（3,400米）与塔克迪特高原（2,900米）大本营冲顶高耸山脊，随后经乌利利姆特山谷与艾特伊米山口（2,905米）完成精彩环线。",
+    },
+    highlights: {
+      en: [
+        "Reach the 4,068m (4,071m) summit of Ighil M'Goun with panoramic views to Dades, Siroua, and the Anti-Atlas",
+        "Start directly from Agouti village in the lush Aït Bougmez 'Happy Valley' with local guide, cook, and mule team",
+        "Cross dramatic high passes: Tizi n'Oughri (3,400m) and Tizi n'Aït Imi (2,905m)",
+        "Camp at 2,900m on the vast Tarkeddit Plateau near Tassaout Springs beneath snow-streaked peaks",
+        "Encounter authentic nomadic shepherd communities and star-filled High Atlas nights",
+      ],
+      fr: [
+        "Atteignez le sommet de l'Ighil M'Goun (4 068 m / 4 071 m) avec panorama sur le Dadès, le Siroua et l'Anti-Atlas",
+        "Départ direct du village d'Agouti dans la vallée d'Aït Bougmez avec guide diplômé, cuisinier et muletiers",
+        "Franchissement de grands cols d'altitude : Tizi n'Oughri (3 400 m) et Tizi n'Aït Imi (2 905 m)",
+        "Camp de base à 2 900 m sur le vaste plateau de Tarkedit près des sources de Tassaout face aux sommets",
+        "Rencontre avec les bergers nomades et nuits étoilées au cœur du Haut Atlas central",
+      ],
+      de: [
+        "Gipfelerfolg auf dem Ighil M'Goun (4.068 m / 4.071 m) mit Panoramablick bis Dadès, Siroua und Anti-Atlas",
+        "Start im Dorf Agouti im Aït-Bougmez-Tal mit lokalem Bergführer, Koch und Maultierteam",
+        "Überquerung spektakulärer Hochpässe: Tizi n'Oughri (3.400 m) und Tizi n'Aït Imi (2.905 m)",
+        "Hochlager auf 2.900 m auf dem weiten Tarkeddit-Plateau nahe den Tassaout-Quellen",
+        "Begegnungen mit nomadischen Hirtenfamilien und klare Sternennächte im Hohen Atlas",
+      ],
+      es: [
+        "Alcanza la cumbre del Ighil M'Goun (4.068 m / 4.071 m) con vistas panorámicas al Dadès, Siroua y Anti-Atlas",
+        "Salida desde la aldea de Agouti en Aït Bougmez con guía local, cocinero y equipo de muleros",
+        "Cruce de puertos alpinos espectaculares: Tizi n'Oughri (3.400 m) y Tizi n'Aït Imi (2.905 m)",
+        "Campamento base a 2.900 m en la remota meseta de Tarkeddit junto a las fuentes de Tassaout",
+        "Encuentro con comunidades de pastores nómadas y campamentos bajo las estrellas",
+      ],
+      zh: [
+        "登顶海拔 4,068 米（4,071 米）姆贡主峰，360° 俯瞰达代斯河谷、西鲁阿峰与小阿特拉斯群山",
+        "从艾特布格梅兹“幸福山谷”阿古提村出发，全程配备持证向导、随队厨师与骡队托运",
+        "连跨两大壮丽高山山口：乌格里山口（3,400 米）与艾特伊米山口（2,905 米）",
+        "扎营于海拔 2,900 米的塔克迪特高原塔萨乌特泉畔，直面雪山巍峨大本营",
+        "邂逅高海拔季节性游牧牧民，体验高阿特拉斯璀璨星空露营",
+      ],
+    },
+    itinerary: {
+      en: [
+        {
+          step: "Day 1",
+          title: "Marrakech – Aït Bougmez Valley – Azib n'Ikkis (2,300 m)",
+          detail:
+            "Depart Marrakech via Azilal into the Central High Atlas and the green Aït Bougmez Happy Valley. Meet your mountain guide and muleteers in Agouti village and hike past mud-brick settlements and cultivated terraces up to Azib n'Ikkis (2,300m) for your first mountain camp.",
+        },
+        {
+          step: "Day 2",
+          title: "Azib n'Ikkis – Tizi n'Oughri Pass (3,400 m) – Tarkeddit Plateau (2,900 m)",
+          detail:
+            "Climb steadily along dramatic mountain trails to Tizi n'Oughri Pass (~3,400m) for sweeping views of the M'Goun Massif. Descend onto the vast Tarkeddit Plateau (2,900m), pitching camp near Tassaout Springs with a restorative evening before summit day.",
+        },
+        {
+          step: "Day 3",
+          title: "Tarkeddit Plateau – M'Goun Summit (4,068 m) – Oulilimt (2,700 m)",
+          detail:
+            "Pre-dawn alpine start ascending the spectacular high ridge of Ighil M'Goun to reach the 4,068m (4,071m) summit! Take in vast views across the High Atlas, Dades Valley, Siroua, and Anti-Atlas before descending rocky terrain into the Oulilimt Valley (2,700m) for camp.",
+        },
+        {
+          step: "Day 4",
+          title: "Oulilimt – Tizi n'Aït Imi Pass (2,905 m) – Aït Bougmez – Marrakech",
+          detail:
+            "Walk through remote pastoral valleys and ascend Tizi n'Aït Imi Pass (2,905m) for a final panoramic farewell to Mount M'Goun. Descend to Aït Imi Springs for a mountain lunch before meeting your private vehicle for the return transfer to Marrakech.",
+        },
+      ],
+      fr: [
+        {
+          step: "Jour 1",
+          title: "Marrakech – Vallée d'Aït Bougmez – Azib n'Ikkis (2 300 m)",
+          detail:
+            "Départ de Marrakech par Azilal vers la vallée heureuse d'Aït Bougmez. Rencontre avec votre guide et les muletiers au village d'Agouti, puis montée à travers les villages en terre jusqu'au premier bivouac à Azib n'Ikkis (2 300 m).",
+        },
+        {
+          step: "Jour 2",
+          title: "Azib n'Ikkis – Col de Tizi n'Oughri (3 400 m) – Plateau de Tarkedit (2 900 m)",
+          detail:
+            "Ascension progressive vers le spectaculaire col de Tizi n'Oughri (3 400 m) offrant une vue grandiose sur le M'Goun. Descente vers le plateau de Tarkedit (2 900 m) près des sources de Tassaout pour préparer le sommet.",
+        },
+        {
+          step: "Jour 3",
+          title: "Plateau de Tarkedit – Sommet du M'Goun (4 068 m) – Oulilimt (2 700 m)",
+          detail:
+            "Départ avant l'aube pour gravir la magnifique crête sommitale de l'Ighil M'Goun jusqu'à 4 068 m (4 071 m). Panorama grandiose jusqu'au Dadès, Siroua et Anti-Atlas, puis descente vers les bergeries d'Oulilimt (2 700 m).",
+        },
+        {
+          step: "Jour 4",
+          title: "Oulilimt – Col de Tizi n'Aït Imi (2 905 m) – Aït Bougmez – Marrakech",
+          detail:
+            "Dernière journée de marche à travers les vallées pastorales et franchissement du col de Tizi n'Aït Imi (2 905 m) face au M'Goun. Déjeuner aux sources d'Aït Imi puis transfert retour vers Marrakech.",
+        },
+      ],
+      de: [
+        {
+          step: "Tag 1",
+          title: "Marrakesch – Aït Bougmez – Azib n'Ikkis (2.300 m)",
+          detail:
+            "Fahrt ab Marrakesch über Azilal ins Aït-Bougmez-Tal. Treffen mit Guide und Maultiertreibern in Agouti und Einstiegswanderung durch Lehmdörfer hinauf zum Camp Azib n'Ikkis (2.300 m).",
+        },
+        {
+          step: "Tag 2",
+          title: "Azib n'Ikkis – Tizi n'Oughri Pass (3.400 m) – Tarkeddit-Plateau (2.900 m)",
+          detail:
+            "Anstieg zum eindrucksvollen Tizi-n'Oughri-Pass (3.400 m) mit Blick auf das M'Goun-Massiv, gefolgt vom Abstieg zum Tarkeddit-Plateau (2.900 m) nahe den Tassaout-Quellen.",
+        },
+        {
+          step: "Tag 3",
+          title: "Tarkeddit-Plateau – M'Goun-Gipfel (4.068 m) – Oulilimt (2.700 m)",
+          detail:
+            "Früher Aufbruch vor Sonnenaufgang über den spektakulären Gipfelgrat zum Mount M'Goun (4.068 m / 4.071 m). Unvergessliche Weitsicht, anschließend Abstieg ins Oulilimt-Tal (2.700 m).",
+        },
+        {
+          step: "Tag 4",
+          title: "Oulilimt – Tizi n'Aït Imi Pass (2.905 m) – Aït Bougmez – Marrakesch",
+          detail:
+            "Abschlussetappe über den Tizi-n'Aït-Imi-Pass (2.905 m) mit letztem Blick auf den M'Goun, Mittagessen an den Aït-Imi-Quellen und Rücktransfer nach Marrakesch.",
+        },
+      ],
+      es: [
+        {
+          step: "Día 1",
+          title: "Marrakech – Valle de Aït Bougmez – Azib n'Ikkis (2.300 m)",
+          detail:
+            "Salida desde Marrakech por Azilal hasta Aït Bougmez. Encuentro con guía y muleros en Agouti y caminata por aldeas de adobe hasta el campamento de Azib n'Ikkis (2.300 m).",
+        },
+        {
+          step: "Día 2",
+          title: "Azib n'Ikkis – Paso Tizi n'Oughri (3.400 m) – Meseta de Tarkeddit (2.900 m)",
+          detail:
+            "Ascenso gradual al espectacular paso Tizi n'Oughri (3.400 m) con vistas al macizo del M'Goun y descenso a la meseta de Tarkeddit (2.900 m) junto a las fuentes de Tassaout.",
+        },
+        {
+          step: "Día 3",
+          title: "Meseta de Tarkeddit – Cumbre M'Goun (4.068 m) – Oulilimt (2.700 m)",
+          detail:
+            "Salida antes del amanecer por la impresionante cresta cimera hasta alcanzar la cumbre del M'Goun (4.068 m / 4.071 m), descendiendo después hacia los campamentos de pastores en Oulilimt (2.700 m).",
+        },
+        {
+          step: "Día 4",
+          title: "Oulilimt – Paso Tizi n'Aït Imi (2.905 m) – Aït Bougmez – Marrakech",
+          detail:
+            "Última jornada cruzando el paso Tizi n'Aït Imi (2.905 m) con vistas de despedida al M'Goun, almuerzo en las fuentes de Aït Imi y regreso en vehículo a Marrakech.",
+        },
+      ],
+      zh: [
+        {
+          step: "第 1 天",
+          title: "马拉喀什 – 艾特布格梅兹山谷 – 伊基斯营地（2,300米）",
+          detail:
+            "从马拉喀什出发经阿齐拉勒驶入高阿特拉斯山“幸福山谷”艾特布格梅兹。在阿古提（Agouti）村与高山向导及骡队汇合，沿村落小径攀升至海拔 2,300 米的伊基斯（Azib n'Ikkis）高山营地。",
+        },
+        {
+          step: "第 2 天",
+          title: "伊基斯 – 乌格里山口（3,400米）– 塔克迪特高原（2,900米）",
+          detail:
+            "稳步攀登至海拔 3,400 米的乌格里山口（Tizi n'Oughri），饱览姆贡群峰壮阔山景，随后下撤至海拔 2,900 米的塔克迪特高原塔萨乌特泉畔扎营休整，为冲顶蓄力。",
+        },
+        {
+          step: "第 3 天",
+          title: "塔克迪特高原 – 登顶姆贡峰（4,068米）– 乌利利姆特（2,700米）",
+          detail:
+            "黎明前启程冲顶！沿震撼的高山山脊奋力攀登，成功站上 4,068 米（4,071 米）姆贡峰之巅，远眺达代斯河谷、西鲁阿峰与小阿特拉斯山脉，随后沿碎石山道下撤至 2,700 米乌利利姆特山谷营地。",
+        },
+        {
+          step: "第 4 天",
+          title: "乌利利姆特 – 艾特伊米山口（2,905米）– 艾特布格梅兹 – 马拉喀什",
+          detail:
+            "收官日穿行游牧河谷，翻越 2,905 米的艾特伊米山口再次回望雄伟的姆贡峰。下至艾特伊米山泉享用山间午餐，随后搭乘专车返回马拉喀什。",
+        },
+      ],
+    },
+    included: {
+      en: [
+        "Private round-trip transportation between Marrakech and the High Atlas Mountains",
+        "Experienced English/French-speaking licensed mountain guide & summit support",
+        "Local mule team and muleteers transporting luggage and camp equipment",
+        "Full-board fresh traditional Moroccan meals throughout the trekking days prepared by a local cook",
+        "3 nights high-altitude mountain camping with tents and sleeping mattresses",
+      ],
+      fr: [
+        "Transport privé aller-retour entre Marrakech et le Haut Atlas",
+        "Guide de haute montagne diplômé et accompagnement durant l'ascension",
+        "Mulets de bât et muletiers pour le portage des bagages et du matériel",
+        "Pension complète de repas marocains frais préparés par un cuisinier local",
+        "3 nuits en camps d'altitude avec tentes et matelas fournis",
+      ],
+      de: [
+        "Private Hin- und Rücktransfers zwischen Marrakesch und dem Hohen Atlas",
+        "Erfahrener lizenzierter Bergführer und Begleitung am Gipfeltag",
+        "Lokales Maultierteam für Gepäck- und Camp-Transport",
+        "Vollpension mit frisch gekochten marokkanischen Mahlzeiten während des Treks",
+        "3 Nächte im Hochgebirgscamp inkl. Zelten und Schlafmatten",
+      ],
+      es: [
+        "Transporte privado ida y vuelta entre Marrakech y el Alto Atlas",
+        "Guía de alta montaña experimentado y apoyo en la ascensión",
+        "Equipo local de muleros y mulas para equipaje y campamento",
+        "Pensión completa de comidas tradicionales recién preparadas por cocinero local",
+        "3 noches en campamentos de montaña con tiendas y colchonetas incluidas",
+      ],
+      zh: [
+        "马拉喀什往返高阿特拉斯山专车接送",
+        "经验丰富的持证高山向导及冲顶全程安全保障",
+        "当地骡队及骡夫负责全程行李与营地装备托运",
+        "徒步期间全程三餐，由随队当地厨师新鲜烹制摩洛哥料理",
+        "3 晚高海拔高山营地露营（含帐篷与防潮睡垫）",
+      ],
+    },
+    excluded: {
+      en: [
+        "International flights and travel/high-altitude trekking insurance",
+        "Drinks, personal beverages, and meals in Marrakech before or after the trek",
+        "Personal trekking gear, warm sleeping bag, souvenirs, and tips for guide, cook & mule team",
+      ],
+      fr: [
+        "Vols internationaux et assurance voyage / haute altitude",
+        "Boissons personnelles et repas à Marrakech avant ou après le trek",
+        "Équipement personnel, sac de couchage chaud, souvenirs et pourboires",
+      ],
+      de: [
+        "Internationale Flüge sowie Reise- und Höhen-Trekkingversicherung",
+        "Getränke und Mahlzeiten in Marrakesch vor oder nach dem Trek",
+        "Persönliche Ausrüstung, warmer Schlafsack, Souvenirs und Trinkgelder",
+      ],
+      es: [
+        "Vuelos internacionales y seguro de viaje / alta montaña",
+        "Bebidas personales y comidas en Marrakech antes o después del trekking",
+        "Equipo personal, saco de dormir cálido, recuerdos y propinas para el equipo",
+      ],
+      zh: [
+        "国际往返机票及高海拔旅行/医疗保险",
+        "个人瓶装饮品及徒步前后在马拉喀什的餐食",
+        "个人登山装备、保暖睡袋、纪念品及向导、厨师与骡队小费",
+      ],
+    },
+    goodToKnow: {
+      en: [
+        "Designed for physically fit, experienced hikers looking to summit Mount M'Goun (4,068m / 4,071m) in 4 focused days.",
+        "Summit day starts before sunrise — pack a warm down layer, windproof shell, gloves, headlamp, and broken-in hiking boots.",
+        "Best climbed from late May through October when the high ridge is clear of winter snow.",
+      ],
+      fr: [
+        "Conçu pour les randonneurs entraînés souhaitant gravir le Mont M'Goun (4 068 m / 4 071 m) en 4 jours dynamiques.",
+        "Départ avant l'aube le jour du sommet : prévoyez doudoune chaude, coupe-vent, gants, lampe frontale et bonnes chaussures.",
+        "Meilleure saison de fin mai à octobre, lorsque l'arête sommitale est dégagée de la neige.",
+      ],
+      de: [
+        "Konzipiert für fitte, erfahrene Bergwanderer, die den Mount M'Goun (4.068 m / 4.071 m) kompakt in 4 Tagen besteigen möchten.",
+        "Gipfelstart vor Sonnenaufgang – warme Daunenjacke, Windschutz, Handschuhe, Stirnlampe und eingelaufene Bergschuhe mitbringen.",
+        "Beste Reisezeit von Ende Mai bis Oktober bei schneefreiem Gipfelgrat.",
+      ],
+      es: [
+        "Diseñado para senderistas en buena forma física que buscan alcanzar la cumbre del M'Goun (4.068 m / 4.071 m) en 4 días.",
+        "El día de cumbre arranca antes del amanecer: lleva plumífero, cortavientos, guantes, frontal y botas de montaña.",
+        "Temporada óptima de finales de mayo a octubre con la cresta libre de nieve invernal.",
+      ],
+      zh: [
+        "专为体能良好、有徒步经验且希望在 4 天内高效登顶姆贡峰（4,068 米 / 4,071 米）的登山爱好者打造。",
+        "冲顶日于黎明前出发，请务必准备保暖羽绒服、防风冲锋衣、手套、头灯及已磨合的护踝登山靴。",
+        "最佳攀登季为 5 月底至 10 月，高海拔山脊积雪消融、视野绝佳。",
+      ],
+    },
+  },
 ];
 
 export function getExperiencePillars(locale: Locale): ExperiencePillar[] {
-  return rawPillars.map((p) => ({
-    slug: p.slug,
-    image: p.image,
-    title: p.title[locale],
-    shortTitle: p.shortTitle[locale],
-    subtitle: p.subtitle[locale],
-    description: p.description[locale],
-    seoDescription: p.seoDescription[locale],
-    highlights: p.highlights[locale],
-    startingDuration: p.startingDuration[locale],
-  }));
+  // Amazigh Culture is woven into every trek and hidden as a standalone pillar until dedicated cultural programs are launched
+  return rawPillars
+    .filter((p) => p.slug !== "amazigh-culture")
+    .map((p) => ({
+      slug: p.slug,
+      image: p.image,
+      title: p.title[locale],
+      shortTitle: p.shortTitle[locale],
+      subtitle: p.subtitle[locale],
+      description: p.description[locale],
+      seoDescription: p.seoDescription[locale],
+      highlights: p.highlights[locale],
+      startingDuration: p.startingDuration[locale],
+    }));
 }
 
 export function getExperiencePillarBySlug(
   slug: ExperienceCategorySlug,
   locale: Locale
 ): ExperiencePillar {
-  const pillars = getExperiencePillars(locale);
-  return pillars.find((p) => p.slug === slug) || pillars[0];
+  const matched = rawPillars.find((p) => p.slug === slug) || rawPillars[0];
+  return {
+    slug: matched.slug,
+    image: matched.image,
+    title: matched.title[locale],
+    shortTitle: matched.shortTitle[locale],
+    subtitle: matched.subtitle[locale],
+    description: matched.description[locale],
+    seoDescription: matched.seoDescription[locale],
+    highlights: matched.highlights[locale],
+    startingDuration: matched.startingDuration[locale],
+  };
 }
 
 export function getLocalizedExcursions(locale: Locale): ExcursionItem[] {

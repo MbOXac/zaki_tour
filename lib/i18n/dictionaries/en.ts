@@ -19,7 +19,7 @@ export const en: Dictionary = {
   },
   nav: {
     home: "Home",
-    excursions: "Excursions",
+    excursions: "Our Services",
     experiences: "Experiences",
     gallery: "Gallery",
     ourStory: "Our Story",
@@ -44,23 +44,23 @@ export const en: Dictionary = {
   },
   pillarsSection: {
     eyebrow: "What We Do",
-    title: "Four Ways to Experience Morocco",
+    title: "Three Ways to Experience Morocco",
     subtitle:
       "Every trip we organize comes from places we know by heart, from the quiet trails above our home valley to the golden dunes of the south.",
     exploreAction: "Explore Collection",
   },
   excursionsSection: {
-    eyebrow: "Day Excursions & Tours",
+    eyebrow: "Our Services",
     title: "Journeys Across Atlas & Sahara",
     subtitle:
       "Explore our most loved day trips and private circuits from Marrakech and the High Atlas. Each route can be adjusted around your dates and travel pace.",
-    allFilter: "All Excursions",
+    allFilter: "All Services",
     fromLabel: "From",
     perGuest: "/ person",
     viewItinerary: "View Details",
     inquireNow: "Inquire",
-    viewAllCta: "See All Excursions",
-    backToAll: "Back to All Excursions",
+    viewAllCta: "See All Services",
+    backToAll: "Back to All Services",
     highlightsTitle: "Trip Highlights",
     itineraryTitle: "How the Journey Unfolds",
     includedTitle: "What’s Included",
@@ -206,7 +206,7 @@ export const en: Dictionary = {
   footer: {
     description:
       "A family-run Moroccan travel agency born in Aït Bougmez, carrying on Mohamed Zaki’s legacy through Atlas trekking, Sahara desert trips, Amazigh culture, and private journeys.",
-    excursionsHeading: "Experiences",
+    excursionsHeading: "Our Services",
     exploreHeading: "Pages",
     contactHeading: "Contact",
     whatsappConcierge: "Chat on WhatsApp",

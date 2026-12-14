@@ -5,7 +5,6 @@ import type { ExperiencePillar } from "@/data/excursions";
 import { getLegalContent } from "@/data/legal";
 import { getGmailUrl, getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { getGrowthDict } from "@/lib/i18n/growthFeatures";
 
 interface FooterProps {
   locale: Locale;
@@ -99,14 +98,6 @@ export default function Footer({ locale, dict, pillars }: FooterProps) {
                   className="text-sand/80 transition hover:text-gold"
                 >
                   {dict.nav.gallery}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/blog`}
-                  className="text-sand/80 transition hover:text-gold"
-                >
-                  {getGrowthDict(locale).blog.navLabel}
                 </Link>
               </li>
               <li>

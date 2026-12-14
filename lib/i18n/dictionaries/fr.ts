@@ -19,7 +19,7 @@ export const fr: Dictionary = {
   },
   nav: {
     home: "Accueil",
-    excursions: "Excursions",
+    excursions: "Nos Services",
     experiences: "Expériences",
     gallery: "Galerie",
     ourStory: "Notre Histoire",
@@ -44,23 +44,23 @@ export const fr: Dictionary = {
   },
   pillarsSection: {
     eyebrow: "Nos Univers",
-    title: "Quatre Façons de Découvrir le Maroc",
+    title: "Trois Façons de Découvrir le Maroc",
     subtitle:
       "Chaque parcours naît de lieux que nous connaissons vraiment, des sentiers tranquilles au-dessus de notre vallée jusqu’aux grandes dunes du sud.",
     exploreAction: "Découvrir",
   },
   excursionsSection: {
-    eyebrow: "Excursions & Circuits",
+    eyebrow: "Nos Services",
     title: "Nos Voyages Entre Atlas & Sahara",
     subtitle:
       "Parcourez nos excursions à la journée et circuits privés au départ de Marrakech et du Haut Atlas. Chaque itinéraire s’adapte à vos dates et à votre rythme.",
-    allFilter: "Toutes les Excursions",
+    allFilter: "Tous nos Services",
     fromLabel: "À partir de",
     perGuest: "/ personne",
     viewItinerary: "Voir les Détails",
     inquireNow: "Demander",
-    viewAllCta: "Voir Toutes les Excursions",
-    backToAll: "Retour aux Excursions",
+    viewAllCta: "Voir Tous nos Services",
+    backToAll: "Retour à Nos Services",
     highlightsTitle: "Points Forts",
     itineraryTitle: "Déroulement du Voyage",
     includedTitle: "Ce Qui Est Inclus",
@@ -207,7 +207,7 @@ export const fr: Dictionary = {
   footer: {
     description:
       "Agence familiale marocaine née à Aït Bougmez, poursuivant l’héritage de Mohamed Zaki entre randonnées de l’Atlas, Sahara, culture amazighe et circuits privés.",
-    excursionsHeading: "Expériences",
+    excursionsHeading: "Nos Services",
     exploreHeading: "Pages",
     contactHeading: "Contact",
     whatsappConcierge: "Écrire sur WhatsApp",

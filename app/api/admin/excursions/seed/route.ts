@@ -45,7 +45,6 @@ export async function POST(request: NextRequest) {
       "mgoun-7-day-trek": 690,
       "ait-bougmez-valley-discovery": 540,
       "draa-valley-dunes-oasis": 640,
-      "essaouira-atlantic-coast-ramparts-trek": 334,
     };
 
     let importedCount = 0;

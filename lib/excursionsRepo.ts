@@ -71,6 +71,89 @@ function readLocalizedItinerary(
   return fallbackItinerary;
 }
 
+const CACHE_TTL_MS = 10_000;
+const QUERY_TIMEOUT_MS = 10_000;
+
+interface CachedDocsEntry {
+  docs: Array<{ id: string; data: Record<string, unknown> }>;
+  expiresAt: number;
+}
+
+let excursionsCache: CachedDocsEntry | null = null;
+let excursionsInFlight: Promise<
+  Array<{ id: string; data: Record<string, unknown> }> | null
+> | null = null;
+
+let testimonialsCache: CachedDocsEntry | null = null;
+let testimonialsInFlight: Promise<
+  Array<{ id: string; data: Record<string, unknown> }> | null
+> | null = null;
+
+async function fetchCollectionCached(
+  collectionName: "excursions" | "testimonials"
+): Promise<Array<{ id: string; data: Record<string, unknown> }> | null> {
+  const db = getAdminDb();
+  if (!db) return null;
+
+  const now = Date.now();
+  const cache =
+    collectionName === "excursions" ? excursionsCache : testimonialsCache;
+  if (cache && now < cache.expiresAt) {
+    return cache.docs;
+  }
+
+  const inFlight =
+    collectionName === "excursions" ? excursionsInFlight : testimonialsInFlight;
+  if (inFlight) {
+    return inFlight;
+  }
+
+  const promise = (async () => {
+    try {
+      const snap = await Promise.race([
+        db.collection(collectionName).get(),
+        new Promise<never>((_, reject) =>
+          setTimeout(
+            () => reject(new Error(`Firestore ${collectionName} timeout`)),
+            QUERY_TIMEOUT_MS
+          )
+        ),
+      ]);
+      const docs = snap.docs.map((doc) => ({
+        id: doc.id,
+        data: doc.data() as Record<string, unknown>,
+      }));
+      const entry: CachedDocsEntry = {
+        docs,
+        expiresAt: Date.now() + CACHE_TTL_MS,
+      };
+      if (collectionName === "excursions") {
+        excursionsCache = entry;
+      } else {
+        testimonialsCache = entry;
+      }
+      return docs;
+    } catch (error) {
+      console.warn(`[excursionsRepo] Firestore ${collectionName} fallback:`, error);
+      return null;
+    } finally {
+      if (collectionName === "excursions") {
+        excursionsInFlight = null;
+      } else {
+        testimonialsInFlight = null;
+      }
+    }
+  })();
+
+  if (collectionName === "excursions") {
+    excursionsInFlight = promise;
+  } else {
+    testimonialsInFlight = promise;
+  }
+
+  return promise;
+}
+
 /**
  * Loads live excursions from Cloud Firestore without requiring composite indexes,
  * supporting both multilingual seeded tours and newly added single-language /admin tours.
@@ -80,25 +163,18 @@ export async function getExcursions(
   locale: Locale = "en"
 ): Promise<ExcursionItem[]> {
   const fallback = getLocalizedExcursions(locale);
-  const db = getAdminDb();
-  if (!db) {
+  const rawDocs = await fetchCollectionCached("excursions");
+  if (!rawDocs || rawDocs.length === 0) {
     return fallback;
   }
 
   try {
-    // Simple collection read avoids Firestore composite-index errors on fresh databases
-    const snap = await db.collection("excursions").get();
-
-    if (snap.empty) {
-      return fallback;
-    }
-
     const defaultTemplate = fallback[0];
     const firestoreSlugs = new Set<string>();
 
-    const mapped = snap.docs
+    const mapped = rawDocs
       .map((doc) => {
-        const data = doc.data();
+        const data = doc.data;
         const isActive = data.active !== false && data.deleted !== true;
         const order = typeof data.order === "number" ? data.order : 999;
 
@@ -273,28 +349,22 @@ export async function getTestimonials(
   locale: Locale = "en"
 ): Promise<TestimonialItem[]> {
   const fallback = getLocalizedTestimonials(locale);
-  const db = getAdminDb();
-  if (!db) {
+  const rawDocs = await fetchCollectionCached("testimonials");
+  if (!rawDocs || rawDocs.length === 0) {
     return fallback;
   }
 
   try {
-    const snap = await db.collection("testimonials").get();
-
-    if (snap.empty) {
-      return fallback;
-    }
-
-    const published = snap.docs
-      .filter((doc) => doc.data().published !== false)
+    const published = rawDocs
+      .filter((doc) => doc.data.published !== false)
       .sort((a, b) =>
-        String(b.data().createdAt || "").localeCompare(
-          String(a.data().createdAt || "")
+        String(b.data.createdAt || "").localeCompare(
+          String(a.data.createdAt || "")
         )
       )
       .slice(0, 9)
       .map((doc) => {
-        const data = doc.data();
+        const data = doc.data;
         return {
           id: doc.id,
           author: String(data.author || "Guest"),

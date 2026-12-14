@@ -3,38 +3,33 @@ import {
   experienceCategorySlugs,
   getAllExcursionSlugs,
 } from "@/data/excursions";
-import { getAllBlogSlugs } from "@/data/blogPosts";
 import { getSiteUrl, locales } from "@/lib/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
   const now = new Date();
   const excursionSlugs = getAllExcursionSlugs();
-  const blogSlugs = getAllBlogSlugs();
 
   const staticSubPaths = [
     "",
     "/excursions",
     "/custom-trip",
     "/gallery",
-    "/blog",
     "/catalog",
     "/our-story",
     "/contact",
     "/privacy",
     "/terms",
   ];
-  const experienceSubPaths = experienceCategorySlugs.map(
-    (cat) => `/experiences/${cat}`
-  );
+  const experienceSubPaths = experienceCategorySlugs
+    .filter((cat) => cat !== "amazigh-culture")
+    .map((cat) => `/experiences/${cat}`);
   const excursionSubPaths = excursionSlugs.map((slug) => `/excursions/${slug}`);
-  const blogSubPaths = blogSlugs.map((slug) => `/blog/${slug}`);
 
   const allSubPaths = [
     ...staticSubPaths,
     ...experienceSubPaths,
     ...excursionSubPaths,
-    ...blogSubPaths,
   ];
 
   const entries: MetadataRoute.Sitemap = [];

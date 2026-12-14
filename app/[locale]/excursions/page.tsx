@@ -37,7 +37,13 @@ export async function generateMetadata({
       description: dict.meta.excursionsDescription,
       locale: localeMeta[locale].ogLocale,
       type: "website",
-      images: [{ url: "/images/atlas-hiking.jpg", width: 1200, height: 900 }],
+      images: [
+        {
+          url: "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
+          width: 1280,
+          height: 960,
+        },
+      ],
     },
   };
 }

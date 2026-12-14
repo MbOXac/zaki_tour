@@ -19,7 +19,7 @@ export const zh: Dictionary = {
   },
   nav: {
     home: "首页",
-    excursions: "精选行程",
+    excursions: "我们的服务",
     experiences: "主题体验",
     gallery: "实拍图库",
     ourStory: "我们的故事",
@@ -43,24 +43,24 @@ export const zh: Dictionary = {
     quickPickLabel: "选择您的旅行方向",
   },
   pillarsSection: {
-    eyebrow: "四大旅行主题",
-    title: "用四种方式走进真实的摩洛哥",
+    eyebrow: "三大旅行主题",
+    title: "用三种方式走进真实的摩洛哥",
     subtitle:
       "每一条线路都来自我们从小熟悉的家乡土地，从高阿特拉斯的宁静山道，一直延伸到南方金色的撒哈拉沙丘。",
     exploreAction: "探索主题",
   },
   excursionsSection: {
-    eyebrow: "一日游与定制线路",
+    eyebrow: "我们的服务",
     title: "从阿特拉斯到撒哈拉的旅程",
     subtitle:
       "从马拉喀什和高阿特拉斯出发的精选一日游与私人多日线路，每一段行程都可以按您的日期与步调灵活调整。",
-    allFilter: "全部行程",
+    allFilter: "全部服务",
     fromLabel: "起价",
     perGuest: "/ 位",
     viewItinerary: "查看详情",
     inquireNow: "咨询行程",
-    viewAllCta: "查看全部行程",
-    backToAll: "返回全部行程",
+    viewAllCta: "查看全部服务",
+    backToAll: "返回全部服务",
     highlightsTitle: "行程亮点",
     itineraryTitle: "行程安排",
     includedTitle: "费用包含",
@@ -206,7 +206,7 @@ export const zh: Dictionary = {
   footer: {
     description:
       "源自高阿特拉斯艾特布格梅兹的摩洛哥家族旅行社，延续穆罕默德·扎基的向导精神，专注阿特拉斯徒步、撒哈拉沙漠、阿马齐格文化与私人定制旅行。",
-    excursionsHeading: "主题体验",
+    excursionsHeading: "我们的服务",
     exploreHeading: "网站导航",
     contactHeading: "联系方式",
     whatsappConcierge: "WhatsApp 咨询",

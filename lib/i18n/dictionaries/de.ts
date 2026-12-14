@@ -19,7 +19,7 @@ export const de: Dictionary = {
   },
   nav: {
     home: "Startseite",
-    excursions: "Ausflüge",
+    excursions: "Unsere Leistungen",
     experiences: "Erlebnisse",
     gallery: "Galerie",
     ourStory: "Unsere Geschichte",
@@ -44,23 +44,23 @@ export const de: Dictionary = {
   },
   pillarsSection: {
     eyebrow: "Was Wir Anbieten",
-    title: "Vier Wege, Marokko zu Erleben",
+    title: "Drei Wege, Marokko zu Erleben",
     subtitle:
       "Jede Route führt durch Orte, die wir seit unserer Kindheit kennen, von den stillen Bergpfaden über unserem Heimatdorf bis in die Dünen des Südens.",
     exploreAction: "Mehr Erfahren",
   },
   excursionsSection: {
-    eyebrow: "Tagesausflüge & Rundreisen",
+    eyebrow: "Unsere Leistungen",
     title: "Unterwegs Zwischen Atlas & Sahara",
     subtitle:
       "Entdecken Sie unsere beliebtesten Tagesausflüge und privaten Touren ab Marrakesch und dem Hohen Atlas. Jede Reise lässt sich an Ihre Daten und Ihr Tempo anpassen.",
-    allFilter: "Alle Ausflüge",
+    allFilter: "Alle Leistungen",
     fromLabel: "Ab",
     perGuest: "/ Person",
     viewItinerary: "Details Ansehen",
     inquireNow: "Anfragen",
-    viewAllCta: "Alle Ausflüge Ansehen",
-    backToAll: "Zurück zu Allen Ausflügen",
+    viewAllCta: "Alle Leistungen Ansehen",
+    backToAll: "Zurück zu Allen Leistungen",
     highlightsTitle: "Höhepunkte",
     itineraryTitle: "Reiseverlauf",
     includedTitle: "Inklusive",
@@ -207,7 +207,7 @@ export const de: Dictionary = {
   footer: {
     description:
       "Ein familiengeführtes marokkanisches Reiseunternehmen aus Aït Bougmez, das Mohamed Zakis Vermächtnis mit Atlas-Trekking, Sahara-Reisen und Amazigh-Kultur fortführt.",
-    excursionsHeading: "Erlebnisse",
+    excursionsHeading: "Unsere Leistungen",
     exploreHeading: "Seiten",
     contactHeading: "Kontakt",
     whatsappConcierge: "Auf WhatsApp Schreiben",

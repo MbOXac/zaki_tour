@@ -19,7 +19,7 @@ export const es: Dictionary = {
   },
   nav: {
     home: "Inicio",
-    excursions: "Excursiones",
+    excursions: "Nuestros Servicios",
     experiences: "Experiencias",
     gallery: "Galería",
     ourStory: "Nuestra Historia",
@@ -44,23 +44,23 @@ export const es: Dictionary = {
   },
   pillarsSection: {
     eyebrow: "Qué Ofrecemos",
-    title: "Cuatro Formas de Vivir Marruecos",
+    title: "Tres Formas de Vivir Marruecos",
     subtitle:
       "Cada ruta nace de lugares que conocemos desde niños, desde los caminos tranquilos de nuestro valle hasta las grandes dunas del sur.",
     exploreAction: "Explorar",
   },
   excursionsSection: {
-    eyebrow: "Excursiones y Circuitos",
+    eyebrow: "Nuestros Servicios",
     title: "Viajes Entre el Atlas y el Sáhara",
     subtitle:
       "Explora nuestras excursiones de un día y circuitos privados desde Marrakech y el Alto Atlas. Cada itinerario se adapta a tus fechas y a tu ritmo.",
-    allFilter: "Todas las Excursiones",
+    allFilter: "Todos los Servicios",
     fromLabel: "Desde",
     perGuest: "/ persona",
     viewItinerary: "Ver Detalles",
     inquireNow: "Consultar",
-    viewAllCta: "Ver Todas las Excursiones",
-    backToAll: "Volver a las Excursiones",
+    viewAllCta: "Ver Todos los Servicios",
+    backToAll: "Volver a Nuestros Servicios",
     highlightsTitle: "Lo Más Destacado",
     itineraryTitle: "Cómo Transcurre el Viaje",
     includedTitle: "Qué Incluye",
@@ -207,7 +207,7 @@ export const es: Dictionary = {
   footer: {
     description:
       "Agencia de viajes familiar marroquí nacida en Aït Bougmez, continuando el legado de Mohamed Zaki a través de rutas en el Atlas, Sáhara, cultura amazigh y viajes privados.",
-    excursionsHeading: "Experiencias",
+    excursionsHeading: "Nuestros Servicios",
     exploreHeading: "Páginas",
     contactHeading: "Contacto",
     whatsappConcierge: "Escribir por WhatsApp",

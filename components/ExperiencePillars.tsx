@@ -34,7 +34,13 @@ export default function ExperiencePillars({
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-16 sm:gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={`mt-10 grid grid-cols-1 gap-6 sm:mt-16 sm:gap-8 ${
+            pillars.length === 3
+              ? "md:grid-cols-3 lg:grid-cols-3"
+              : "md:grid-cols-2 lg:grid-cols-4"
+          }`}
+        >
           {pillars.map((pillar, index) => (
             <Link
               key={pillar.slug}

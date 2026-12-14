@@ -87,16 +87,6 @@ export const ROUTE_PROFILES_BY_SLUG: Record<string, RouteWaypoint[]> = {
     { name: "Merzouga Sahara", dayLabel: "Days 5–6", lat: 31.10, lng: -4.01, altitudeM: 750, note: "Golden dunes & luxury desert nights" },
     { name: "Ouarzazate & Aït Ben Haddou", dayLabel: "Days 7–8", lat: 31.05, lng: -7.13, altitudeM: 1280, note: "High Atlas return to Marrakech" },
   ],
-  "essaouira-atlantic-coast-ramparts-trek": [
-    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Arrival in Marrakech & overnight in a city riad" },
-    { name: "Tafdna Fishing Village", dayLabel: "Day 2", lat: 31.11, lng: -9.83, altitudeM: 25, note: "Transfer to the Atlantic coast & first coastal camp beside Tafdna" },
-    { name: "Tagant Plateau & Tigart-n-Boufous", dayLabel: "Day 3", lat: 31.18, lng: -9.81, altitudeM: 320, note: "Argan forest ascent, secluded beach swim & corniche walk" },
-    { name: "Sidi Ahmed Sayh Beach", dayLabel: "Day 3–4", lat: 31.24, lng: -9.81, altitudeM: 15, note: "Broad Atlantic beach bivouac beneath the local saint's shrine" },
-    { name: "Sculpted Cliffs & Waterfall Bivouac", dayLabel: "Day 4", lat: 31.30, lng: -9.80, altitudeM: 140, note: "Balcony cliff trail to dunes & freshwater waterfall beside the sea" },
-    { name: "Sidi Kaouki & Cap Sim", dayLabel: "Day 5", lat: 31.38, lng: -9.83, altitudeM: 65, note: "Beach-to-beach trek north to camp near the Cap Sim lighthouse" },
-    { name: "Essaouira Medina & Ramparts", dayLabel: "Day 6", lat: 31.51, lng: -9.77, altitudeM: 12, note: "Eucalyptus & mimosa woods, grand beach arrival & historic medina stay" },
-    { name: "Marrakech Return", dayLabel: "Days 7–8", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Midday return to Marrakech, free afternoon & departure" },
-  ],
   "draa-valley-5-day-sahara-trek": [
     { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Morning departure south across the High Atlas" },
     { name: "Tizi n'Tichka & Ouarzazate", dayLabel: "Day 1", lat: 31.28, lng: -7.38, altitudeM: 2260, note: "High Atlas pass crossing toward the Draa Valley" },
@@ -123,6 +113,23 @@ export const ROUTE_PROFILES_BY_SLUG: Record<string, RouteWaypoint[]> = {
     { name: "Shepherd Valley Camp", dayLabel: "Day 5", lat: 31.56, lng: -6.46, altitudeM: 2550, note: "Relaxed valley descent alongside flocks & transhumant huts" },
     { name: "Aït Imi Pass → Aït Bougmez", dayLabel: "Day 6", lat: 31.66, lng: -6.44, altitudeM: 2905, note: "Cross 2,905 m pass, spring lunch & Aït Bougmez village house" },
     { name: "Ouzoud Waterfalls → Marrakech", dayLabel: "Days 7–8", lat: 32.01, lng: -6.72, altitudeM: 1060, note: "Celebratory waterfall lunch, Marrakech riad & departure" },
+  ],
+  "mgoun-rose-valley-5-day-trek": [
+    { name: "Marrakech → Ouzoud Waterfalls", dayLabel: "Day 1", lat: 32.01, lng: -6.72, altitudeM: 1060, note: "Morning departure & scenic waterfall stop" },
+    { name: "Aït Bougmez & Tizi n'Aït Imi", dayLabel: "Day 1", lat: 31.59, lng: -6.47, altitudeM: 2900, note: "Happy Valley views & 2,900 m mountain pass to Aflafal camp" },
+    { name: "M'Goun Valley → Imi n'Irkt", dayLabel: "Day 2", lat: 31.43, lng: -6.34, altitudeM: 2150, note: "Walnut groves, apple orchards & gorge gateway" },
+    { name: "M'Goun Gorges → Ifasfas Springs", dayLabel: "Day 3", lat: 31.36, lng: -6.24, altitudeM: 1820, note: "River canyon wading through towering rock walls" },
+    { name: "Agerzga Village Homestay", dayLabel: "Day 4", lat: 31.33, lng: -6.20, altitudeM: 1700, note: "Green terraces & homemade dinner with an Amazigh family" },
+    { name: "Rose Valley & Aït Benhaddou → Marrakech", dayLabel: "Day 5", lat: 31.05, lng: -7.13, altitudeM: 1280, note: "Rose Valley, Ouarzazate & UNESCO ksar visit before return" },
+  ],
+  "mgoun-summit-4-day-trek": [
+    { name: "Marrakech → Agouti (Aït Bougmez)", dayLabel: "Day 1", lat: 31.64, lng: -6.46, altitudeM: 1800, note: "Transfer via Azilal to meet guide & muleteers in Agouti" },
+    { name: "Azib n'Ikkis Camp", dayLabel: "Day 1", lat: 31.58, lng: -6.46, altitudeM: 2300, note: "Opening village-trail climb to alpine shepherd camp" },
+    { name: "Tizi n'Oughri Pass", dayLabel: "Day 2", lat: 31.53, lng: -6.47, altitudeM: 3400, note: "High 3,400 m pass overlooking the M'Goun Massif" },
+    { name: "Tarkeddit Plateau Base Camp", dayLabel: "Day 2", lat: 31.51, lng: -6.48, altitudeM: 2900, note: "Camp near Tassaout Springs beneath snow-streaked peaks" },
+    { name: "Mount M'Goun Summit", dayLabel: "Day 3", lat: 31.51, lng: -6.44, altitudeM: 4068, note: "Pre-dawn ridge ascent to 4,068 m (4,071 m) summit" },
+    { name: "Oulilimt Valley Camp", dayLabel: "Day 3", lat: 31.48, lng: -6.41, altitudeM: 2700, note: "Rocky descent to tranquil nomad shepherd camps" },
+    { name: "Tizi n'Aït Imi → Marrakech", dayLabel: "Day 4", lat: 31.59, lng: -6.47, altitudeM: 2905, note: "Final pass panorama, Aït Imi Springs lunch & return drive" },
   ],
 };
 

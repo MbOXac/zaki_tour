@@ -72,7 +72,13 @@ export default function HeroSection({
       {/* Editorial 4-pillar index bar linking directly to dedicated SEO pages */}
       <div className="relative z-10 mx-auto mt-6 w-full max-w-7xl px-4 sm:mt-10 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-gold/25 bg-forest-deep/85 p-2 shadow-2xl shadow-black/30 backdrop-blur-md sm:p-4">
-          <div className="grid grid-cols-1 divide-y divide-gold/15 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          <div
+            className={`grid grid-cols-1 divide-y divide-gold/15 sm:divide-y-0 lg:divide-x ${
+              pillars.length === 3
+                ? "sm:grid-cols-3 lg:grid-cols-3"
+                : "sm:grid-cols-2 lg:grid-cols-4"
+            }`}
+          >
             {pillars.map((pillar) => {
               const Icon = pillarIcons[pillar.slug];
               return (

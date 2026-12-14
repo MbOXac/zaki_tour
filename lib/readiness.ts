@@ -81,11 +81,6 @@ export const EXCURSION_READINESS_BY_SLUG: Record<
     maxAltitudeMeters: 2260,
     bestSeasons: ["spring", "autumn", "winter"],
   },
-  "essaouira-atlantic-coast-ramparts-trek": {
-    difficultyLevel: "moderate",
-    maxAltitudeMeters: 350,
-    bestSeasons: ["spring", "summer", "autumn", "winter"],
-  },
   "draa-valley-5-day-sahara-trek": {
     difficultyLevel: "easy",
     maxAltitudeMeters: 2260,
@@ -97,6 +92,16 @@ export const EXCURSION_READINESS_BY_SLUG: Record<
     bestSeasons: ["spring", "summer", "autumn"],
   },
   "mgoun-summit-climb-ouzoud-8-days": {
+    difficultyLevel: "challenging",
+    maxAltitudeMeters: 4071,
+    bestSeasons: ["spring", "summer", "autumn"],
+  },
+  "mgoun-rose-valley-5-day-trek": {
+    difficultyLevel: "moderate",
+    maxAltitudeMeters: 2900,
+    bestSeasons: ["spring", "summer", "autumn"],
+  },
+  "mgoun-summit-4-day-trek": {
     difficultyLevel: "challenging",
     maxAltitudeMeters: 4071,
     bestSeasons: ["spring", "summer", "autumn"],
