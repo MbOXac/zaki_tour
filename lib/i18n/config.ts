@@ -23,7 +23,7 @@ export function isValidLocale(value: string): value is Locale {
 
 export function getSiteUrl(): string {
   return (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://zakitours.ma"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.zakitours.com"
   ).replace(/\/$/, "");
 }
 

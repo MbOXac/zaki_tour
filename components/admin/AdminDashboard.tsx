@@ -623,7 +623,7 @@ export default function AdminDashboard() {
     const origin =
       typeof window !== "undefined"
         ? window.location.origin
-        : "https://zakitours.com";
+        : "https://www.zakitours.com";
     const url = `${origin}/en/booking/${encodeURIComponent(booking.code)}`;
     const text = booking.pin
       ? `Your Zaki Tours Trip Portal: ${url}\nBooking Code: ${booking.code} | PIN: ${booking.pin}`
