@@ -295,6 +295,18 @@ export async function getExcursions(
           bestSeasons,
           gearChecklist,
           priceEur: Number(data.priceEur ?? matchedFallback?.priceEur ?? 0),
+          groupDiscountStepEur:
+            typeof data.groupDiscountStepEur === "number" &&
+            Number.isFinite(data.groupDiscountStepEur) &&
+            data.groupDiscountStepEur >= 0
+              ? data.groupDiscountStepEur
+              : matchedFallback?.groupDiscountStepEur,
+          soloSupplementEur:
+            typeof data.soloSupplementEur === "number" &&
+            Number.isFinite(data.soloSupplementEur) &&
+            data.soloSupplementEur >= 0
+              ? data.soloSupplementEur
+              : matchedFallback?.soloSupplementEur,
           image: String(
             data.image || matchedFallback?.image || "/images/atlas-hiking.jpg"
           ),

@@ -77,6 +77,9 @@ export interface ExcursionItem {
   bestSeasons: SeasonKey[];
   gearChecklist?: string[];
   priceEur: number;
+  groupDiscountStepEur?: number;
+  soloSupplementEur?: number;
+  defaultActive?: boolean;
   image: string;
   galleryImages?: string[];
   summary: string;
@@ -106,6 +109,9 @@ interface RawExcursion {
   slug: string;
   category: ExperienceCategorySlug;
   priceEur: number;
+  groupDiscountStepEur?: number;
+  soloSupplementEur?: number;
+  defaultActive?: boolean;
   image: string;
   galleryImages?: string[];
   featured?: boolean;
@@ -157,18 +163,18 @@ const rawPillars: RawPillar[] = [
       zh: "跟随成长于山谷的当地向导，沿着古老骡道穿行于核桃林、红土村落与宁静的高阿特拉斯山脊之间。",
     },
     seoDescription: {
-      en: "Guided Atlas hiking and trekking in Aït Bougmez, Imlil, and Toubkal with local Amazigh mountain guides from Zaki Tours & Adventures.",
-      fr: "Randonnées et treks guidés dans le Haut Atlas, Aït Bougmez, Imlil et Toubkal avec les guides amazighs de Zaki Tours & Adventures.",
-      de: "Geführtes Wandern und Trekking im Hohen Atlas, in Aït Bougmez, Imlil und am Toubkal mit lokalen Amazigh-Bergführern.",
-      es: "Senderismo y trekking guiado en el Alto Atlas, Aït Bougmez, Imlil y Toubkal con guías de montaña amazigh de Zaki Tours.",
-      zh: "与 Zaki Tours 当地阿马齐格山地向导一起探索艾特布格梅兹、伊姆利尔与图卜卡勒峰的高阿特拉斯徒步路线。",
+      en: "Guided Atlas hiking and trekking in Aït Bougmez, Mount M’Goun, and the M’Goun Gorges with local Amazigh mountain guides from Zaki Tours & Adventures.",
+      fr: "Randonnées et treks guidés dans le Haut Atlas, la vallée d’Aït Bougmez, le massif et les gorges du M’Goun avec les guides amazighs de Zaki Tours & Adventures.",
+      de: "Geführtes Wandern und Trekking im Hohen Atlas, im Aït-Bougmez-Tal, am Mount M’Goun und in den M’Goun-Schluchten mit lokalen Amazigh-Bergführern.",
+      es: "Senderismo y trekking guiado en el Alto Atlas, Aït Bougmez, Monte M’Goun y las Gargantas del M’Goun con guías de montaña amazigh de Zaki Tours.",
+      zh: "与 Zaki Tours 当地阿马齐格山地向导一起探索艾特布格梅兹、姆贡峰与姆贡大峡谷的高阿特拉斯徒步路线。",
     },
     highlights: {
-      en: ["Aït Bougmez & Imlil Valleys", "Mount Toubkal & M’Goun Routes", "Licensed Local Guides"],
-      fr: ["Vallées d’Aït Bougmez & Imlil", "Routes du Toubkal & M’Goun", "Guides Locaux Diplômés"],
-      de: ["Aït Bougmez & Imlil-Täler", "Toubkal- & M’Goun-Routen", "Lizenzierte Bergführer"],
-      es: ["Valles de Aït Bougmez e Imlil", "Rutas del Toubkal y M’Goun", "Guías Locales Titulados"],
-      zh: ["艾特布格梅兹与伊姆利尔山谷", "图卜卡勒峰与姆古恩山路线", "持证当地山地向导"],
+      en: ["Aït Bougmez Happy Valley", "Mount M’Goun & Gorges Routes", "Licensed Local Guides"],
+      fr: ["Vallée Heureuse d’Aït Bougmez", "Routes & Gorges du M’Goun", "Guides Locaux Diplômés"],
+      de: ["Aït-Bougmez-Tal", "Mount M’Goun & Schluchten", "Lizenzierte Bergführer"],
+      es: ["Valle Feliz de Aït Bougmez", "Rutas y Gargantas del M’Goun", "Guías Locales Titulados"],
+      zh: ["艾特布格梅兹幸福山谷", "姆贡峰与大峡谷路线", "持证当地山地向导"],
     },
     startingDuration: {
       en: "1 Day · Multi-Day",
@@ -373,11 +379,36 @@ const defaultIncluded: LocalizedList = {
 };
 
 const defaultExcluded: LocalizedList = {
-  en: ["Personal travel insurance", "Optional drinks & personal purchases", "Gratuities (always optional)"],
-  fr: ["Assurance voyage personnelle", "Boissons hors repas & achats personnels", "Pourboires (toujours libres)"],
-  de: ["Persönliche Reiseversicherung", "Zusätzliche Getränke & persönliche Ausgaben", "Trinkgelder (freiwillig)"],
-  es: ["Seguro personal de viaje", "Bebidas adicionales y gastos personales", "Propinas (siempre opcionales)"],
-  zh: ["个人旅行保险", "额外饮品与个人消费", "小费（自愿原则）"],
+  en: [
+    "Marrakech hotel/riad nights and city meals before or after the tour",
+    "Personal travel insurance",
+    "Optional drinks & personal purchases",
+    "Gratuities (always optional)",
+  ],
+  fr: [
+    "Nuits d'hôtel/riad et repas à Marrakech avant ou après le circuit",
+    "Assurance voyage personnelle",
+    "Boissons hors repas & achats personnels",
+    "Pourboires (toujours libres)",
+  ],
+  de: [
+    "Hotel-/Riad-Nächte und Mahlzeiten in Marrakesch vor oder nach der Tour",
+    "Persönliche Reiseversicherung",
+    "Zusätzliche Getränke & persönliche Ausgaben",
+    "Trinkgelder (freiwillig)",
+  ],
+  es: [
+    "Noches de hotel/riad y comidas en Marrakech antes o después del tour",
+    "Seguro personal de viaje",
+    "Bebidas adicionales y gastos personales",
+    "Propinas (siempre opcionales)",
+  ],
+  zh: [
+    "行程前后马拉喀什市区酒店/庭院旅馆住宿及市区餐食",
+    "个人旅行保险",
+    "额外饮品与个人消费",
+    "小费（自愿原则）",
+  ],
 };
 
 const rawExcursions: RawExcursion[] = [
@@ -496,6 +527,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "imlil-high-atlas-valleys-trek",
     category: "atlas-hiking",
     priceEur: 85,
+    defaultActive: false,
     image: "/images/excursions/imlil-high-atlas-valleys-trek.jpg",
     galleryImages: [
       "/images/excursions/imlil-high-atlas-valleys-trek.jpg",
@@ -585,6 +617,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "agafay-stone-desert-sunset-dinner",
     category: "desert-adventures",
     priceEur: 95,
+    defaultActive: false,
     image: "/images/excursions/agafay-stone-desert-sunset-dinner.jpg",
     galleryImages: [
       "/images/excursions/agafay-stone-desert-sunset-dinner.jpg",
@@ -858,15 +891,16 @@ const rawExcursions: RawExcursion[] = [
     slug: "marrakech-kasbahs-dades-sahara-4-days",
     category: "multiday-tours",
     priceEur: 560,
+    defaultActive: false,
     image: "/images/excursions/marrakech-kasbahs-dades-sahara-4-days.jpg",
     galleryImages: [
       "/images/excursions/marrakech-kasbahs-dades-sahara-4-days.jpg",
-      "/images/gallery/high-atlas-earthen-kasbah-towers.jpg",
-      "/images/gallery/high-atlas-stone-lane-kasbah.jpg",
+      "/images/gallery/ait-benhaddou-unesco-ksar-river-view.jpg",
+      "/images/gallery/ait-benhaddou-ksar-blue-sky-palms.jpg",
+      "/images/gallery/ait-benhaddou-archway-berber-carpets.jpg",
       "/images/gallery/sahara-loaded-camels-dune-crest.jpg",
       "/images/gallery/sahara-desert-4x4-expedition-crew.jpg",
       "/images/gallery/sahara-sculpted-golden-sand-dunes.jpg",
-      "/images/gallery/morocco-valley-shade-group-picnic.jpg",
     ],
     featured: true,
     title: {
@@ -958,6 +992,7 @@ const rawExcursions: RawExcursion[] = [
     slug: "grand-morocco-private-expedition-8-days",
     category: "multiday-tours",
     priceEur: 1290,
+    defaultActive: false,
     image: "/images/excursions/grand-morocco-private-expedition-8-days.jpg",
     galleryImages: [
       "/images/excursions/grand-morocco-private-expedition-8-days.jpg",
@@ -1975,7 +2010,7 @@ const rawExcursions: RawExcursion[] = [
     id: "ex-10",
     slug: "ait-bougmez-valley-discovery",
     category: "atlas-hiking",
-    priceEur: 580,
+    priceEur: 520,
     image: "/images/excursions/ait-bougmez-valley-discovery.jpg",
     galleryImages: [
       "/images/gallery/sidi-moussa-hilltop-granary-valley.jpg",
@@ -1988,18 +2023,18 @@ const rawExcursions: RawExcursion[] = [
     ],
     featured: true,
     title: {
-      en: "6-Day Aït Bougmez Valley & Waterfalls Discovery",
-      fr: "Découverte d'Aït Bougmez & Cascades en 6 Jours",
-      de: "6-Tage-Entdeckungsreise Aït Bougmez-Tal & Wasserfälle",
-      es: "Descubrimiento del Valle de Aït Bougmez y Cascadas en 6 Días",
-      zh: "艾特布格梅兹“幸福山谷”与瀑布 6 天深度漫游",
+      en: "Aït Bougmez Valley & Ouzoud Waterfalls – 5 Days",
+      fr: "Vallée d'Aït Bougmez & Cascades d'Ouzoud — 5 Jours",
+      de: "Aït-Bougmez-Tal & Ouzoud-Wasserfälle – 5 Tage",
+      es: "Valle de Aït Bougmez y Cascadas de Ouzoud – 5 Días",
+      zh: "艾特布格梅兹幸福山谷与乌祖德瀑布 — 5 天舒缓之旅",
     },
     duration: {
-      en: "6 Days / 5 Nights",
-      fr: "6 Jours / 5 Nuits",
-      de: "6 Tage / 5 Nächte",
-      es: "6 Días / 5 Noches",
-      zh: "6 天 / 5 晚",
+      en: "5 Days / 4 Nights",
+      fr: "5 Jours / 4 Nuits",
+      de: "5 Tage / 4 Nächte",
+      es: "5 Días / 4 Noches",
+      zh: "5 天 / 4 晚",
     },
     location: {
       en: "Marrakech · Ouzoud · Aït Bougmez · Imi n'Ifri (Demnate)",
@@ -2016,11 +2051,11 @@ const rawExcursions: RawExcursion[] = [
       zh: "私人或家庭小团",
     },
     difficulty: {
-      en: "Easy to Moderate",
-      fr: "Facile à Modéré",
-      de: "Leicht bis Mittel",
-      es: "Fácil a Moderado",
-      zh: "轻松至中等",
+      en: "Easy · Gentle Walks",
+      fr: "Facile · Balades Douces",
+      de: "Leicht · Gemütliche Spaziergänge",
+      es: "Fácil · Caminatas Suaves",
+      zh: "轻松 · 舒缓漫步",
     },
     overnightStyle: {
       en: "Traditional Amazigh Auberge & Village Gîtes",
@@ -2030,330 +2065,305 @@ const rawExcursions: RawExcursion[] = [
       zh: "传统阿马齐格乡村旅舍与山谷民宿",
     },
     summary: {
-      en: "Journey from Marrakech past the Ouzoud Waterfalls and Tizi N'Tirghist Pass (2,629 m) for three unhurried days of village walks in Aït Bougmez—exploring the Sidi Moussa granary, dinosaur tracks, and pisé hamlets—before returning via Aït Bouali, Aït Blal, and Imi n'Ifri.",
-      fr: "Quittez Marrakech par les cascades d'Ouzoud et le col de Tizi N'Tirghist (2 629 m) pour trois jours de balades libres dans la vallée d'Aït Bougmez : grenier de Sidi Moussa, empreintes de dinosaures, architecture en pisé et déjeuners sous les noyers, avant le retour par Aït Bouali, Aït Blal et Imi n'Ifri.",
-      de: "Reisen Sie von Marrakesch über die Ouzoud-Wasserfälle und den Tizi N'Tirghist-Pass (2.629 m) für drei entspannte Wandertage ins Aït Bougmez-Tal – zum Speicher Sidi Moussa, zu Dinosaurierspuren und Lehmdörfern – mit Rückfahrt über Aït Bouali, Aït Blal und die Naturbrücke Imi n'Ifri.",
-      es: "Viaja desde Marrakech por las cascadas de Ouzoud y el puerto de Tizi N'Tirghist (2.629 m) para disfrutar de tres días flexibles de caminatas en el valle de Aït Bougmez —granero de Sidi Moussa, huellas de dinosaurios y arquitectura de adobe— regresando por Aït Bouali, Aït Blal e Imi n'Ifri.",
-      zh: "从马拉喀什启程，经乌祖德瀑布与海拔 2,629 米的蒂齐恩提尔吉斯特山口深入艾特布格梅兹山谷，享受三天舒缓灵活的村落徒步——探访西迪穆萨集体粮仓、恐龙足迹与夯土民居、核桃树下共享午餐——随后经艾特布阿利、艾特布拉勒与伊米恩伊夫里天然石桥返回。",
+      en: "Discover the beauty of the High Atlas Mountains and authentic Amazigh culture on this relaxing 5-day journey to Aït Bougmez, the Happy Valley. Visit Ouzoud Waterfalls, wander traditional villages, climb to the historic Sidi Moussa granary, see ancient dinosaur footprints, and return via Imi n'Ifri—with gentle walks adapted to your pace.",
+      fr: "Découvrez la beauté du Haut Atlas et la culture amazighe authentique lors de ce séjour paisible de 5 jours dans la vallée heureuse d'Aït Bougmez. Visitez les cascades d'Ouzoud, les villages traditionnels, le grenier de Sidi Moussa, les traces de dinosaures et le pont naturel d'Imi n'Ifri — avec des balades douces adaptées à votre rythme.",
+      de: "Entdecken Sie den Hohen Atlas und authentische Amazigh-Kultur auf dieser entspannten 5-Tage-Reise ins grüne Aït-Bougmez-Tal. Besuchen Sie die Ouzoud-Wasserfälle, traditionelle Dörfer, den historischen Speicher Sidi Moussa, Dinosaurierspuren und die Naturbrücke Imi n'Ifri – mit gemütlichen Spaziergängen in Ihrem eigenen Tempo.",
+      es: "Descubre la belleza del Alto Atlas y la auténtica cultura amazigh en este relajado viaje de 5 días al Valle Feliz de Aït Bougmez. Visita las cascadas de Ouzoud, aldeas tradicionales, el granero histórico de Sidi Moussa, huellas de dinosaurios y el puente natural de Imi n'Ifri, con caminatas suaves adaptadas a tu ritmo.",
+      zh: "在轻松惬意的 5 天高阿特拉斯山谷之旅中感受纯正阿马齐格文化：探访乌祖德大瀑布、漫步艾特布格梅兹“幸福山谷”传统村落、登临西迪穆萨百年古粮仓、寻访恐龙足迹并经伊米恩伊夫里天然石桥返回——全程步行轻松灵活，无需任何高强度徒步经验。",
     },
     highlights: {
       en: [
-        "Visit the cascading Ouzoud Waterfalls and cross the scenic Tizi N'Tirghist Pass (2,629 m)",
-        "Three flexible days of guided valley & village walks in Aït Bougmez at your own pace",
-        "Climb to the hilltop Sidi Moussa collective granary (ighrem) & discover fossilized dinosaur tracks",
-        "Admire traditional pisé architecture and enjoy unhurried lunches under ancient walnut trees",
-        "Scenic return via Aït Bouali, Aït Blal, and the Imi n'Ifri natural rock bridge near Demnate",
+        "Visit the spectacular Ouzoud Waterfalls on the way into the High Atlas",
+        "Discover the beautiful Happy Valley of Aït Bougmez and traditional Amazigh villages",
+        "Enjoy panoramic valley views from the historic Sidi Moussa hilltop granary",
+        "Discover ancient dinosaur footprints and meet welcoming local families",
+        "Visit the natural rock bridge of Imi n'Ifri via Aït Bouali & Aït Blal",
+        "Gentle walks with flexible distances adapted to your pace and comfort",
       ],
       fr: [
-        "Découverte des cascades d'Ouzoud et passage du col panoramique de Tizi N'Tirghist (2 629 m)",
-        "Trois jours flexibles de randonnées douces de village en village dans la vallée d'Aït Bougmez",
-        "Visite du grenier collectif de Sidi Moussa et des traces fossiles de dinosaures",
-        "Architecture traditionnelle en pisé et déjeuners conviviaux à l'ombre des noyers",
-        "Route retour par Aït Bouali, Aït Blal et le pont naturel d'Imi n'Ifri près de Demnate",
+        "Visite des spectaculaires cascades d'Ouzoud en route vers le Haut Atlas",
+        "Découverte de la vallée heureuse d'Aït Bougmez et des villages amazighs traditionnels",
+        "Vue panoramique sur toute la vallée depuis le grenier historique de Sidi Moussa",
+        "Observation des empreintes fossiles de dinosaures et rencontres avec des familles locales",
+        "Arrêt au pont naturel d'Imi n'Ifri via les vallées d'Aït Bouali et Aït Blal",
+        "Balades douces et distances flexibles adaptées à votre rythme (aucun trek difficile)",
       ],
       de: [
-        "Besuch der Ouzoud-Wasserfälle und Überquerung des Tizi N'Tirghist-Passes (2.629 m)",
-        "Drei flexibel gestaltbare Wandertage durch die Dörfer und Obstgärten von Aït Bougmez",
-        "Aufstieg zum historischen Speicher Sidi Moussa & Entdeckung versteinerter Dinosaurierspuren",
-        "Traditionelle Lehmarchitektur (Pisé) und entspannte Mittagessen unter Walnussbäumen",
-        "Malerische Rückfahrt über Aït Bouali, Aït Blal und die Naturbrücke Imi n'Ifri bei Demnate",
+        "Besuch der spektakulären Ouzoud-Wasserfälle auf dem Weg in den Hohen Atlas",
+        "Entdeckung des grünen Aït-Bougmez-Tals und traditioneller Amazigh-Dörfer",
+        "Panoramablick über das Tal vom historischen Bergspeicher Sidi Moussa",
+        "Versteinerte Dinosaurierspuren und herzliche Begegnungen mit lokalen Familien",
+        "Besuch der Naturbrücke Imi n'Ifri über Aït Bouali & Aït Blal",
+        "Gemütliche Spaziergänge mit flexiblen Distanzen ganz ohne anspruchsvolles Trekking",
       ],
       es: [
-        "Visita a las cascadas de Ouzoud y cruce del puerto panorámico de Tizi N'Tirghist (2.629 m)",
-        "Tres días flexibles de paseos guiados por aldeas y huertos del valle de Aït Bougmez",
-        "Subida al granero colectivo de Sidi Moussa y visita a las huellas fósiles de dinosaurios",
-        "Arquitectura tradicional en adobe (pisé) y almuerzos relajados bajo nogales centenarios",
-        "Regreso panorámico por Aït Bouali, Aït Blal y el puente natural de Imi n'Ifri junto a Demnate",
+        "Visita a las espectaculares cascadas de Ouzoud rumbo al Alto Atlas",
+        "Descubre el Valle Feliz de Aït Bougmez y sus aldeas amazigh tradicionales",
+        "Vistas panorámicas del valle desde el histórico granero de Sidi Moussa",
+        "Huellas fósiles de dinosaurios y hospitalidad con familias locales",
+        "Parada en el puente natural de roca de Imi n'Ifri vía Aït Bouali y Aït Blal",
+        "Caminatas suaves y distancias flexibles adaptadas a tu ritmo",
       ],
       zh: [
-        "游览壮观的乌祖德瀑布，翻越海拔 2,629 米的蒂齐恩提尔吉斯特山口",
-        "在艾特布格梅兹山谷享受三天步调灵活的村落与河谷向导徒步",
-        "登临山丘上的西迪穆萨集体粮仓，并实地探访珍贵的恐龙足迹化石",
-        "细品传统阿马齐格夯土（Pisé）建筑，在古老核桃树荫下享用新鲜山谷午餐",
-        "经艾特布阿利、艾特布拉勒与德姆纳特附近的伊米恩伊夫里天然石桥风景线返回",
+        "途经壮丽的乌祖德大瀑布进入高阿特拉斯山脉",
+        "深入艾特布格梅兹“幸福山谷”与传统阿马齐格村落",
+        "登临山顶西迪穆萨百年古粮仓，饱览壮阔山谷全景",
+        "探访古老恐龙足迹化石，做客体验温暖淳朴的阿马齐格家庭文化",
+        "经艾特布阿利与艾特布拉勒返程，游览伊米恩伊夫里天然石桥",
+        "全程轻度舒缓步行，距离与步调完全按您的舒适度灵活调整",
       ],
     },
     itinerary: {
       en: [
         {
           step: "Day 1",
-          title: "Marrakech → Ouzoud Waterfalls → Azilal → Tizi N'Tirghist (2,629 m) → Aït Bougmez",
+          title: "Marrakech to Aït Bougmez via Ouzoud Waterfalls",
           detail:
-            "Morning departure from Marrakech to the impressive Ouzoud Waterfalls for a guided stroll and lunch overlooking the cascades. Continue past Azilal and wind up over the Tizi N'Tirghist Pass (2,629 m) into the verdant Aït Bougmez Valley. Settle into your welcoming Amazigh auberge/gîte.",
+            "Depart from Marrakech and travel towards the High Atlas Mountains. Along the way, stop to discover the spectacular Ouzoud Waterfalls. Continue through Azilal and scenic mountain landscapes before reaching Aït Bougmez Valley, where you settle into your welcoming local accommodation.",
         },
         {
           step: "Day 2",
-          title: "Aït Bougmez Walk: Sidi Moussa Granary & Earthen Villages",
+          title: "Discover the Villages of Aït Bougmez",
           detail:
-            "First flexible valley walking day exploring the heart of Aït Bougmez. Ascend gently to the iconic hilltop Sidi Moussa collective granary (ighrem) for 360° valley panoramas, wander through traditional pisé villages, and relax over lunch beneath shady walnut trees. Overnight at the auberge/gîte.",
+            "Explore the peaceful villages of the Happy Valley, discover traditional earthen Amazigh architecture, and experience the daily rhythm of local mountain communities. Enjoy gentle walks through green orchards and meet the welcoming people of the valley.",
         },
         {
           step: "Day 3",
-          title: "Dinosaur Tracks, Terraced Orchards & Rural Hamlets",
+          title: "Sidi Moussa Granary & Panoramic Views",
           detail:
-            "Second flexible walking day following irrigation channels and apple and walnut orchards to examine the fossilized dinosaur footprints of the valley. Continue along quiet village trails with mint tea breaks and a leisurely picnic under the walnut trees. Overnight at the auberge/gîte.",
+            "Visit the historic Sidi Moussa collective granary (ighrem), perched on a conical hill overlooking the entire valley. Enjoy breathtaking 360° panoramic views of the surrounding mountains and earthen villages while discovering the history and heritage of this remarkable landmark.",
         },
         {
           step: "Day 4",
-          title: "Pisé Architecture, Upper Valley Trails & Amazigh Hospitality",
+          title: "Dinosaur Footprints & Local Culture",
           detail:
-            "Third flexible walking day tailored to your rhythm—discovering centuries-old pisé architecture, fortified village alleys, and panoramic foothill paths with encounters among local families. Enjoy a warm farewell dinner at your Aït Bougmez auberge/gîte.",
+            "Discover the famous ancient dinosaur footprints preserved in the valley and explore more of Aït Bougmez's natural and cultural heritage. Enjoy a relaxed day with opportunities to visit traditional villages, meet local families, and experience warm Amazigh hospitality.",
         },
         {
           step: "Day 5",
-          title: "Aït Bougmez → Aït Bouali → Aït Blal Valley",
+          title: "Return to Marrakech via Imi n'Ifri",
           detail:
-            "Depart the Happy Valley along the scenic southern mountain route through the picturesque neighboring valleys of Aït Bouali and Aït Blal, pausing for gentle walks and photo stops among red-earth slopes and terraced mountain hamlets. Overnight in a traditional local gîte.",
-        },
-        {
-          step: "Day 6",
-          title: "Aït Blal → Imi n'Ifri Natural Bridge (Demnate) → Marrakech",
-          detail:
-            "Continue toward Demnate to explore the remarkable Imi n'Ifri natural rock arch and lush gorge on foot before the afternoon transfer back to your accommodation in Marrakech.",
+            "After breakfast, begin the scenic return journey to Marrakech through the striking mountain landscapes of Aït Bouali and Aït Blal. Stop to explore the natural rock bridge of Imi n'Ifri near Demnate before continuing back to Marrakech.",
         },
       ],
       fr: [
         {
           step: "Jour 1",
-          title: "Marrakech → Cascades d'Ouzoud → Azilal → Tizi N'Tirghist (2 629 m) → Aït Bougmez",
+          title: "Marrakech → Cascades d'Ouzoud → Vallée d'Aït Bougmez",
           detail:
-            "Départ matinal de Marrakech vers les célèbres cascades d'Ouzoud pour une balade et une pause déjeuner face aux chutes. Continuation par Azilal puis franchissement du col de Tizi N'Tirghist (2 629 m) jusqu'à la verdoyante vallée d'Aït Bougmez. Installation en auberge/gîte amazigh.",
+            "Départ de Marrakech vers le Haut Atlas avec arrêt aux spectaculaires cascades d'Ouzoud. Continuation par Azilal et les beaux paysages de montagne jusqu'à la vallée d'Aït Bougmez, puis installation dans votre hébergement traditionnel.",
         },
         {
           step: "Jour 2",
-          title: "Balade à Aït Bougmez : Grenier de Sidi Moussa & Villages en Pisé",
+          title: "Découverte des Villages d'Aït Bougmez",
           detail:
-            "Première journée de marche souple au cœur de la vallée : montée douce vers l'emblématique grenier collectif de Sidi Moussa pour un panorama sur tout Aït Bougmez, découverte des villages en pisé et déjeuner tranquille sous les noyers. Nuit en auberge/gîte.",
+            "Explorez les villages paisibles de la Vallée Heureuse, l'architecture amazighe en terre crue et la vie quotidienne des communautés locales lors de balades douces entre vergers et hameaux.",
         },
         {
           step: "Jour 3",
-          title: "Traces de Dinosaures, Vergers & Sentiers de la Vallée",
+          title: "Grenier de Sidi Moussa & Vues Panoramiques",
           detail:
-            "Deuxième journée de randonnée facile le long des canaux d'irrigation et des vergers de pommiers et noyers pour observer les empreintes fossiles de dinosaures, suivie de sentiers ruraux et d'un pique-nique à l'ombre des noyers. Nuit en auberge/gîte.",
+            "Visite du grenier collectif historique de Sidi Moussa, perché sur sa colline dominant la vallée. Profitez d'un panorama exceptionnel sur les montagnes et les villages tout en découvrant l'histoire de ce lieu emblématique.",
         },
         {
           step: "Jour 4",
-          title: "Architecture en Pisé, Hameaux d'Altitude & Accueil Local",
+          title: "Traces de Dinosaures & Culture Locale",
           detail:
-            "Troisième journée de balades à votre rythme pour admirer l'architecture traditionnelle en pisé, les ruelles de villages et les points de vue sur les sommets environnants, ponctuée de thés à la menthe. Dernière soirée conviviale en auberge/gîte à Aït Bougmez.",
+            "Découverte des célèbres empreintes fossiles de dinosaures et du patrimoine naturel et culturel de la vallée. Journée détendue mêlant visites de villages, rencontres avec les familles et hospitalité amazighe.",
         },
         {
           step: "Jour 5",
-          title: "Aït Bougmez → Aït Bouali → Vallée d'Aït Blal",
+          title: "Retour vers Marrakech via Imi n'Ifri",
           detail:
-            "Départ de la Vallée Heureuse par la belle route de montagne traversant les vallées voisines d'Aït Bouali et d'Aït Blal, avec arrêts panoramiques et courtes balades parmi les villages ocre et cultures en terrasses. Nuit en gîte local.",
-        },
-        {
-          step: "Jour 6",
-          title: "Aït Blal → Pont Naturel d'Imi n'Ifri (Demnate) → Marrakech",
-          detail:
-            "Route vers Demnate pour visiter à pied le spectaculaire pont naturel d'Imi n'Ifri et son canyon verdoyant, puis transfert retour vers Marrakech dans l'après-midi.",
+            "Après le petit-déjeuner, route retour à travers les paysages spectaculaires d'Aït Bouali et Aït Blal. Arrêt au pont naturel d'Imi n'Ifri près de Demnate avant de rejoindre Marrakech.",
         },
       ],
       de: [
         {
           step: "Tag 1",
-          title: "Marrakesch → Ouzoud-Wasserfälle → Azilal → Tizi N'Tirghist (2.629 m) → Aït Bougmez",
+          title: "Marrakesch → Ouzoud-Wasserfälle → Aït-Bougmez-Tal",
           detail:
-            "Morgendliche Abfahrt von Marrakesch zu den eindrucksvollen Ouzoud-Wasserfällen mit Spaziergang und Mittagspause. Weiterfahrt über Azilal und den Tizi N'Tirghist-Pass (2.629 m) hinab ins grüne Aït Bougmez-Tal. Ankunft in einer familiären Amazigh-Auberge/Gîte.",
+            "Abfahrt von Marrakesch in Richtung Hoher Atlas mit Stopp an den spektakulären Ouzoud-Wasserfällen. Weiterfahrt über Azilal und malerische Berglandschaften ins Aït-Bougmez-Tal und Einzug in Ihre gemütliche Unterkunft.",
         },
         {
           step: "Tag 2",
-          title: "Talwanderung Aït Bougmez: Speicher Sidi Moussa & Lehmdörfer",
+          title: "Entdeckung der Dörfer von Aït Bougmez",
           detail:
-            "Erster flexibel gestalteter Wandertag im Herzen des Tals: leichter Aufstieg zum bekannten Gemeinschaftsspeicher (Ighrem) Sidi Moussa mit weitem Talblick, Bummel durch Pisé-Lehmdörfer und Mittagessen im Schatten alter Walnussbäume. Übernachtung in der Auberge/Gîte.",
+            "Erkunden Sie die friedlichen Dörfer des Glücklichen Tals, traditionelle Lehmarchitektur und den Alltag der lokalen Gemeinschaften bei sanften Spaziergängen durch Obstgärten und Felder.",
         },
         {
           step: "Tag 3",
-          title: "Dinosaurierspuren, Obstgärten & ruhige Dorfpfade",
+          title: "Speicher Sidi Moussa & Panoramablick",
           detail:
-            "Zweiter gemütlicher Wandertag entlang kleiner Bewässerungskanäle und Apfel- und Walnussgärten zu den versteinerten Dinosaurierspuren des Tals. Picknick unter Walnussbäumen und Rückkehr zur Auberge/Gîte.",
+            "Besuch des historischen Gemeinschaftsspeichers Sidi Moussa hoch auf einem kegelförmigen Hügel über dem Tal. Genießen Sie weite Ausblicke auf die umliegenden Berge und Dörfer und erfahren Sie mehr über dieses besondere Kulturerbe.",
         },
         {
           step: "Tag 4",
-          title: "Pisé-Architektur, obere Weiler & Amazigh-Gastfreundschaft",
+          title: "Dinosaurierspuren & Lokale Kultur",
           detail:
-            "Dritter flexibler Wandertag in Ihrem Wunschtempo – mit Entdeckung jahrhundertealter Pisé-Architektur, malerischer Weiler und weiter Ausblicke auf die Gipfel des Hohen Atlas. Letzter Abend in der Auberge/Gîte in Aït Bougmez.",
+            "Entdecken Sie die berühmten versteinerten Dinosaurierspuren und weitere Natur- und Kulturschätze des Tals. Ein entspannter Tag mit Zeit für Dorfbesuche, Familienbegegnungen und Amazigh-Gastfreundschaft.",
         },
         {
           step: "Tag 5",
-          title: "Aït Bougmez → Aït Bouali → Aït Blal-Tal",
+          title: "Rückfahrt nach Marrakesch über Imi n'Ifri",
           detail:
-            "Fahrt aus dem „Glücklichen Tal“ über die aussichtsreiche Gebirgsstraße durch die Nachbartäler Aït Bouali und Aït Blal mit kleinen Spaziergängen und Fotostopps an roten Felsen und Bergdörfern. Übernachtung in einem lokalen Gîte.",
-        },
-        {
-          step: "Tag 6",
-          title: "Aït Blal → Naturbrücke Imi n'Ifri (Demnate) → Marrakesch",
-          detail:
-            "Weiterfahrt Richtung Demnate zur Erkundung der eindrucksvollen Naturbrücke Imi n'Ifri und ihrer grünen Schlucht, anschließend komfortable Rückfahrt nach Marrakesch.",
+            "Nach dem Frühstück Rückfahrt durch die eindrucksvollen Berglandschaften von Aït Bouali und Aït Blal mit Stopp an der Naturbrücke Imi n'Ifri bei Demnate, bevor es weiter nach Marrakesch geht.",
         },
       ],
       es: [
         {
           step: "Día 1",
-          title: "Marrakech → Cascadas de Ouzoud → Azilal → Tizi N'Tirghist (2.629 m) → Aït Bougmez",
+          title: "Marrakech a Aït Bougmez vía Cascadas de Ouzoud",
           detail:
-            "Salida por la mañana desde Marrakech hacia las espectaculares cascadas de Ouzoud para pasear y almorzar junto a los saltos de agua. Continuación por Azilal y cruce del puerto de Tizi N'Tirghist (2.629 m) hasta el verde valle de Aït Bougmez. Alojamiento en albergue/gîte amazigh.",
+            "Salida desde Marrakech hacia el Alto Atlas con parada en las espectaculares cascadas de Ouzoud. Continuación por Azilal y bellos paisajes de montaña hasta llegar al valle de Aït Bougmez y acomodarte en tu albergue.",
         },
         {
           step: "Día 2",
-          title: "Caminata en Aït Bougmez: Granero de Sidi Moussa y Aldeas de Adobe",
+          title: "Descubre las Aldeas de Aït Bougmez",
           detail:
-            "Primer día flexible de paseo por el corazón del valle: subida suave al emblemático granero colectivo de Sidi Moussa con vistas panorámicas, recorrido por pueblos de arquitectura en pisé y almuerzo a la sombra de los nogales. Noche en albergue/gîte.",
+            "Explora los tranquilos pueblos del Valle Feliz, descubre la arquitectura amazigh tradicional en adobe y conoce la vida cotidiana local mediante caminatas suaves entre huertos y aldeas.",
         },
         {
           step: "Día 3",
-          title: "Huellas de Dinosaurios, Huertos y Senderos Rurales",
+          title: "Granero de Sidi Moussa y Vistas Panorámicas",
           detail:
-            "Segundo día flexible caminando junto a acequias, manzanos y nogales para observar las huellas fósiles de dinosaurios del valle, seguido de tranquilos senderos entre aldeas y almuerzo campestre bajo los nogales. Noche en albergue/gîte.",
+            "Visita al histórico granero colectivo de Sidi Moussa, situado en lo alto de una colina con impresionantes vistas panorámicas de las montañas y aldeas mientras conoces su historia y patrimonio.",
         },
         {
           step: "Día 4",
-          title: "Arquitectura en Pisé, Aldeas Altas y Hospitalidad Amazigh",
+          title: "Huellas de Dinosaurios y Cultura Local",
           detail:
-            "Tercer día de caminatas adaptadas a tu ritmo para apreciar la arquitectura tradicional en tierra (pisé), miradores de montaña y encuentros locales alrededor de un té a la menta. Última cena en el albergue/gîte de Aït Bougmez.",
+            "Descubre las famosas huellas antiguas de dinosaurios y explora más del patrimonio natural y cultural del valle en una jornada relajada visitando aldeas y compartiendo con familias locales.",
         },
         {
           step: "Día 5",
-          title: "Aït Bougmez → Aït Bouali → Valle de Aït Blal",
+          title: "Regreso a Marrakech vía Imi n'Ifri",
           detail:
-            "Salida del Valle Feliz por la pintoresca ruta de montaña hacia los valles vecinos de Aït Bouali y Aït Blal, con paradas panorámicas y breves paseos entre laderas rojizas y aldeas en terrazas. Noche en gîte local.",
-        },
-        {
-          step: "Día 6",
-          title: "Aït Blal → Puente Natural de Imi n'Ifri (Demnate) → Marrakech",
-          detail:
-            "Continuación hacia Demnate para recorrer a pie el impresionante puente natural de roca de Imi n'Ifri y su garganta antes del traslado de regreso por la tarde a Marrakech.",
+            "Tras el desayuno, regreso hacia Marrakech atravesando los paisajes espectaculares de Aït Bouali y Aït Blal, con parada en el puente natural de roca de Imi n'Ifri cerca de Demnate.",
         },
       ],
       zh: [
         {
           step: "第 1 天",
-          title: "马拉喀什 → 乌祖德瀑布 → 阿齐拉勒 → 蒂齐恩提尔吉斯特山口（2,629米）→ 艾特布格梅兹",
+          title: "马拉喀什 → 乌祖德瀑布 → 艾特布格梅兹山谷",
           detail:
-            "清晨从马拉喀什出发前往气势磅礴的乌祖德瀑布漫步并享用午餐；随后经阿齐拉勒盘山翻越海拔 2,629 米的蒂齐恩提尔吉斯特山口，进入翠绿的艾特布格梅兹山谷，入住温馨的阿马齐格乡村旅舍/民宿。",
+            "从马拉喀什出发前往高阿特拉斯山，途中游览壮观的乌祖德大瀑布；随后经阿齐拉勒欣赏壮丽山景抵达艾特布格梅兹山谷，入住当地传统旅舍。",
         },
         {
           step: "第 2 天",
-          title: "艾特布格梅兹山谷漫步：西迪穆萨集体粮仓与夯土村落",
+          title: "探索艾特布格梅兹幸福山谷村落",
           detail:
-            "第一天灵活舒缓的山谷徒步：轻松登上山顶地标西迪穆萨集体粮仓（Ighrem）俯瞰全谷风光，穿行传统夯土村落，并在古老核桃树荫下享用新鲜烹制的午餐。夜宿山谷旅舍/民宿。",
+            "在“幸福山谷”静谧的传统村落中轻缓漫步，欣赏传统阿马齐格夯土建筑，感受山谷居民的日常节奏与热情待客之道。",
         },
         {
           step: "第 3 天",
-          title: "恐龙足迹化石、梯田果园与宁静乡间步道",
+          title: "西迪穆萨百年古粮仓与全景视野",
           detail:
-            "第二天灵活徒步，沿山间水渠与苹果园、核桃林前行，探访山谷中保存完好的恐龙足迹化石；沿静谧村间小径漫步并在核桃树下享用野餐。夜宿山谷旅舍/民宿。",
+            "探访矗立于山谷高处的历史地标——西迪穆萨集体粮仓，在了解古老历史文化的同时，饱览群山与夯土村落的 360° 全景画卷。",
         },
         {
           step: "第 4 天",
-          title: "夯土建筑美学、高处村落与阿马齐格家庭待客之道",
+          title: "恐龙足迹化石与当地人文体验",
           detail:
-            "第三天依您步调定制的山谷漫游：细赏历史悠久的夯土（Pisé）民居与村落巷道，在山麓观景台停留并做客品尝薄荷茶。当晚在艾特布格梅兹旅舍/民宿享用丰盛告别晚餐。",
+            "实地探访山谷中珍贵的远古恐龙足迹化石，悠闲漫游周边村落、拜访当地阿马齐格家庭，沉浸式体验山谷自然与人文遗产。",
         },
         {
           step: "第 5 天",
-          title: "艾特布格梅兹 → 艾特布阿利 → 艾特布拉勒山谷",
+          title: "经伊米恩伊夫里天然石桥返回马拉喀什",
           detail:
-            "告别幸福山谷，沿风景秀丽的山间公路经艾特布阿利与艾特布拉勒两座邻近河谷缓缓前行，沿途在红岩山坡与梯田村落间短途漫步观景。夜宿沿途传统乡村民宿。",
-        },
-        {
-          step: "第 6 天",
-          title: "艾特布拉勒 → 伊米恩伊夫里天然石桥（德姆纳特）→ 马拉喀什",
-          detail:
-            "前往德姆纳特附近的伊米恩伊夫里天然岩桥，徒步穿行于鬼斧神工的石灰岩拱桥与清幽峡谷之下，午后乘车舒适返回马拉喀什下榻处。",
+            "早餐后启程返程，穿越风景壮丽的艾特布阿利与艾特布拉勒山谷，在德姆纳特附近的伊米恩伊夫里天然岩石拱桥停留游览后返回马拉喀什。",
         },
       ],
     },
     included: {
       en: [
         "Private vehicle & driver from and back to Marrakech",
-        "Licensed local Amazigh guide throughout the valley discovery",
-        "5 nights in welcoming traditional village auberges and gîtes",
-        "Full-board meals during the valley program (including walnut-tree lunches)",
-        "Guided visits to Ouzoud Waterfalls, Sidi Moussa granary, dinosaur tracks & Imi n'Ifri",
+        "Licensed local Amazigh guide throughout the 5-day journey",
+        "4 nights in welcoming traditional village auberges and gîtes in Aït Bougmez",
+        "Full-board meals during the valley program",
+        "Guided visits to Ouzoud Waterfalls, Sidi Moussa granary, dinosaur footprints & Imi n'Ifri",
       ],
       fr: [
         "Véhicule privé avec chauffeur aller-retour depuis Marrakech",
-        "Guide amazigh local diplômé durant tout le séjour",
-        "5 nuits en auberges traditionnelles et gîtes de village chaleureux",
-        "Pension complète pendant le programme en vallée (dont déjeuners sous les noyers)",
+        "Guide amazigh local diplômé durant les 5 jours",
+        "4 nuits en auberges traditionnelles et gîtes de village chaleureux à Aït Bougmez",
+        "Pension complète pendant le programme en vallée",
         "Visites guidées d'Ouzoud, du grenier de Sidi Moussa, des traces de dinosaures et d'Imi n'Ifri",
       ],
       de: [
         "Privatfahrzeug & Fahrer ab und bis Marrakesch",
-        "Lizenzierter lokaler Amazigh-Guide während der gesamten Reise",
-        "5 Übernachtungen in authentischen Dorfauberges und Gîtes",
-        "Vollpension während des Talprogramms (inkl. Mittagessen unter Walnussbäumen)",
+        "Lizenzierter lokaler Amazigh-Guide während der gesamten 5-Tage-Reise",
+        "4 Übernachtungen in authentischen Dorfauberges und Gîtes in Aït Bougmez",
+        "Vollpension während des Talprogramms",
         "Geführte Besuche der Ouzoud-Wasserfälle, Sidi Moussa, Dinosaurierspuren & Imi n'Ifri",
       ],
       es: [
         "Vehículo privado con conductor ida y vuelta desde Marrakech",
-        "Guía local amazigh titulado durante todo el recorrido",
-        "5 noches en acogedores albergues tradicionales y casas rurales (gîtes)",
-        "Pensión completa durante el programa en el valle (incluidos almuerzos bajo los nogales)",
+        "Guía local amazigh titulado durante todo el recorrido de 5 días",
+        "4 noches en acogedores albergues tradicionales y casas rurales (gîtes) en Aït Bougmez",
+        "Pensión completa durante el programa en el valle",
         "Visitas guiadas a Ouzoud, granero de Sidi Moussa, huellas de dinosaurios e Imi n'Ifri",
       ],
       zh: [
         "马拉喀什往返私人专车及专业司机",
-        "全程持证当地阿马齐格向导陪同",
-        "5 晚地道传统山谷旅舍与村落民宿住宿",
-        "山谷行程期间全程三餐（含核桃树下特色午餐）",
+        "5 天全程持证当地阿马齐格向导陪同",
+        "艾特布格梅兹 4 晚地道传统山谷旅舍与村落民宿住宿",
+        "山谷行程期间全程三餐",
         "乌祖德瀑布、西迪穆萨粮仓、恐龙足迹与伊米恩伊夫里石桥向导游览",
       ],
     },
     excluded: {
       en: [
-        "International flights & Marrakech hotel nights before or after the tour",
+        "International flights & Marrakech hotel/riad nights before or after the tour",
         "Travel and personal medical insurance",
         "Bottled drinks, personal purchases & optional gratuities",
       ],
       fr: [
-        "Vols internationaux et nuits d'hôtel à Marrakech avant ou après le circuit",
+        "Vols internationaux et nuits d'hôtel/riad à Marrakech avant ou après le circuit",
         "Assurance voyage et médicale personnelle",
         "Boissons en bouteille, achats personnels et pourboires facultatifs",
       ],
       de: [
-        "Internationale Flüge & Hotelnächte in Marrakesch vor oder nach der Tour",
+        "Internationale Flüge & Hotel-/Riad-Nächte in Marrakesch vor oder nach der Tour",
         "Reise- und Auslandskrankenversicherung",
         "Abgefüllte Getränke, persönliche Einkäufe & freiwillige Trinkgelder",
       ],
       es: [
-        "Vuelos internacionales y noches de hotel en Marrakech antes o después",
+        "Vuelos internacionales y noches de hotel/riad en Marrakech antes o después",
         "Seguro de viaje y cobertura médica personal",
         "Bebidas embotelladas, compras personales y propinas opcionales",
       ],
       zh: [
-        "国际机票及行程前后马拉喀什酒店住宿",
+        "国际机票及行程前后马拉喀什市区酒店/庭院旅馆住宿",
         "个人旅行及医疗保险",
         "瓶装饮料、个人消费及自愿小费",
       ],
     },
     goodToKnow: {
       en: [
-        "The three days in Aït Bougmez are completely flexible—walks can be kept gentle and cultural or extended onto higher valley ridges.",
-        "Ideal for families, couples, and travelers looking for authentic Amazigh village life without technical climbs.",
-        "Stays are in clean, family-run auberges/gîtes; base EUR pricing adapts to group size and travel season.",
+        "Walking level: Gentle walks with flexible distances. No previous trekking experience is required.",
+        "Ideal for couples, families, older travelers, and anyone who wants to discover the High Atlas without demanding mountain trekking.",
+        "Marrakech hotel nights before and after the trip are booked separately by travelers; we pick you up directly from your Marrakech hotel or riad on Day 1.",
       ],
       fr: [
-        "Les trois jours à Aït Bougmez sont entièrement modulables : balades douces culturelles ou randonnées plus longues sur les crêtes voisines.",
-        "Idéal pour les familles, couples et voyageurs en quête d'une immersion amazighe authentique sans difficulté technique.",
-        "Hébergement en auberges et gîtes familiaux authentiques ; le tarif en EUR s'adapte à la taille du groupe et à la saison.",
+        "Niveau de marche : balades douces avec distances flexibles. Aucune expérience préalable en trekking n'est requise.",
+        "Idéal pour les couples, familles, voyageurs seniors et tous ceux qui souhaitent découvrir le Haut Atlas sans randonnée exigeante.",
+        "Les nuits d'hôtel à Marrakech avant et après le séjour restent à votre charge ; prise en charge directe devant votre hôtel ou riad le Jour 1.",
       ],
       de: [
-        "Die drei Tage in Aït Bougmez sind flexibel – die Wanderungen können entspannt kulturell oder etwas ausgedehnter gestaltet werden.",
-        "Ideal für Familien, Paare und Reisende, die authentisches Amazigh-Dorfleben ohne technische Bergpassagen erleben möchten.",
-        "Übernachtung in gepflegten familiären Auberges/Gîtes; der EUR-Basispreis richtet sich nach Gruppengröße und Saison.",
+        "Schwierigkeitsgrad: Gemütliche Spaziergänge mit flexiblen Distanzen. Keine vorherige Trekking-Erfahrung erforderlich.",
+        "Ideal für Paare, Familien, ältere Reisende und alle, die den Hohen Atlas ohne anstrengende Bergtouren erleben möchten.",
+        "Hotelnächte in Marrakesch vor und nach der Reise werden separat gebucht; wir holen Sie an Tag 1 direkt an Ihrem Hotel oder Riad ab.",
       ],
       es: [
-        "Los tres días en Aït Bougmez son totalmente flexibles: las caminatas pueden ser suaves y culturales o algo más largas por los alrededores.",
-        "Ideal para familias, parejas y viajeros que buscan la vida auténtica de las aldeas amazigh sin ascensiones técnicas.",
-        "Alojamiento en acogedores albergues y gîtes familiares; el precio base en EUR se ajusta según el tamaño del grupo y la temporada.",
+        "Nivel de caminata: paseos suaves con distancias flexibles. No se requiere experiencia previa en trekking.",
+        "Ideal para parejas, familias, viajeros mayores y cualquiera que desee descubrir el Alto Atlas sin caminatas exigentes.",
+        "Las noches de hotel en Marrakech antes y después se reservan aparte; te recogemos directamente en tu hotel o riad el Día 1.",
       ],
       zh: [
-        "艾特布格梅兹的三天徒步安排高度灵活，既可选择轻松的文化村落漫步，也可延伸至视野开阔的山麓步道。",
-        "非常适合家庭亲子、情侣及希望深入体验真实阿马齐格村落生活、无需高难度攀登的旅行者。",
-        "全程入住整洁温馨的家族经营旅舍/民宿；欧元基准价可根据同行人数与出行季节灵活调整。",
+        "步行难度：轻松舒缓漫步，距离灵活可调，无需任何徒步登山经验。",
+        "非常适合情侣、家庭亲子、年长旅客以及希望轻松感受高阿特拉斯风光与文化的旅行者。",
+        "行程前后的马拉喀什市区酒店由旅客自行预订；第 1 天早上我们将直接前往您的马拉喀什酒店或庭院旅馆接您出发。",
       ],
     },
   },
@@ -2368,9 +2378,9 @@ const rawExcursions: RawExcursion[] = [
       "/images/gallery/sahara-oasis-shrubs-camel-trek.jpg",
       "/images/gallery/sahara-guide-walking-with-camels.jpg",
       "/images/gallery/sahara-loaded-camels-dune-crest.jpg",
-      "/images/gallery/sahara-sunlit-orange-dune-shrub.jpg",
-      "/images/gallery/sahara-sandfish-skink-desert-wildlife.jpg",
-      "/images/gallery/high-atlas-earthen-kasbah-towers.jpg",
+      "/images/gallery/ait-benhaddou-unesco-ksar-river-view.jpg",
+      "/images/gallery/ait-benhaddou-ksar-blue-sky-palms.jpg",
+      "/images/gallery/ait-benhaddou-archway-berber-carpets.jpg",
     ],
     featured: true,
     title: {
@@ -3169,11 +3179,11 @@ const rawExcursions: RawExcursion[] = [
       zh: "中等",
     },
     overnightStyle: {
-      en: "Aït Imi & Boutaghrar Gîtes, Mountain Bivouacs & Marrakech Hotel",
-      fr: "Gîtes d'Aït Imi & Boutaghrar, Bivouacs & Hôtel à Marrakech",
-      de: "Gîtes in Aït Imi & Boutaghrar, Bergbiwaks & Hotel in Marrakesch",
-      es: "Gîtes en Aït Imi y Boutaghrar, Vivacs de Montaña y Hotel en Marrakech",
-      zh: "艾特伊米与布塔格拉尔山村旅舍、高山营地与马拉喀什酒店",
+      en: "Aït Imi & Boutaghrar Gîtes + Mountain Bivouacs",
+      fr: "Gîtes d'Aït Imi & Boutaghrar + Bivouacs en Montagne",
+      de: "Gîtes in Aït Imi & Boutaghrar + Bergbiwaks",
+      es: "Gîtes en Aït Imi y Boutaghrar + Vivacs de Montaña",
+      zh: "艾特伊米与布塔格拉尔山村旅舍 + 高山营地",
     },
     summary: {
       en: "Traverse from the Central High Atlas to the warm southern slopes through the remote Ouzighimt Valley — one of Morocco's most authentic valleys of earthen villages and terraced fields. Cross Col d'Aït Imi (2,905m), descend Oulilimt's fairy chimneys, wade through the dramatic Achaabou river gorges, and emerge into the red-cliff oasis of Boutaghrar and the Valley of Roses.",
@@ -3480,67 +3490,67 @@ const rawExcursions: RawExcursion[] = [
       en: [
         "Certified local mountain guide, expedition cook, and muleteers with pack mules",
         "All private ground transfers (Marrakech → Aït Bougmez & Boutaghrar → Marrakech via Ouarzazate)",
-        "Full-board meals throughout the mountain trek (Days 1–7 mountain stages)",
-        "Accommodations: Aït Imi gîte, scenic mountain bivouacs (tents & mattresses), Boutaghrar gîte & 1 night hotel in Marrakech",
+        "Full-board meals throughout the mountain trek",
+        "Mountain accommodations: Aït Imi gîte, scenic mountain bivouacs (tents & mattresses), and Boutaghrar gîte",
         "Complete camp logistics and kitchen team",
       ],
       fr: [
         "Guide de montagne diplômé, cuisinier d'expédition et muletiers avec mulets de bât",
         "Tous les transferts routiers (Marrakech → Aït Bougmez & Boutaghrar → Marrakech par Ouarzazate)",
         "Pension complète pendant toute la randonnée en montagne",
-        "Hébergements : gîte à Aït Imi, bivouacs en montagne (tentes & matelas), gîte à Boutaghrar et 1 nuit en hôtel à Marrakech",
+        "Hébergements durant le trek : gîte à Aït Imi, bivouacs en montagne (tentes & matelas) et gîte à Boutaghrar",
         "Organisation logistique et matériel collectif de campement",
       ],
       de: [
         "Zertifizierter Bergführer, Expeditionskoch sowie Maultiertreiber und Packmaultiere",
         "Alle privaten Transfers (Marrakesch → Aït Bougmez & Boutaghrar → Marrakesch über Ouarzazate)",
         "Vollpension während der gesamten Gebirgsdurchquerung",
-        "Unterkünfte: Gîte in Aït Imi, Bergbiwaks (Zelte & Matten), Gîte in Boutaghrar & 1 Hotelübernachtung in Marrakesch",
+        "Unterkünfte während des Treks: Gîte in Aït Imi, Bergbiwaks (Zelte & Matten) und Gîte in Boutaghrar",
         "Komplette Camp- und Küchenlogistik",
       ],
       es: [
         "Guía de montaña certificado, cocinero de expedición y muleros con mulas de carga",
         "Todos los traslados terrestres (Marrakech → Aït Bougmez y Boutaghrar → Marrakech vía Ouarzazate)",
         "Pensión completa durante todas las jornadas de trekking en montaña",
-        "Alojamientos: gîte en Aït Imi, vivacs de montaña (tiendas y colchonetas), gîte en Boutaghrar y 1 noche de hotel en Marrakech",
+        "Alojamientos durante el trek: gîte en Aït Imi, vivacs de montaña (tiendas y colchonetas) y gîte en Boutaghrar",
         "Logística completa de campamento y cocina",
       ],
       zh: [
         "持证当地高山向导、专属营地厨师及骡队与骡夫全程行李托运",
         "全程专车接驳（马拉喀什 → 艾特布格梅兹，布塔格拉尔经瓦尔扎扎特返回马拉喀什）",
         "山地徒步全程三餐（全膳食）",
-        "全程住宿：艾特伊米旅舍、高山露营营地（含帐篷睡垫）、布塔格拉尔旅舍及马拉喀什 1 晚酒店",
+        "徒步全程住宿：艾特伊米旅舍、高山露营营地（含帐篷睡垫）及布塔格拉尔旅舍",
         "全套营地后勤与餐厨支持",
       ],
     },
     excluded: {
       en: [
         "International flights",
-        "Meals in Marrakech",
+        "Hotel/riad nights and meals in Marrakech before or after the trek",
         "Bottled drinks, personal expenses, and travel/medical insurance",
         "Tips for the local guide, cook, muleteers, and driver",
       ],
       fr: [
         "Vols internationaux",
-        "Repas à Marrakech",
+        "Nuits d'hôtel/riad et repas à Marrakech avant ou après le trek",
         "Boissons, dépenses personnelles et assurance voyage / rapatriement",
         "Pourboires pour l'équipe locale (guide, cuisinier, muletiers, chauffeur)",
       ],
       de: [
         "Internationale Flüge",
-        "Mahlzeiten in Marrakesch",
+        "Hotel-/Riad-Nächte und Mahlzeiten in Marrakesch vor oder nach dem Trek",
         "Getränke, persönliche Ausgaben sowie Reise- und Krankenversicherung",
         "Trinkgelder für Guide, Koch, Maultiertreiber und Fahrer",
       ],
       es: [
         "Vuelos internacionales",
-        "Comidas en Marrakech",
+        "Noches de hotel/riad y comidas en Marrakech antes o después del trek",
         "Bebidas, gastos personales y seguro de viaje / médico",
         "Propinas para el guía, cocinero, muleros y conductor",
       ],
       zh: [
         "国际往返机票",
-        "马拉喀什市区内餐食",
+        "徒步前后马拉喀什市区酒店/庭院旅馆住宿及餐食",
         "瓶装饮料、个人消费及旅行/医疗保险",
         "当地向导、厨师、骡夫及司机小费",
       ],
@@ -3625,11 +3635,11 @@ const rawExcursions: RawExcursion[] = [
       zh: "挑战级",
     },
     overnightStyle: {
-      en: "Marrakech Medina Riad, Mountain Camps & Aït Bougmez Village House",
-      fr: "Riad en Médina à Marrakech, Bivouacs & Maison de Village à Aït Bougmez",
-      de: "Medina-Riad in Marrakesch, Bergcamps & Dorfhaus in Aït Bougmez",
-      es: "Riad en Marrakech, Campamentos de Montaña y Casa Rural en Aït Bougmez",
-      zh: "马拉喀什麦地那庭院、高山营地与艾特布格梅兹村舍",
+      en: "High-Altitude Mountain Camps & Aït Bougmez Village House",
+      fr: "Bivouacs d'Altitude & Maison de Village à Aït Bougmez",
+      de: "Hochgebirgs-Camps & Dorfhaus in Aït Bougmez",
+      es: "Campamentos de Alta Montaña y Casa Rural en Aït Bougmez",
+      zh: "高山露营营地与艾特布格梅兹村舍",
     },
     summary: {
       en: "Climb Ighil M'Goun (Amsoud, 4,071m), one of Morocco's highest summits, on a spectacular circular ridge trek starting and finishing in the mud-brick villages of the Aït Bougmez Valley. Acclimatize over Aghoury Pass (3,400m) and Tarkedit Plateau, walk the panoramic non-technical summit crest, cross Aït Imi Pass, and celebrate on the return drive with lunch beside the Ouzoud Waterfalls.",
@@ -3931,35 +3941,30 @@ const rawExcursions: RawExcursion[] = [
       en: [
         "Certified High Atlas mountain guide, expedition cook, and muleteers with pack mules",
         "Private round-trip transfers between Marrakech, Aït Bougmez, and Ouzoud Waterfalls",
-        "2 nights in a traditional Marrakech medina riad (Day 1 & Day 7)",
         "4 nights in scenic mountain camps (tents & mattresses) + 1 night in an Aït Bougmez village house",
         "Full-board meals during the mountain trek + celebratory lunch stop at Ouzoud Waterfalls",
       ],
       fr: [
         "Guide de haute montagne diplômé, cuisinier d'expédition et muletiers avec mulets de bât",
         "Transferts privés aller-retour entre Marrakech, Aït Bougmez et les cascades d'Ouzoud",
-        "2 nuits en riad traditionnel dans la médina de Marrakech (Jours 1 et 7)",
         "4 nuits en camps de montagne (tentes & matelas) + 1 nuit en maison de village à Aït Bougmez",
         "Pension complète pendant tout le trek + déjeuner aux cascades d'Ouzoud sur la route retour",
       ],
       de: [
         "Zertifizierter Hochgebirgsführer, Expeditionskoch sowie Maultiertreiber mit Packmaultieren",
         "Private Hin- und Rücktransfers zwischen Marrakesch, Aït Bougmez und den Ouzoud-Wasserfällen",
-        "2 Nächte in einem traditionellen Medina-Riad in Marrakesch (Tag 1 & Tag 7)",
         "4 Nächte in Bergcamps (Zelte & Schlafmatten) + 1 Nacht in einem Dorfhaus in Aït Bougmez",
         "Vollpension während des gesamten Trekkings inkl. Mittagessen an den Ouzoud-Wasserfällen",
       ],
       es: [
         "Guía de alta montaña certificado, cocinero de expedición y muleros con mulas de carga",
         "Traslados privados ida y vuelta entre Marrakech, Aït Bougmez y las cascadas de Ouzoud",
-        "2 noches en riad tradicional en la medina de Marrakech (Días 1 y 7)",
         "4 noches en campamentos de montaña (tiendas y colchonetas) + 1 noche en casa tradicional en Aït Bougmez",
         "Pensión completa durante todo el trekking + almuerzo en las cascadas de Ouzoud",
       ],
       zh: [
         "持证高阿特拉斯高山向导、随队厨师及骡队全程托运行李",
         "马拉喀什往返艾特布格梅兹及乌祖德瀑布全程专车接驳",
-        "马拉喀什麦地那传统庭院旅馆 2 晚住宿（第 1 晚及第 7 晚）",
         "4 晚高山营地露营（含帐篷与睡垫）+ 1 晚艾特布格梅兹当地村舍住宿",
         "高山徒步全程三餐及返程乌祖德瀑布庆功午餐",
       ],
@@ -3967,27 +3972,27 @@ const rawExcursions: RawExcursion[] = [
     excluded: {
       en: [
         "International flights and personal travel/high-altitude medical insurance",
-        "City dinners in Marrakech (Days 1 & 7)",
+        "Hotel/riad nights and city meals in Marrakech before or after the trek",
         "Personal trekking gear, warm sleeping bag, bottled drinks, and team tips",
       ],
       fr: [
         "Vols internationaux et assurance voyage / haute altitude",
-        "Dîners libres en ville à Marrakech (Jours 1 et 7)",
+        "Nuits d'hôtel/riad et repas à Marrakech avant ou après le trek",
         "Équipement personnel de randonnée, sac de couchage chaud, boissons et pourboires",
       ],
       de: [
         "Internationale Flüge sowie persönliche Reise- und Höhen-Krankenversicherung",
-        "Abendessen in Marrakesch (Tag 1 & Tag 7)",
+        "Hotel-/Riad-Nächte und Mahlzeiten in Marrakesch vor oder nach dem Trek",
         "Persönliche Trekkingausrüstung, warmer Schlafsack, Getränke und Trinkgelder",
       ],
       es: [
         "Vuelos internacionales y seguro personal de viaje / alta montaña",
-        "Cenas en la ciudad de Marrakech (Días 1 y 7)",
+        "Noches de hotel/riad y comidas en Marrakech antes o después del trek",
         "Equipo personal de trekking, saco de dormir cálido, bebidas y propinas",
       ],
       zh: [
         "国际往返机票及个人旅行/高海拔医疗保险",
-        "马拉喀什市区内晚餐（第 1 晚与第 7 晚）",
+        "徒步前后马拉喀什市区酒店/庭院旅馆住宿及餐食",
         "个人登山装备、保暖睡袋、瓶装饮品及团队小费",
       ],
     },
@@ -4031,7 +4036,7 @@ const rawExcursions: RawExcursion[] = [
       "/images/gallery/mgoun-gorges-towering-canyon-corridor.jpg",
       "/images/gallery/ait-bougmez-happy-valley-overlook.jpg",
       "/images/gallery/ouzoud-waterfalls-boats-plunge-pool.jpg",
-      "/images/gallery/ait-bougmez-valley-floor-trekkers.jpg",
+      "/images/gallery/ait-benhaddou-unesco-ksar-river-view.jpg",
       "/images/gallery/high-atlas-loaded-white-pack-mule.jpg",
     ],
     featured: true,
@@ -4757,11 +4762,11 @@ const rawExcursions: RawExcursion[] = [
       zh: "中等",
     },
     overnightStyle: {
-      en: "Marrakech & Essaouira Riads + Coastal Bivouac Camps",
-      fr: "Riads à Marrakech & Essaouira + Bivouacs Côtiers",
-      de: "Riads in Marrakesch & Essaouira + Küstenbiwaks",
-      es: "Riads en Marrakech y Essaouira + Vivacs Costeros",
-      zh: "马拉喀什与索维拉庭院旅馆 + 大西洋海滨营地",
+      en: "Coastal Bivouac Camps + Essaouira Medina Riad",
+      fr: "Bivouacs Côtiers + Riad à Essaouira",
+      de: "Küstenbiwaks + Riad in Essaouira",
+      es: "Vivacs Costeros + Riad en Essaouira",
+      zh: "大西洋海滨营地 + 索维拉庭院旅馆",
     },
     summary: {
       en: "Walk Morocco's wild Atlantic coast south of historic Essaouira (ancient Mogador) through the land of the Haha Amazigh tribe and rare argan forests. Enjoy a mild year-round 20–25°C climate as pack camels carry camp gear along deserted beaches, Ihihane villages, wind-sculpted sea cliffs, and a freshwater waterfall bivouac before arriving beneath Essaouira's ramparts.",
@@ -5072,7 +5077,7 @@ const rawExcursions: RawExcursion[] = [
         "Pack camels and camel drivers transporting luggage & camp gear along the coast",
         "Full-board meals during the coastal trek (breakfasts, lunches, and dinners)",
         "4 nights in scenic coastal bivouac camps (tents & camp mattresses provided)",
-        "Comfortable hotel or riad stays: 2 nights in Marrakech & 1 night in Essaouira",
+        "1 night in a comfortable traditional riad in Essaouira",
       ],
       fr: [
         "Services d'un guide local diplômé accompagnant tout le séjour",
@@ -5081,7 +5086,7 @@ const rawExcursions: RawExcursion[] = [
         "Dromadaires de bât et chameliers pour le portage des bagages et du camp sur la côte",
         "Pension complète pendant toute la randonnée côtière",
         "4 nuits en bivouacs côtiers (tentes et matelas fournis)",
-        "Hébergement en hôtel ou riad confortable : 2 nuits à Marrakech et 1 nuit à Essaouira",
+        "1 nuit en riad traditionnel confortable à Essaouira",
       ],
       de: [
         "Zertifizierter lokaler Wanderführer für die gesamte Tour",
@@ -5090,7 +5095,7 @@ const rawExcursions: RawExcursion[] = [
         "Packkamele und Kamelführer für Gepäck- und Camp-Transport entlang der Küste",
         "Vollpension während der gesamten Küstenwanderung",
         "4 Nächte in traumhaften Küstenbiwaks (Zelte & Schlafmatten inklusive)",
-        "Komfortable Hotel- oder Riad-Unterkunft: 2 Nächte in Marrakesch & 1 Nacht in Essaouira",
+        "1 Nacht in einem komfortablen traditionellen Riad in Essaouira",
       ],
       es: [
         "Servicios de guía local certificado durante todo el recorrido",
@@ -5099,7 +5104,7 @@ const rawExcursions: RawExcursion[] = [
         "Dromedarios de carga y camelleros para el transporte de equipaje y campamento",
         "Pensión completa durante toda la travesía costera",
         "4 noches en vivacs costeros (tiendas y colchonetas incluidas)",
-        "Alojamiento en hotel o riad confortable: 2 noches en Marrakech y 1 noche en Essaouira",
+        "1 noche en un confortable riad tradicional en Essaouira",
       ],
       zh: [
         "全程资深当地专业向导陪同讲解",
@@ -5108,35 +5113,40 @@ const rawExcursions: RawExcursion[] = [
         "海岸徒步全程骆驼驼队及牵驼人负责行李与营地装备运输",
         "海岸徒步期间全程三餐（全膳食）",
         "4 晚大西洋海滨精选营地露营（含帐篷与防潮睡垫）",
-        "舒适酒店或传统庭院住宿：马拉喀什 2 晚 + 索维拉 1 晚",
+        "索维拉传统庭院旅馆 1 晚舒适住宿",
       ],
     },
     excluded: {
       en: [
+        "Hotel/riad nights in Marrakech before or after the trek",
         "Meals in the cities of Marrakech and Essaouira",
         "Bottled drinks and personal beverages",
         "Tips for the local guide, cook, and camel team",
         "International flights and personal travel/medical insurance",
       ],
       fr: [
+        "Nuits d'hôtel/riad à Marrakech avant ou après le trek",
         "Repas en ville à Marrakech et à Essaouira",
         "Boissons et dépenses personnelles",
         "Pourboires pour l'équipe locale (guide, cuisinier, chameliers)",
         "Vols internationaux et assurance voyage / rapatriement",
       ],
       de: [
+        "Hotel-/Riad-Nächte in Marrakesch vor oder nach dem Trek",
         "Mahlzeiten in den Städten Marrakesch und Essaouira",
         "Getränke und persönliche Ausgaben",
         "Trinkgelder für das lokale Team (Guide, Koch, Kamelführer)",
         "Internationale Flüge sowie persönliche Reise- und Krankenversicherung",
       ],
       es: [
+        "Noches de hotel/riad en Marrakech antes o después del trek",
         "Comidas en las ciudades de Marrakech y Essaouira",
         "Bebidas y gastos personales",
         "Propinas para el equipo local (guía, cocinero y camelleros)",
         "Vuelos internacionales y seguro personal de viaje / médico",
       ],
       zh: [
+        "徒步前后马拉喀什市区酒店/庭院旅馆住宿",
         "马拉喀什与索维拉市区内的个人餐食",
         "瓶装饮料及个人消费",
         "当地向导、厨师及驼队小费",
@@ -5255,49 +5265,67 @@ export function getExperiencePillarBySlug(
   };
 }
 
-export function getLocalizedExcursions(locale: Locale): ExcursionItem[] {
+export function getLocalizedExcursions(
+  locale: Locale,
+  options?: { includeHidden?: boolean }
+): ExcursionItem[] {
   const pillars = getExperiencePillars(locale);
   const labelMap = new Map(pillars.map((p) => [p.slug, p.title]));
+  const includeHidden = Boolean(options?.includeHidden);
 
-  return rawExcursions.map((item) => {
-    const readiness = EXCURSION_READINESS_BY_SLUG[item.slug];
-    return {
-      id: item.id,
-      slug: item.slug,
-      category: item.category,
-      categoryLabel: labelMap.get(item.category) || item.category,
-      priceEur: item.priceEur,
-      image: item.image,
-      ...(item.galleryImages ? { galleryImages: item.galleryImages } : {}),
-      featured: item.featured,
-      title: item.title[locale],
-      duration: item.duration[locale],
-      location: item.location[locale],
-      groupType: item.groupType[locale],
-      difficulty: item.difficulty[locale],
-      difficultyLevel:
-        readiness?.difficultyLevel ||
-        normalizeDifficultyLevel(item.difficulty.en),
-      overnightStyle: item.overnightStyle?.[locale],
-      maxAltitudeMeters: readiness?.maxAltitudeMeters,
-      bestSeasons:
-        readiness?.bestSeasons || normalizeSeasons(undefined, item.category),
-      gearChecklist:
-        item.gearChecklist?.[locale] ||
-        getDefaultGearChecklist(item.category, locale),
-      summary: item.summary[locale],
-      seoDescription: item.summary[locale],
-      highlights: item.highlights[locale],
-      itinerary: item.itinerary[locale],
-      included: item.included[locale],
-      excluded: item.excluded[locale],
-      goodToKnow: item.goodToKnow?.[locale],
-    };
-  });
+  return rawExcursions
+    .filter((item) => includeHidden || item.defaultActive !== false)
+    .map((item) => {
+      const readiness = EXCURSION_READINESS_BY_SLUG[item.slug];
+      return {
+        id: item.id,
+        slug: item.slug,
+        category: item.category,
+        categoryLabel: labelMap.get(item.category) || item.category,
+        priceEur: item.priceEur,
+        ...(item.groupDiscountStepEur !== undefined
+          ? { groupDiscountStepEur: item.groupDiscountStepEur }
+          : {}),
+        ...(item.soloSupplementEur !== undefined
+          ? { soloSupplementEur: item.soloSupplementEur }
+          : {}),
+        defaultActive: item.defaultActive !== false,
+        image: item.image,
+        ...(item.galleryImages ? { galleryImages: item.galleryImages } : {}),
+        featured: item.featured,
+        title: item.title[locale],
+        duration: item.duration[locale],
+        location: item.location[locale],
+        groupType: item.groupType[locale],
+        difficulty: item.difficulty[locale],
+        difficultyLevel:
+          readiness?.difficultyLevel ||
+          normalizeDifficultyLevel(item.difficulty.en),
+        overnightStyle: item.overnightStyle?.[locale],
+        maxAltitudeMeters: readiness?.maxAltitudeMeters,
+        bestSeasons:
+          readiness?.bestSeasons || normalizeSeasons(undefined, item.category),
+        gearChecklist:
+          item.gearChecklist?.[locale] ||
+          getDefaultGearChecklist(item.category, locale),
+        summary: item.summary[locale],
+        seoDescription: item.summary[locale],
+        highlights: item.highlights[locale],
+        itinerary: item.itinerary[locale],
+        included: item.included[locale],
+        excluded: item.excluded[locale],
+        goodToKnow: item.goodToKnow?.[locale],
+      };
+    });
 }
 
-export function getAllExcursionSlugs(): string[] {
-  return rawExcursions.map((e) => e.slug);
+export function getAllExcursionSlugs(options?: {
+  includeHidden?: boolean;
+}): string[] {
+  const includeHidden = Boolean(options?.includeHidden);
+  return rawExcursions
+    .filter((e) => includeHidden || e.defaultActive !== false)
+    .map((e) => e.slug);
 }
 
 /**
@@ -5329,6 +5357,12 @@ export function getSeedExcursionDocs() {
       gearChecklist:
         item.gearChecklist || getDefaultGearChecklist(item.category, "en"),
       priceEur: item.priceEur,
+      ...(item.groupDiscountStepEur !== undefined
+        ? { groupDiscountStepEur: item.groupDiscountStepEur }
+        : {}),
+      ...(item.soloSupplementEur !== undefined
+        ? { soloSupplementEur: item.soloSupplementEur }
+        : {}),
       image: item.image,
       ...(item.galleryImages ? { galleryImages: item.galleryImages } : {}),
       summary: item.summary,
@@ -5337,7 +5371,7 @@ export function getSeedExcursionDocs() {
       included: item.included,
       excluded: item.excluded,
       ...(item.goodToKnow ? { goodToKnow: item.goodToKnow } : {}),
-      active: true,
+      active: item.defaultActive !== false,
       featured: Boolean(item.featured),
       order: idx + 1,
     };

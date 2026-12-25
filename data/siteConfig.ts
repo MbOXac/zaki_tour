@@ -12,7 +12,10 @@ export const siteConfig = {
   phoneDisplay: "+212 6 59 39 98 91",
   whatsappRaw: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+212659399891",
   instagram: cleanSocialUrl(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
-  facebook: cleanSocialUrl(process.env.NEXT_PUBLIC_FACEBOOK_URL),
+  facebook: cleanSocialUrl(
+    process.env.NEXT_PUBLIC_FACEBOOK_URL ||
+      "https://www.facebook.com/share/154xCqqz4Pa/?mibextid=wwXIfr"
+  ),
   tripadvisor: cleanSocialUrl(process.env.NEXT_PUBLIC_TRIPADVISOR_URL),
   colors: {
     forest: "#173D32",

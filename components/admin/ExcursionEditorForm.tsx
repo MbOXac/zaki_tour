@@ -20,10 +20,12 @@ import {
   type SeasonKey,
 } from "@/lib/readiness";
 import {
+  formatAdminMoney,
   fromEur,
   toEur,
   type AdminCurrency,
 } from "@/components/admin/adminCurrency";
+import { calculatePerPersonEur } from "@/components/TripStickyBookingCard";
 import type {
   AdminExcursion,
   AdminExcursionLocaleFields,
@@ -44,6 +46,8 @@ export interface ExcursionEditorPayload {
   maxAltitudeMeters?: number;
   bestSeasons: SeasonKey[];
   priceDisplay: number;
+  groupDiscountStepDisplay: number;
+  soloSupplementDisplay?: number;
   image: string;
   galleryImages: string[];
   featured: boolean;
@@ -230,18 +234,37 @@ export default function ExcursionEditorForm({
   const [priceDisplay, setPriceDisplay] = useState(() =>
     String(fromEur(initialExcursion?.priceEur ?? 75, adminCurrency, rates))
   );
+  const [discountStepDisplay, setDiscountStepDisplay] = useState(() =>
+    String(
+      fromEur(
+        initialExcursion?.groupDiscountStepEur ?? 15,
+        adminCurrency,
+        rates
+      )
+    )
+  );
+  const [soloExtraDisplay, setSoloExtraDisplay] = useState(() =>
+    initialExcursion?.soloSupplementEur !== undefined
+      ? String(
+          fromEur(initialExcursion.soloSupplementEur, adminCurrency, rates)
+        )
+      : ""
+  );
   const prevCurrencyRef = useRef<AdminCurrency>(adminCurrency);
 
   useEffect(() => {
     const prevCurrency = prevCurrencyRef.current;
     if (prevCurrency === adminCurrency) return;
     prevCurrencyRef.current = adminCurrency;
-    setPriceDisplay((raw) => {
+    const convertInput = (raw: string) => {
       const num = Number(raw);
       if (!raw.trim() || !Number.isFinite(num)) return raw;
       const eurVal = toEur(num, prevCurrency, rates);
       return String(fromEur(eurVal, adminCurrency, rates));
-    });
+    };
+    setPriceDisplay(convertInput);
+    setDiscountStepDisplay(convertInput);
+    setSoloExtraDisplay(convertInput);
   }, [adminCurrency, rates]);
   const [difficultyLevel, setDifficultyLevel] = useState<DifficultyLevel>(
     initialExcursion?.difficultyLevel || "moderate"
@@ -467,6 +490,11 @@ export default function ExcursionEditorForm({
             : undefined,
         bestSeasons,
         priceDisplay: Number(priceDisplay) || 0,
+        groupDiscountStepDisplay: Math.max(0, Number(discountStepDisplay) || 0),
+        soloSupplementDisplay:
+          soloExtraDisplay.trim() !== ""
+            ? Math.max(0, Number(soloExtraDisplay) || 0)
+            : undefined,
         image,
         galleryImages,
         featured,
@@ -576,6 +604,113 @@ export default function ExcursionEditorForm({
             />
           </div>
         </div>
+
+        {/* Option A: Group Size Discount Controls + Live 5-Tier Preview */}
+        {(() => {
+          const previewBaseEur = toEur(
+            Number(priceDisplay) || 0,
+            adminCurrency,
+            rates
+          );
+          const previewStepEur = toEur(
+            Math.max(0, Number(discountStepDisplay) || 0),
+            adminCurrency,
+            rates
+          );
+          const previewSoloEur =
+            soloExtraDisplay.trim() !== ""
+              ? toEur(Math.max(0, Number(soloExtraDisplay) || 0), adminCurrency, rates)
+              : undefined;
+          const fmt = (eur: number) =>
+            formatAdminMoney(eur, adminCurrency, rates);
+          const p1 = calculatePerPersonEur(
+            previewBaseEur,
+            1,
+            previewStepEur,
+            previewSoloEur
+          );
+          const p2 = calculatePerPersonEur(
+            previewBaseEur,
+            2,
+            previewStepEur,
+            previewSoloEur
+          );
+          const p34 = calculatePerPersonEur(
+            previewBaseEur,
+            3,
+            previewStepEur,
+            previewSoloEur
+          );
+          const p57 = calculatePerPersonEur(
+            previewBaseEur,
+            5,
+            previewStepEur,
+            previewSoloEur
+          );
+          const p8 = calculatePerPersonEur(
+            previewBaseEur,
+            8,
+            previewStepEur,
+            previewSoloEur
+          );
+
+          return (
+            <div className="rounded-xl border border-gold/40 bg-white p-3.5 space-y-2.5">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-forest">
+                    Discount per Group Tier ({currencyUnit})
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder="Default 15€ (0 = no discount)"
+                    value={discountStepDisplay}
+                    onChange={(e) => setDiscountStepDisplay(e.target.value)}
+                    className="w-full rounded-xl border border-sand bg-sand-soft/30 px-3 py-2 text-sm text-forest focus:border-forest focus:bg-white focus:outline-none"
+                  />
+                  <p className="mt-1 text-[10px] text-muted">
+                    Reduces price per person by 1× (3–4 pax), 2× (5–7 pax), 3× (8+ pax). Set 0 for fixed pricing.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-forest">
+                    Solo Traveler Extra ({currencyUnit} · Optional)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder="Blank = auto +15% (max €80), or 0"
+                    value={soloExtraDisplay}
+                    onChange={(e) => setSoloExtraDisplay(e.target.value)}
+                    className="w-full rounded-xl border border-sand bg-sand-soft/30 px-3 py-2 text-sm text-forest focus:border-forest focus:bg-white focus:outline-none"
+                  />
+                  <p className="mt-1 text-[10px] text-muted">
+                    Extra amount added when only 1 traveler books privately. Set 0 for same price as 2 travelers.
+                  </p>
+                </div>
+              </div>
+
+              {previewBaseEur > 0 && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-sand-soft/60 px-3 py-2 text-[11px] font-semibold text-forest">
+                  <span className="uppercase tracking-wider text-gold-dark">
+                    Live Price Preview:
+                  </span>
+                  <span>1 pax: {fmt(p1)}</span>
+                  <span className="text-sand">·</span>
+                  <span>2 pax: {fmt(p2)}</span>
+                  <span className="text-sand">·</span>
+                  <span>3–4 pax: {fmt(p34)}</span>
+                  <span className="text-sand">·</span>
+                  <span>5–7 pax: {fmt(p57)}</span>
+                  <span className="text-sand">·</span>
+                  <span>8+ pax: {fmt(p8)}</span>
+                </div>
+              )}
+            </div>
+          );
+        })()}
 
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

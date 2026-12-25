@@ -365,6 +365,8 @@ export default async function ExcursionDetailPage({
                   title={excursion.title}
                   duration={excursion.duration}
                   basePriceEur={excursion.priceEur}
+                  groupDiscountStepEur={excursion.groupDiscountStepEur}
+                  soloSupplementEur={excursion.soloSupplementEur}
                 />
 
                 <figure className="rounded-3xl border border-sand bg-sand-soft p-3">

@@ -24,21 +24,40 @@ interface TripStickyBookingCardProps {
   title: string;
   duration: string;
   basePriceEur: number;
+  groupDiscountStepEur?: number;
+  soloSupplementEur?: number;
 }
 
-function getPerPersonEur(basePriceEur: number, groupSize: number): number {
+export function calculatePerPersonEur(
+  basePriceEur: number,
+  groupSize: number,
+  groupDiscountStepEur?: number,
+  soloSupplementEur?: number
+): number {
   if (basePriceEur <= 0) return 0;
-  const factor =
-    groupSize <= 1
-      ? 1.35
-      : groupSize <= 2
-        ? 1.0
-        : groupSize <= 4
-          ? 0.9
-          : groupSize <= 7
-            ? 0.82
-            : 0.75;
-  return Math.max(25, Math.round((basePriceEur * factor) / 5) * 5);
+  const step =
+    typeof groupDiscountStepEur === "number" &&
+    Number.isFinite(groupDiscountStepEur) &&
+    groupDiscountStepEur >= 0
+      ? groupDiscountStepEur
+      : 15;
+  const soloExtra =
+    typeof soloSupplementEur === "number" &&
+    Number.isFinite(soloSupplementEur) &&
+    soloSupplementEur >= 0
+      ? soloSupplementEur
+      : Math.min(80, Math.round((basePriceEur * 0.15) / 5) * 5);
+
+  if (groupSize <= 1) {
+    return Math.round(basePriceEur + soloExtra);
+  }
+  if (groupSize <= 2) {
+    return Math.round(basePriceEur);
+  }
+  const tierReduction =
+    groupSize <= 4 ? step : groupSize <= 7 ? step * 2 : step * 3;
+  const minSafe = Math.max(25, Math.round(basePriceEur * 0.55));
+  return Math.max(minSafe, Math.round(basePriceEur - tierReduction));
 }
 
 export default function TripStickyBookingCard({
@@ -48,12 +67,19 @@ export default function TripStickyBookingCard({
   title,
   duration,
   basePriceEur,
+  groupDiscountStepEur,
+  soloSupplementEur,
 }: TripStickyBookingCardProps) {
   const t = getGrowthDict(locale).stickyBooking;
   const [groupSize, setGroupSize] = useState<number>(2);
   const [copied, setCopied] = useState(false);
 
-  const perPersonEur = getPerPersonEur(basePriceEur, groupSize);
+  const perPersonEur = calculatePerPersonEur(
+    basePriceEur,
+    groupSize,
+    groupDiscountStepEur,
+    soloSupplementEur
+  );
   const totalEur = perPersonEur * groupSize;
 
   const whatsappDirectUrl = getWhatsAppUrl(

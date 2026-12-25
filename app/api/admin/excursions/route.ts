@@ -102,7 +102,7 @@ function buildBuiltinMapsBySlug(): Record<
 > {
   const bySlug: Record<string, Record<Locale, ExcursionItem>> = {};
   for (const loc of locales) {
-    const list = getLocalizedExcursions(loc);
+    const list = getLocalizedExcursions(loc, { includeHidden: true });
     for (const item of list) {
       if (!bySlug[item.slug]) {
         bySlug[item.slug] = {} as Record<Locale, ExcursionItem>;
@@ -302,6 +302,18 @@ export async function GET(request: NextRequest) {
         ),
         gearChecklist: en.gearChecklist,
         priceEur: Number(d.priceEur ?? fbEn?.priceEur ?? 0),
+        groupDiscountStepEur:
+          typeof d.groupDiscountStepEur === "number" &&
+          Number.isFinite(d.groupDiscountStepEur) &&
+          d.groupDiscountStepEur >= 0
+            ? d.groupDiscountStepEur
+            : fbEn?.groupDiscountStepEur,
+        soloSupplementEur:
+          typeof d.soloSupplementEur === "number" &&
+          Number.isFinite(d.soloSupplementEur) &&
+          d.soloSupplementEur >= 0
+            ? d.soloSupplementEur
+            : fbEn?.soloSupplementEur,
         image: String(d.image || fbEn?.image || "/images/atlas-hiking.jpg"),
         galleryImages,
         summary: en.summary,
@@ -319,7 +331,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Also include built-in catalog excursions not yet saved in Firestore (unless soft-deleted)
-    const builtinEnList = getLocalizedExcursions("en");
+    const builtinEnList = getLocalizedExcursions("en", { includeHidden: true });
     builtinEnList.forEach((fbEn, idx) => {
       if (seenSlugs.has(fbEn.slug) || deletedSlugs.has(fbEn.slug)) return;
       const fbByLocale = builtinBySlug[fbEn.slug];
@@ -341,6 +353,8 @@ export async function GET(request: NextRequest) {
         bestSeasons: fbEn.bestSeasons,
         gearChecklist: en.gearChecklist,
         priceEur: fbEn.priceEur,
+        groupDiscountStepEur: fbEn.groupDiscountStepEur,
+        soloSupplementEur: fbEn.soloSupplementEur,
         image: fbEn.image,
         galleryImages: fbEn.galleryImages || [],
         summary: en.summary,
@@ -350,7 +364,7 @@ export async function GET(request: NextRequest) {
         excluded: en.excluded,
         goodToKnow: en.goodToKnow,
         localized,
-        active: true,
+        active: fbEn.defaultActive !== false,
         featured: Boolean(fbEn.featured),
         order: 100 + idx,
         createdAt: "",
@@ -450,6 +464,17 @@ export async function POST(request: NextRequest) {
         String(body.category || "atlas-hiking")
       ),
       priceEur: Math.max(0, Number(body.priceEur || 0)),
+      groupDiscountStepEur:
+        body.groupDiscountStepEur !== undefined &&
+        Number.isFinite(Number(body.groupDiscountStepEur))
+          ? Math.max(0, Math.round(Number(body.groupDiscountStepEur)))
+          : 15,
+      soloSupplementEur:
+        body.soloSupplementEur !== undefined &&
+        body.soloSupplementEur !== null &&
+        Number.isFinite(Number(body.soloSupplementEur))
+          ? Math.max(0, Math.round(Number(body.soloSupplementEur)))
+          : null,
       image: String(body.image || "/images/atlas-hiking.jpg").trim(),
       galleryImages: Array.isArray(body.galleryImages)
         ? body.galleryImages.map(String).map((s) => s.trim()).filter(Boolean)
@@ -483,6 +508,8 @@ export async function POST(request: NextRequest) {
       bestSeasons: record.bestSeasons,
       gearChecklist: en.gearChecklist,
       priceEur: record.priceEur,
+      groupDiscountStepEur: record.groupDiscountStepEur,
+      soloSupplementEur: record.soloSupplementEur ?? undefined,
       image: record.image,
       galleryImages: record.galleryImages,
       summary: en.summary,
@@ -575,6 +602,22 @@ export async function PATCH(request: NextRequest) {
     }
     if (typeof body.image === "string") update.image = body.image.trim();
     if (body.priceEur !== undefined) update.priceEur = Math.max(0, Number(body.priceEur));
+    if (body.groupDiscountStepEur !== undefined) {
+      const parsed = Number(body.groupDiscountStepEur);
+      if (Number.isFinite(parsed) && parsed >= 0) {
+        update.groupDiscountStepEur = Math.round(parsed);
+      }
+    }
+    if (body.soloSupplementEur !== undefined) {
+      if (body.soloSupplementEur === null || body.soloSupplementEur === "") {
+        update.soloSupplementEur = null;
+      } else {
+        const parsed = Number(body.soloSupplementEur);
+        if (Number.isFinite(parsed) && parsed >= 0) {
+          update.soloSupplementEur = Math.round(parsed);
+        }
+      }
+    }
     if (body.order !== undefined) update.order = Number(body.order);
     if (typeof body.active === "boolean") update.active = body.active;
     if (typeof body.featured === "boolean") update.featured = body.featured;
@@ -623,7 +666,7 @@ export async function DELETE(request: NextRequest) {
   }
 
   try {
-    const builtInSlugs = new Set(getAllExcursionSlugs());
+    const builtInSlugs = new Set(getAllExcursionSlugs({ includeHidden: true }));
     if (builtInSlugs.has(id)) {
       await db.collection("excursions").doc(id).set(
         {

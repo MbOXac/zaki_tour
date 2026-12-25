@@ -72,7 +72,7 @@ export const EXCURSION_READINESS_BY_SLUG: Record<
     bestSeasons: ["spring", "summer", "autumn"],
   },
   "ait-bougmez-valley-discovery": {
-    difficultyLevel: "moderate",
+    difficultyLevel: "easy",
     maxAltitudeMeters: 2629,
     bestSeasons: ["spring", "summer", "autumn"],
   },

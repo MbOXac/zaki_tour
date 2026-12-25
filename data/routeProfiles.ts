@@ -21,12 +21,12 @@ export const ROUTE_PROFILES_BY_SLUG: Record<string, RouteWaypoint[]> = {
     { name: "Kelaa M'Gouna", dayLabel: "Day 6–7", lat: 31.24, lng: -6.13, altitudeM: 1460, note: "Valley of Roses finish & scenic return via Ouarzazate" },
   ],
   "ait-bougmez-valley-discovery": [
-    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Morning departure toward the foothills" },
-    { name: "Ouzoud Waterfalls", dayLabel: "Day 1", lat: 32.01, lng: -6.72, altitudeM: 1060, note: "Scenic cascade stroll & riverside lunch" },
-    { name: "Tizi N'Tirghist Pass", dayLabel: "Day 1", lat: 31.72, lng: -6.49, altitudeM: 2629, note: "High mountain pass gateway into the Happy Valley" },
-    { name: "Aït Bougmez (Sidi Moussa)", dayLabel: "Days 2–4", lat: 31.66, lng: -6.44, altitudeM: 1880, note: "3 flexible days: granary, dinosaur tracks & walnut-tree lunches" },
-    { name: "Aït Bouali & Aït Blal", dayLabel: "Day 5", lat: 31.63, lng: -6.68, altitudeM: 1720, note: "Red-earth valley drive & village viewpoints" },
-    { name: "Imi n'Ifri (Demnate)", dayLabel: "Day 6", lat: 31.72, lng: -6.97, altitudeM: 1080, note: "Natural rock bridge walk before returning to Marrakech" },
+    { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Morning departure toward the Central High Atlas" },
+    { name: "Ouzoud Waterfalls", dayLabel: "Day 1", lat: 32.01, lng: -6.72, altitudeM: 1060, note: "Scenic waterfall visit & riverside break" },
+    { name: "Aït Bougmez Villages", dayLabel: "Day 2", lat: 31.66, lng: -6.44, altitudeM: 1850, note: "Gentle guided walks through earthen Amazigh villages & orchards" },
+    { name: "Sidi Moussa Granary", dayLabel: "Day 3", lat: 31.66, lng: -6.45, altitudeM: 1940, note: "Iconic hilltop collective granary & 360° Happy Valley panorama" },
+    { name: "Ibakliwin Dinosaur Tracks", dayLabel: "Day 4", lat: 31.67, lng: -6.41, altitudeM: 1920, note: "Ancient dinosaur footprints walk & Amazigh village culture" },
+    { name: "Aït Bouali, Aït Blal & Imi n'Ifri", dayLabel: "Day 5", lat: 31.72, lng: -6.97, altitudeM: 1080, note: "Scenic valleys & Demnate natural rock bridge return to Marrakech" },
   ],
   "draa-valley-dunes-oasis": [
     { name: "Marrakech", dayLabel: "Day 1", lat: 31.63, lng: -7.99, altitudeM: 466, note: "Departure south across the High Atlas" },

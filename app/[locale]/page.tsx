@@ -78,9 +78,10 @@ export default async function LocalizedHomePage({
       "draa-valley-dunes-oasis",
     ],
     "multiday-tours": [
+      "essaouira-atlantic-coast-ramparts-trek",
+      "marrakech-high-atlas-8-day-mountain-biking",
       "marrakech-kasbahs-dades-sahara-4-days",
       "grand-morocco-private-expedition-8-days",
-      "marrakech-high-atlas-8-day-mountain-biking",
     ],
   };
 

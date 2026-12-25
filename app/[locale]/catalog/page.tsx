@@ -37,7 +37,13 @@ export async function generateMetadata({
       description: dict.catalog.metaDescription,
       locale: localeMeta[locale].ogLocale,
       type: "website",
-      images: [{ url: "/images/hero-atlas-sahara.jpg", width: 1200, height: 675 }],
+      images: [
+        {
+          url: "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
+          width: 1200,
+          height: 675,
+        },
+      ],
     },
   };
 }

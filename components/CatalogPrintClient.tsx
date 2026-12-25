@@ -237,11 +237,11 @@ export default function CatalogPrintClient({
             </div>
           </div>
 
-          {/* Hero Landscape Photograph */}
+          {/* Hero Landscape Photograph (Real Zaki Tours High Atlas Base Camp) */}
           <div className="relative h-56 w-full overflow-hidden bg-forest-deep sm:h-72 print:h-60">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/hero-atlas-sahara.jpg"
+              src="/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg"
               alt={t.coverTitle}
               loading="eager"
               decoding="sync"

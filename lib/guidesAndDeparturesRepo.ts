@@ -40,9 +40,9 @@ const DEFAULT_DEPARTURES: GroupDeparture[] = [
   {
     id: "dep-bougmez-spring",
     excursionSlug: "ait-bougmez-valley-discovery",
-    excursionTitle: "6-Day Aït Bougmez Valley & Waterfalls Discovery",
+    excursionTitle: "Aït Bougmez Valley & Ouzoud Waterfalls – 5 Days",
     startDate: "2027-04-18",
-    endDate: "2027-04-23",
+    endDate: "2027-04-22",
     priceEur: 490,
     maxSpots: 10,
     spotsLeft: 5,

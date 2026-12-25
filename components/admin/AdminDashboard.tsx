@@ -41,6 +41,7 @@ import AdminLogin from "@/components/admin/AdminLogin";
 import ExcursionEditorForm, {
   type ExcursionEditorPayload,
 } from "@/components/admin/ExcursionEditorForm";
+import ImageUploader from "@/components/admin/ImageUploader";
 import AdminGalleryPanel from "@/components/admin/AdminGalleryPanel";
 import AdminDeparturesPanel from "@/components/admin/AdminDeparturesPanel";
 import {
@@ -163,6 +164,7 @@ export default function AdminDashboard() {
     useState<AdminExcursion | null>(null);
   const [seedingCatalog, setSeedingCatalog] = useState(false);
 
+  const [editingTeamId, setEditingTeamId] = useState<string | null>(null);
   const [teamDraft, setTeamDraft] = useState({
     name: "",
     role: "Mountain Guide",
@@ -170,6 +172,7 @@ export default function AdminDashboard() {
     languages: "EN, FR, Amazigh",
     dailyRateEur: "65",
     region: "Aït Bougmez / High Atlas",
+    photo: "",
   });
 
   const [expenseDraft, setExpenseDraft] = useState({
@@ -557,6 +560,15 @@ export default function AdminDashboard() {
 
   async function handleSaveExcursion(editorData: ExcursionEditorPayload) {
     const priceEur = toEur(editorData.priceDisplay, adminCurrency, rates);
+    const groupDiscountStepEur = toEur(
+      editorData.groupDiscountStepDisplay,
+      adminCurrency,
+      rates
+    );
+    const soloSupplementEur =
+      editorData.soloSupplementDisplay !== undefined
+        ? toEur(editorData.soloSupplementDisplay, adminCurrency, rates)
+        : undefined;
     const en = editorData.localized.en;
 
     const apiPayload = {
@@ -566,6 +578,8 @@ export default function AdminDashboard() {
       maxAltitudeMeters: editorData.maxAltitudeMeters,
       bestSeasons: editorData.bestSeasons,
       priceEur,
+      groupDiscountStepEur,
+      soloSupplementEur: soloSupplementEur ?? null,
       image: editorData.image,
       galleryImages: editorData.galleryImages,
       featured: editorData.featured,
@@ -586,6 +600,8 @@ export default function AdminDashboard() {
       bestSeasons: editorData.bestSeasons,
       gearChecklist: en.gearChecklist,
       priceEur,
+      groupDiscountStepEur,
+      soloSupplementEur,
       image: editorData.image,
       galleryImages: editorData.galleryImages,
       summary: en.summary,
@@ -661,6 +677,8 @@ export default function AdminDashboard() {
         bestSeasons: editorData.bestSeasons,
         gearChecklist: en.gearChecklist,
         priceEur,
+        groupDiscountStepEur,
+        soloSupplementEur,
         image: editorData.image,
         galleryImages: editorData.galleryImages,
         summary: en.summary,
@@ -762,10 +780,41 @@ export default function AdminDashboard() {
     }
   }
 
-  async function handleAddTeam(e: FormEvent) {
+  function resetTeamForm() {
+    setEditingTeamId(null);
+    setTeamDraft({
+      name: "",
+      role: "Mountain Guide",
+      phone: "",
+      languages: "EN, FR, Amazigh",
+      dailyRateEur: String(fromEur(65, adminCurrency, rates)),
+      region: "Aït Bougmez / High Atlas",
+      photo: "",
+    });
+  }
+
+  function openEditTeamMember(member: AdminTeamMember) {
+    setEditingTeamId(member.id);
+    setTeamDraft({
+      name: member.name || "",
+      role: member.role || "Mountain Guide",
+      phone: member.phone || "",
+      languages: member.languages || "EN, FR, Amazigh",
+      dailyRateEur: String(fromEur(member.dailyRateEur || 0, adminCurrency, rates)),
+      region: member.region || "Aït Bougmez / High Atlas",
+      photo: member.photo || "",
+    });
+  }
+
+  async function handleSaveTeam(e: FormEvent) {
     e.preventDefault();
     const payload = {
-      ...teamDraft,
+      name: teamDraft.name.trim(),
+      role: teamDraft.role.trim() || "Mountain Guide",
+      phone: teamDraft.phone.trim(),
+      languages: teamDraft.languages.trim() || "EN, FR, Amazigh",
+      region: teamDraft.region.trim() || "Aït Bougmez / High Atlas",
+      photo: teamDraft.photo.trim(),
       dailyRateEur: toEur(
         Number(teamDraft.dailyRateEur) || 0,
         adminCurrency,
@@ -773,19 +822,46 @@ export default function AdminDashboard() {
       ),
     };
 
+    if (!payload.name) return;
+
+    if (editingTeamId) {
+      if (demoMode) {
+        setTeam((prev) =>
+          prev.map((m) =>
+            m.id === editingTeamId ? { ...m, ...payload } : m
+          )
+        );
+        resetTeamForm();
+        showNotice("Team member updated (demo).");
+        return;
+      }
+
+      try {
+        await apiCall("/api/admin/team", {
+          method: "PATCH",
+          body: JSON.stringify({ id: editingTeamId, ...payload }),
+        });
+        setTeam((prev) =>
+          prev.map((m) =>
+            m.id === editingTeamId ? { ...m, ...payload } : m
+          )
+        );
+        resetTeamForm();
+        showNotice("Guide / driver updated & synced.");
+      } catch (err) {
+        showNotice(
+          err instanceof Error ? err.message : "Could not update member."
+        );
+      }
+      return;
+    }
+
     if (demoMode) {
       setTeam((prev) => [
         { id: `team-${Date.now()}`, ...payload, active: true },
         ...prev,
       ]);
-      setTeamDraft({
-        name: "",
-        role: "Mountain Guide",
-        phone: "",
-        languages: "EN, FR, Amazigh",
-        dailyRateEur: String(fromEur(65, adminCurrency, rates)),
-        region: "Aït Bougmez / High Atlas",
-      });
+      resetTeamForm();
       showNotice("Team member added (demo).");
       return;
     }
@@ -796,14 +872,7 @@ export default function AdminDashboard() {
         body: JSON.stringify(payload),
       });
       setTeam((prev) => [res.item, ...prev]);
-      setTeamDraft({
-        name: "",
-        role: "Mountain Guide",
-        phone: "",
-        languages: "EN, FR, Amazigh",
-        dailyRateEur: String(fromEur(65, adminCurrency, rates)),
-        region: "Aït Bougmez / High Atlas",
-      });
+      resetTeamForm();
       showNotice("Guide / driver added.");
     } catch (err) {
       showNotice(err instanceof Error ? err.message : "Could not add member.");
@@ -811,6 +880,7 @@ export default function AdminDashboard() {
   }
 
   async function handleDeleteTeam(id: string) {
+    if (editingTeamId === id) resetTeamForm();
     setTeam((prev) => prev.filter((m) => m.id !== id));
     if (demoMode) return;
     try {
@@ -2143,12 +2213,53 @@ export default function AdminDashboard() {
           {activeTab === "team" && (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <form
-                onSubmit={handleAddTeam}
+                onSubmit={handleSaveTeam}
                 className="space-y-4 rounded-2xl border border-sand bg-white p-6 lg:col-span-4 h-fit"
               >
-                <h2 className="font-serif text-2xl font-medium text-forest">
-                  Add Guide or Driver
-                </h2>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-serif text-2xl font-medium text-forest">
+                    {editingTeamId ? "Edit Guide or Driver" : "Add Guide or Driver"}
+                  </h2>
+                  {editingTeamId && (
+                    <button
+                      type="button"
+                      onClick={resetTeamForm}
+                      className="inline-flex items-center gap-1 rounded-lg border border-sand px-2.5 py-1 text-xs font-medium text-muted hover:text-forest"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                      Cancel
+                    </button>
+                  )}
+                </div>
+
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                      Photo (optional)
+                    </label>
+                    {teamDraft.photo && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setTeamDraft((d) => ({ ...d, photo: "" }))
+                        }
+                        className="text-[11px] font-medium text-red-600 hover:underline"
+                      >
+                        Remove photo
+                      </button>
+                    )}
+                  </div>
+                  <ImageUploader
+                    value={teamDraft.photo}
+                    onChange={(url) =>
+                      setTeamDraft((d) => ({ ...d, photo: url }))
+                    }
+                    folder="zaki-tours/gallery"
+                    getAuthToken={getAuthToken}
+                    demoMode={demoMode}
+                  />
+                </div>
+
                 <input
                   required
                   placeholder="Full Name *"
@@ -2207,9 +2318,9 @@ export default function AdminDashboard() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-forest py-3 text-xs font-semibold uppercase tracking-wider text-gold"
+                  className="w-full rounded-xl bg-forest py-3 text-xs font-semibold uppercase tracking-wider text-gold transition hover:bg-forest-deep"
                 >
-                  Add to Team
+                  {editingTeamId ? "Save Changes" : "Add to Team"}
                 </button>
               </form>
 
@@ -2217,23 +2328,50 @@ export default function AdminDashboard() {
                 {team.map((member) => (
                   <div
                     key={member.id}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sand bg-white p-5"
+                    className={`flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-white p-5 transition ${
+                      editingTeamId === member.id
+                        ? "border-gold ring-2 ring-gold/25"
+                        : "border-sand"
+                    }`}
                   >
-                    <div>
-                      <h3 className="font-serif text-xl font-semibold text-forest">
-                        {member.name}
-                      </h3>
-                      <p className="text-xs font-medium text-gold-dark">
-                        {member.role} · {member.region}
-                      </p>
-                      <p className="mt-1 text-xs text-muted">
-                        Languages: {member.languages} · {member.phone || "No phone"}
-                      </p>
+                    <div className="flex items-center gap-4">
+                      {member.photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={member.photo}
+                          alt={member.name}
+                          className="h-14 w-14 shrink-0 rounded-full border border-sand object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-sand bg-forest/10 font-serif text-lg font-semibold text-forest">
+                          {(member.name || "G").slice(0, 2).toUpperCase()}
+                        </div>
+                      )}
+                      <div>
+                        <h3 className="font-serif text-xl font-semibold text-forest">
+                          {member.name}
+                        </h3>
+                        <p className="text-xs font-medium text-gold-dark">
+                          {member.role} · {member.region}
+                        </p>
+                        <p className="mt-1 text-xs text-muted">
+                          Languages: {member.languages} · {member.phone || "No phone"}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5">
                       <span className="rounded-xl bg-sand-soft px-3 py-1.5 text-xs font-semibold text-forest">
                         {fmtMoney(member.dailyRateEur)}/day
                       </span>
+                      <button
+                        type="button"
+                        onClick={() => openEditTeamMember(member)}
+                        className="inline-flex items-center gap-1 rounded-xl border border-sand bg-sand-soft/50 px-3 py-1.5 text-xs font-semibold text-forest transition hover:border-forest hover:bg-white"
+                        aria-label={`Edit ${member.name}`}
+                      >
+                        <Pencil className="h-3.5 w-3.5 text-gold-dark" />
+                        Edit
+                      </button>
                       <button
                         type="button"
                         onClick={() => handleDeleteTeam(member.id)}

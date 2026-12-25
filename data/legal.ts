@@ -126,7 +126,7 @@ const LEGAL_BY_LOCALE: Record<Locale, LegalBundle> = {
             "30 days or more before departure: Full refund of your deposit (minus any non-refundable bank/transfer fees), or 100% free date rescheduling within 18 months.",
             "15 to 29 days before departure: 50% of the deposit is refunded, or 100% of your deposit may be applied toward new dates within 18 months.",
             "Less than 14 days before departure or no-show: Deposit is retained to cover pre-reserved riads, vehicles, local guides, muleteers, and camp provisions already committed.",
-            "Day excursions (Imlil, Agafay, Amazigh Village): Free cancellation up to 48 hours before pickup time.",
+            "Day excursions & local village visits: Free cancellation up to 48 hours before pickup time.",
           ],
         },
         {
@@ -249,7 +249,7 @@ const LEGAL_BY_LOCALE: Record<Locale, LegalBundle> = {
             "30 jours ou plus avant le départ : remboursement intégral de l'acompte (hors frais bancaires éventuels) ou report gratuit valable 18 mois.",
             "De 15 à 29 jours avant le départ : remboursement de 50 % de l'acompte, ou report à 100 % sur de nouvelles dates sous 18 mois.",
             "Moins de 14 jours avant le départ ou non-présentation : l'acompte est conservé afin de couvrir les prestations déjà engagées (riads, véhicules, guides, muletiers et vivres).",
-            "Excursions à la journée (Imlil, Agafay, village amazigh) : annulation gratuite jusqu'à 48 heures avant la prise en charge.",
+            "Excursions à la journée & visites de villages : annulation gratuite jusqu'à 48 heures avant la prise en charge.",
           ],
         },
         {
@@ -347,7 +347,7 @@ const LEGAL_BY_LOCALE: Record<Locale, LegalBundle> = {
             "Ab 30 Tage vor Reisebeginn: Volle Rückerstattung der Anzahlung (abzgl. eventueller Bankgebühren) oder 100 % kostenlose Umbuchung innerhalb von 18 Monaten.",
             "15 bis 29 Tage vor Reisebeginn: 50 % Erstattung der Anzahlung oder 100 % Anrechnung auf ein neues Reisedatum innerhalb von 18 Monaten.",
             "Unter 14 Tage vor Reisebeginn oder Nichterscheinen: Einbehalt der Anzahlung zur Deckung reservierter Riads, Fahrzeuge und Teams.",
-            "Tagestouren (Imlil, Agafay, Amazigh-Dorf): Kostenlose Stornierung bis 48 Stunden vor Abholung.",
+            "Tagestouren & Dorfbesuche: Kostenlose Stornierung bis 48 Stunden vor Abholung.",
           ],
         },
         {
@@ -445,7 +445,7 @@ const LEGAL_BY_LOCALE: Record<Locale, LegalBundle> = {
             "30 días o más antes de la salida: reembolso íntegro del depósito (salvo comisiones bancarias) o cambio gratuito de fechas durante 18 meses.",
             "De 15 a 29 días antes de la salida: reembolso del 50 % del depósito, o 100 % aplicable a nuevas fechas en un plazo de 18 meses.",
             "Menos de 14 días antes de la salida o no presentación: el depósito se retiene para cubrir reservas ya comprometidas.",
-            "Excursiones de un día (Imlil, Agafay, aldea amazigh): cancelación gratuita hasta 48 horas antes de la recogida.",
+            "Excursiones de un día y visitas a aldeas: cancelación gratuita hasta 48 horas antes de la recogida.",
           ],
         },
         {
@@ -543,7 +543,7 @@ const LEGAL_BY_LOCALE: Record<Locale, LegalBundle> = {
             "出发前 30 天及以上：定金全额退还（扣除银行实际转账手续费），或 18 个月内 100% 免费改期。",
             "出发前 15 至 29 天：退还 50% 定金，或将 100% 定金顺延用于 18 个月内的新日期。",
             "出发前不足 14 天或未按时出席：定金用于支付已锁定的庭院旅馆、车辆、向导及后勤成本，恕不退还。",
-            "一日游项目（伊姆利勒、阿加菲、阿马齐格村落）：接送前 48 小时以上支持免费取消。",
+            "单日文化体验项目（如阿马齐格村落体验）：接送前 48 小时以上支持免费取消。",
           ],
         },
         {

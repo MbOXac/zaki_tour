@@ -93,6 +93,8 @@ export interface AdminExcursion {
   bestSeasons?: SeasonKey[];
   gearChecklist?: string[];
   priceEur: number;
+  groupDiscountStepEur?: number;
+  soloSupplementEur?: number;
   image: string;
   galleryImages?: string[];
   summary: string;
@@ -115,6 +117,7 @@ export interface AdminTeamMember {
   languages: string;
   dailyRateEur: number;
   region: string;
+  photo?: string;
   active: boolean;
 }
 
