@@ -34,17 +34,13 @@ import {
 import { getDirectWhatsAppUrl } from "@/data/siteConfig";
 import { exportToExcelCsv } from "@/lib/exportExcel";
 import {
-  VALID_DIFFICULTY_LEVELS,
-  VALID_SEASONS,
-  type DifficultyLevel,
-  type SeasonKey,
-} from "@/lib/readiness";
-import {
   getFirebaseClientAuth,
   isFirebaseClientConfigured,
 } from "@/lib/firebaseClient";
 import AdminLogin from "@/components/admin/AdminLogin";
-import ImageUploader from "@/components/admin/ImageUploader";
+import ExcursionEditorForm, {
+  type ExcursionEditorPayload,
+} from "@/components/admin/ExcursionEditorForm";
 import AdminGalleryPanel from "@/components/admin/AdminGalleryPanel";
 import AdminDeparturesPanel from "@/components/admin/AdminDeparturesPanel";
 import {
@@ -163,28 +159,9 @@ export default function AdminDashboard() {
   });
 
   const [showExcursionForm, setShowExcursionForm] = useState(false);
-  const [editingExcursionId, setEditingExcursionId] = useState<string | null>(
-    null
-  );
+  const [editingExcursion, setEditingExcursion] =
+    useState<AdminExcursion | null>(null);
   const [seedingCatalog, setSeedingCatalog] = useState(false);
-  const [excursionDraft, setExcursionDraft] = useState({
-    title: "",
-    category: CATEGORY_OPTIONS[0].slug,
-    duration: "1 Full Day",
-    location: "High Atlas, Morocco",
-    groupType: "Private",
-    difficulty: "Moderate",
-    difficultyLevel: "moderate" as DifficultyLevel,
-    maxAltitudeMeters: "",
-    bestSeasons: ["spring", "summer", "autumn"] as SeasonKey[],
-    gearChecklist: "",
-    priceEur: "75",
-    image: "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
-    galleryImages: [] as string[],
-    summary: "",
-    highlights: "",
-    featured: true,
-  });
 
   const [teamDraft, setTeamDraft] = useState({
     name: "",
@@ -268,10 +245,6 @@ export default function AdminDashboard() {
         ...d,
         totalEur: convertDraft(d.totalEur),
         depositEur: convertDraft(d.depositEur),
-      }));
-      setExcursionDraft((d) => ({
-        ...d,
-        priceEur: convertDraft(d.priceEur),
       }));
       setTeamDraft((d) => ({
         ...d,
@@ -555,68 +528,14 @@ export default function AdminDashboard() {
   }
 
   function openNewExcursionForm() {
-    setEditingExcursionId(null);
-    setExcursionDraft({
-      title: "",
-      category: CATEGORY_OPTIONS[0].slug,
-      duration: "1 Full Day",
-      location: "High Atlas, Morocco",
-      groupType: "Private",
-      difficulty: "Moderate",
-      difficultyLevel: "moderate",
-      maxAltitudeMeters: "",
-      bestSeasons: ["spring", "summer", "autumn"],
-      gearChecklist: "",
-      priceEur: String(fromEur(75, adminCurrency, rates)),
-      image: "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
-      galleryImages: [],
-      summary: "",
-      highlights: "",
-      featured: true,
-    });
+    setEditingExcursion(null);
     setShowExcursionForm(true);
   }
 
   function openEditExcursionForm(exc: AdminExcursion) {
-    setEditingExcursionId(exc.id);
-    setExcursionDraft({
-      title: exc.title,
-      category: exc.category,
-      duration: exc.duration,
-      location: exc.location,
-      groupType: exc.groupType || "Private",
-      difficulty: exc.difficulty || "Moderate",
-      difficultyLevel: exc.difficultyLevel || "moderate",
-      maxAltitudeMeters: exc.maxAltitudeMeters
-        ? String(exc.maxAltitudeMeters)
-        : "",
-      bestSeasons:
-        exc.bestSeasons && exc.bestSeasons.length > 0
-          ? exc.bestSeasons
-          : ["spring", "summer", "autumn"],
-      gearChecklist: (exc.gearChecklist || []).join("\n"),
-      priceEur: String(fromEur(exc.priceEur ?? 0, adminCurrency, rates)),
-      image: exc.image || "/images/gallery/mgoun-tarkeddit-base-camp-snow-peaks.jpg",
-      galleryImages: Array.isArray(exc.galleryImages) ? exc.galleryImages : [],
-      summary: exc.summary || "",
-      highlights: (exc.highlights || []).join("\n"),
-      featured: Boolean(exc.featured),
-    });
+    setEditingExcursion(exc);
     setShowExcursionForm(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function toggleDraftSeason(season: SeasonKey) {
-    setExcursionDraft((d) => {
-      const exists = d.bestSeasons.includes(season);
-      const next = exists
-        ? d.bestSeasons.filter((s) => s !== season)
-        : [...d.bestSeasons, season];
-      return {
-        ...d,
-        bestSeasons: next.length > 0 ? next : [season],
-      };
-    });
   }
 
   async function copyBookingPortalLink(booking: AdminBooking) {
@@ -636,44 +555,60 @@ export default function AdminDashboard() {
     }
   }
 
-  async function handleCreateExcursion(e: FormEvent) {
-    e.preventDefault();
-    const catObj =
-      CATEGORY_OPTIONS.find((c) => c.slug === excursionDraft.category) ||
-      CATEGORY_OPTIONS[0];
-    const parsedAlt = Number(excursionDraft.maxAltitudeMeters);
-    const payload = {
-      ...excursionDraft,
-      categoryLabel: catObj.label,
-      priceEur: toEur(
-        Number(excursionDraft.priceEur) || 0,
-        adminCurrency,
-        rates
-      ),
-      maxAltitudeMeters:
-        Number.isFinite(parsedAlt) && parsedAlt > 0
-          ? Math.round(parsedAlt)
-          : undefined,
-      bestSeasons: excursionDraft.bestSeasons,
-      gearChecklist: excursionDraft.gearChecklist
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean),
-      highlights: excursionDraft.highlights
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean),
+  async function handleSaveExcursion(editorData: ExcursionEditorPayload) {
+    const priceEur = toEur(editorData.priceDisplay, adminCurrency, rates);
+    const en = editorData.localized.en;
+
+    const apiPayload = {
+      category: editorData.category,
+      categoryLabel: editorData.categoryLabel,
+      difficultyLevel: editorData.difficultyLevel,
+      maxAltitudeMeters: editorData.maxAltitudeMeters,
+      bestSeasons: editorData.bestSeasons,
+      priceEur,
+      image: editorData.image,
+      galleryImages: editorData.galleryImages,
+      featured: editorData.featured,
+      localized: editorData.localized,
     };
 
-    if (editingExcursionId) {
+    const localSummaryUpdate: Partial<AdminExcursion> = {
+      title: en.title,
+      category: editorData.category,
+      categoryLabel: editorData.categoryLabel,
+      duration: en.duration,
+      location: en.location,
+      groupType: en.groupType,
+      difficulty: en.difficulty,
+      difficultyLevel: editorData.difficultyLevel,
+      overnightStyle: en.overnightStyle,
+      maxAltitudeMeters: editorData.maxAltitudeMeters,
+      bestSeasons: editorData.bestSeasons,
+      gearChecklist: en.gearChecklist,
+      priceEur,
+      image: editorData.image,
+      galleryImages: editorData.galleryImages,
+      summary: en.summary,
+      highlights: en.highlights,
+      itinerary: en.itinerary,
+      included: en.included,
+      excluded: en.excluded,
+      goodToKnow: en.goodToKnow,
+      localized: editorData.localized,
+      featured: editorData.featured,
+    };
+
+    if (editingExcursion) {
       if (demoMode) {
         setExcursions((prev) =>
           prev.map((item) =>
-            item.id === editingExcursionId ? { ...item, ...payload } : item
+            item.id === editingExcursion.id
+              ? { ...item, ...localSummaryUpdate }
+              : item
           )
         );
         setShowExcursionForm(false);
-        setEditingExcursionId(null);
+        setEditingExcursion(null);
         showNotice("Excursion updated (demo).");
         return;
       }
@@ -681,16 +616,22 @@ export default function AdminDashboard() {
       try {
         await apiCall("/api/admin/excursions", {
           method: "PATCH",
-          body: JSON.stringify({ id: editingExcursionId, ...payload }),
+          body: JSON.stringify({
+            id: editingExcursion.id,
+            slug: editingExcursion.slug,
+            ...apiPayload,
+          }),
         });
         setExcursions((prev) =>
           prev.map((item) =>
-            item.id === editingExcursionId ? { ...item, ...payload } : item
+            item.id === editingExcursion.id
+              ? { ...item, ...localSummaryUpdate }
+              : item
           )
         );
         setShowExcursionForm(false);
-        setEditingExcursionId(null);
-        showNotice("Excursion updated & synced to public site.");
+        setEditingExcursion(null);
+        showNotice("Excursion updated & synced across all 5 languages!");
       } catch (err) {
         showNotice(
           err instanceof Error ? err.message : "Could not update excursion."
@@ -700,30 +641,37 @@ export default function AdminDashboard() {
     }
 
     if (demoMode) {
-      const slug = payload.title
+      const slug = en.title
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "");
       const item: AdminExcursion = {
         id: slug || `exc-${Date.now()}`,
         slug: slug || `exc-${Date.now()}`,
-        title: payload.title,
-        category: payload.category,
-        categoryLabel: payload.categoryLabel,
-        duration: payload.duration,
-        location: payload.location,
-        groupType: payload.groupType,
-        difficulty: payload.difficulty,
-        difficultyLevel: payload.difficultyLevel,
-        maxAltitudeMeters: payload.maxAltitudeMeters,
-        bestSeasons: payload.bestSeasons,
-        gearChecklist: payload.gearChecklist,
-        priceEur: payload.priceEur,
-        image: payload.image,
-        summary: payload.summary,
-        highlights: payload.highlights,
+        title: en.title,
+        category: editorData.category,
+        categoryLabel: editorData.categoryLabel,
+        duration: en.duration || "1 Full Day",
+        location: en.location || "High Atlas, Morocco",
+        groupType: en.groupType || "Private",
+        difficulty: en.difficulty || "Moderate",
+        difficultyLevel: editorData.difficultyLevel,
+        overnightStyle: en.overnightStyle,
+        maxAltitudeMeters: editorData.maxAltitudeMeters,
+        bestSeasons: editorData.bestSeasons,
+        gearChecklist: en.gearChecklist,
+        priceEur,
+        image: editorData.image,
+        galleryImages: editorData.galleryImages,
+        summary: en.summary,
+        highlights: en.highlights,
+        itinerary: en.itinerary,
+        included: en.included,
+        excluded: en.excluded,
+        goodToKnow: en.goodToKnow,
+        localized: editorData.localized,
         active: true,
-        featured: payload.featured,
+        featured: editorData.featured,
         order: excursions.length + 1,
       };
       setExcursions((prev) => [item, ...prev]);
@@ -733,10 +681,13 @@ export default function AdminDashboard() {
     }
 
     try {
-      const res = await apiCall<{ item: AdminExcursion }>("/api/admin/excursions", {
-        method: "POST",
-        body: JSON.stringify(payload),
-      });
+      const res = await apiCall<{ item: AdminExcursion }>(
+        "/api/admin/excursions",
+        {
+          method: "POST",
+          body: JSON.stringify(apiPayload),
+        }
+      );
       setExcursions((prev) => [res.item, ...prev]);
       setShowExcursionForm(false);
       showNotice("Excursion saved & live on the public website!");
@@ -2050,7 +2001,7 @@ export default function AdminDashboard() {
                     type="button"
                     onClick={() =>
                       showExcursionForm
-                        ? (setShowExcursionForm(false), setEditingExcursionId(null))
+                        ? (setShowExcursionForm(false), setEditingExcursion(null))
                         : openNewExcursionForm()
                     }
                     className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-gold"
@@ -2062,276 +2013,21 @@ export default function AdminDashboard() {
               </div>
 
               {showExcursionForm && (
-                <form
-                  onSubmit={handleCreateExcursion}
-                  className="space-y-4 rounded-2xl border border-gold/40 bg-white p-6 shadow-md"
-                >
-                  <h2 className="font-serif text-2xl font-medium text-forest">
-                    {editingExcursionId
-                      ? "Edit Excursion"
-                      : "New Excursion or Private Tour"}
-                  </h2>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <input
-                      required
-                      placeholder="Excursion Title *"
-                      value={excursionDraft.title}
-                      onChange={(e) =>
-                        setExcursionDraft((d) => ({ ...d, title: e.target.value }))
-                      }
-                      className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                    />
-                    <select
-                      value={excursionDraft.category}
-                      onChange={(e) =>
-                        setExcursionDraft((d) => ({
-                          ...d,
-                          category: e.target.value,
-                        }))
-                      }
-                      className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                    >
-                      {CATEGORY_OPTIONS.map((c) => (
-                        <option key={c.slug} value={c.slug}>
-                          {c.label}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      placeholder="Duration (e.g. 1 Full Day)"
-                      value={excursionDraft.duration}
-                      onChange={(e) =>
-                        setExcursionDraft((d) => ({
-                          ...d,
-                          duration: e.target.value,
-                        }))
-                      }
-                      className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                    />
-                    <input
-                      placeholder="Region / Location"
-                      value={excursionDraft.location}
-                      onChange={(e) =>
-                        setExcursionDraft((d) => ({
-                          ...d,
-                          location: e.target.value,
-                        }))
-                      }
-                      className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                    />
-                    <input
-                      type="number"
-                      min="0"
-                      placeholder={`Starting Price (${currencyUnit})`}
-                      value={excursionDraft.priceEur}
-                      onChange={(e) =>
-                        setExcursionDraft((d) => ({
-                          ...d,
-                          priceEur: e.target.value,
-                        }))
-                      }
-                      className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                    />
-                    <select
-                      aria-label="Difficulty Level"
-                      value={excursionDraft.difficultyLevel}
-                      onChange={(e) => {
-                        const lvl = e.target.value as DifficultyLevel;
-                        const labelMap: Record<DifficultyLevel, string> = {
-                          easy: "Easy",
-                          moderate: "Moderate",
-                          challenging: "Challenging",
-                          expert: "Expert",
-                        };
-                        setExcursionDraft((d) => ({
-                          ...d,
-                          difficultyLevel: lvl,
-                          difficulty: labelMap[lvl],
-                        }));
-                      }}
-                      className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                    >
-                      {VALID_DIFFICULTY_LEVELS.map((lvl) => (
-                        <option key={lvl} value={lvl}>
-                          Difficulty: {lvl.charAt(0).toUpperCase() + lvl.slice(1)}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      type="number"
-                      min="0"
-                      max="4500"
-                      placeholder="Max Altitude in meters (e.g. 4068)"
-                      value={excursionDraft.maxAltitudeMeters}
-                      onChange={(e) =>
-                        setExcursionDraft((d) => ({
-                          ...d,
-                          maxAltitudeMeters: e.target.value,
-                        }))
-                      }
-                      className="rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-forest">
-                      Best Seasons
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                      {VALID_SEASONS.map((season) => {
-                        const active =
-                          excursionDraft.bestSeasons.includes(season);
-                        return (
-                          <button
-                            key={season}
-                            type="button"
-                            onClick={() => toggleDraftSeason(season)}
-                            className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
-                              active
-                                ? "border-forest bg-forest text-gold"
-                                : "border-sand bg-sand-soft/40 text-forest hover:border-gold"
-                            }`}
-                          >
-                            {season}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-forest">
-                      Cover Photo (Canvas-Compressed Cloudinary Upload)
-                    </label>
-                    <ImageUploader
-                      value={excursionDraft.image}
-                      onChange={(url) =>
-                        setExcursionDraft((d) => ({ ...d, image: url }))
-                      }
-                      folder="zaki-tours/excursions"
-                      getAuthToken={getAuthToken}
-                      demoMode={demoMode}
-                    />
-                  </div>
-
-                  {/* Multi-Photo Trip Gallery (6–7 Photos) */}
-                  <div className="rounded-2xl border border-sand bg-sand-soft/35 p-4 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-forest">
-                        Trip Gallery Photos ({excursionDraft.galleryImages.length} photos)
-                      </label>
-                      <span className="text-[11px] text-muted">
-                        Recommended: 6–7 photos shown in hero &amp; trip gallery
-                      </span>
-                    </div>
-
-                    {excursionDraft.galleryImages.length > 0 && (
-                      <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-6">
-                        {excursionDraft.galleryImages.map((imgUrl, idx) => (
-                          <div
-                            key={`${imgUrl}-${idx}`}
-                            className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-sand bg-forest"
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={imgUrl}
-                              alt={`Trip photo ${idx + 1}`}
-                              className="h-full w-full object-cover"
-                            />
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setExcursionDraft((d) => ({
-                                  ...d,
-                                  galleryImages: d.galleryImages.filter(
-                                    (_, i) => i !== idx
-                                  ),
-                                }))
-                              }
-                              className="absolute right-1 top-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-white shadow transition hover:bg-red-700"
-                              title="Remove photo"
-                              aria-label="Remove photo"
-                            >
-                              <X className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <ImageUploader
-                      value=""
-                      onChange={(url) => {
-                        const clean = url.trim();
-                        if (!clean) return;
-                        setExcursionDraft((d) => ({
-                          ...d,
-                          galleryImages: d.galleryImages.includes(clean)
-                            ? d.galleryImages
-                            : [...d.galleryImages, clean],
-                        }));
-                      }}
-                      folder="zaki-tours/excursions"
-                      getAuthToken={getAuthToken}
-                      demoMode={demoMode}
-                    />
-                  </div>
-
-                  <textarea
-                    rows={3}
-                    placeholder="Short editorial description..."
-                    value={excursionDraft.summary}
-                    onChange={(e) =>
-                      setExcursionDraft((d) => ({ ...d, summary: e.target.value }))
-                    }
-                    className="w-full rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                  />
-
-                  <textarea
-                    rows={3}
-                    placeholder="Highlights (one per line)"
-                    value={excursionDraft.highlights}
-                    onChange={(e) =>
-                      setExcursionDraft((d) => ({
-                        ...d,
-                        highlights: e.target.value,
-                      }))
-                    }
-                    className="w-full rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                  />
-
-                  <textarea
-                    rows={3}
-                    placeholder="Recommended Packing & Gear Checklist (one item per line — leave blank for smart Atlas/Sahara defaults)"
-                    value={excursionDraft.gearChecklist}
-                    onChange={(e) =>
-                      setExcursionDraft((d) => ({
-                        ...d,
-                        gearChecklist: e.target.value,
-                      }))
-                    }
-                    className="w-full rounded-xl border border-sand bg-sand-soft/40 px-3.5 py-2.5 text-sm"
-                  />
-
-                  <div className="flex justify-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowExcursionForm(false);
-                        setEditingExcursionId(null);
-                      }}
-                      className="rounded-xl border border-sand px-4 py-2 text-xs font-semibold text-forest"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="rounded-xl bg-forest px-5 py-2 text-xs font-semibold uppercase tracking-wider text-gold"
-                    >
-                      {editingExcursionId ? "Update Excursion" : "Save Excursion"}
-                    </button>
-                  </div>
-                </form>
+                <ExcursionEditorForm
+                  key={editingExcursion?.id || "new"}
+                  initialExcursion={editingExcursion}
+                  adminCurrency={adminCurrency}
+                  rates={rates}
+                  currencyUnit={currencyUnit}
+                  categoryOptions={CATEGORY_OPTIONS}
+                  demoMode={demoMode}
+                  getAuthToken={getAuthToken}
+                  onCancel={() => {
+                    setShowExcursionForm(false);
+                    setEditingExcursion(null);
+                  }}
+                  onSubmit={handleSaveExcursion}
+                />
               )}
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -2367,6 +2063,12 @@ export default function AdminDashboard() {
                         {exc.location && (
                           <p className="mt-1 text-xs text-muted">{exc.location}</p>
                         )}
+                        <p className="mt-2 text-[11px] font-medium text-forest/75">
+                          {(exc.itinerary?.length || 0)} steps ·{" "}
+                          {(exc.included?.length || 0)} included ·{" "}
+                          {(exc.excluded?.length || 0)} excluded ·{" "}
+                          {(exc.goodToKnow?.length || 0)} notes
+                        </p>
                       </div>
 
                       <div className="mt-4 space-y-3 border-t border-sand-soft pt-3 text-xs">

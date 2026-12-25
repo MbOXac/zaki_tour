@@ -29,8 +29,11 @@ function readLocalizedString(
   }
   if (field && typeof field === "object") {
     const rec = field as Record<string, unknown>;
-    const localized = rec[locale] ?? rec.en;
-    if (typeof localized === "string") return localized;
+    const byLoc = rec[locale];
+    if (typeof byLoc === "string" && byLoc.trim().length > 0) return byLoc;
+    const byEn = rec.en;
+    if (typeof byEn === "string" && byEn.trim().length > 0) return byEn;
+    if (typeof byLoc === "string") return byLoc;
   }
   return fallbackVal;
 }
@@ -45,9 +48,16 @@ function readLocalizedStringList(
   }
   if (field && typeof field === "object") {
     const rec = field as Record<string, unknown>;
-    const localized = rec[locale] ?? rec.en;
-    if (Array.isArray(localized)) {
-      return localized.map(String).filter(Boolean);
+    const byLoc = rec[locale];
+    if (Array.isArray(byLoc) && byLoc.length > 0) {
+      return byLoc.map(String).filter(Boolean);
+    }
+    const byEn = rec.en;
+    if (Array.isArray(byEn)) {
+      return byEn.map(String).filter(Boolean);
+    }
+    if (Array.isArray(byLoc)) {
+      return byLoc.map(String).filter(Boolean);
     }
   }
   return fallbackList;
@@ -63,9 +73,13 @@ function readLocalizedItinerary(
   }
   if (field && typeof field === "object") {
     const rec = field as Record<string, unknown>;
-    const localized = rec[locale] ?? rec.en;
-    if (Array.isArray(localized)) {
-      return localized as ExcursionItineraryStep[];
+    const byLoc = rec[locale];
+    if (Array.isArray(byLoc) && byLoc.length > 0) {
+      return byLoc as ExcursionItineraryStep[];
+    }
+    const byEn = rec.en;
+    if (Array.isArray(byEn) && byEn.length > 0) {
+      return byEn as ExcursionItineraryStep[];
     }
   }
   return fallbackItinerary;
@@ -88,6 +102,11 @@ let testimonialsCache: CachedDocsEntry | null = null;
 let testimonialsInFlight: Promise<
   Array<{ id: string; data: Record<string, unknown> }> | null
 > | null = null;
+
+export function invalidateExcursionsCache() {
+  excursionsCache = null;
+  excursionsInFlight = null;
+}
 
 async function fetchCollectionCached(
   collectionName: "excursions" | "testimonials"

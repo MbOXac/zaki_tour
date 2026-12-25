@@ -190,6 +190,13 @@ export const excursionCoverCaptions: Record<string, LocalizedText> = {
     es: "Campamento base en la meseta de Tarkeddit con tienda comedor bereber blanca y tiendas de expedición frente a las cumbres nevadas del M'Goun.",
     zh: "海拔 2,900 米塔克迪特高原大本营，白色柏柏尔餐帐与高山帐篷直面皑皑雪峰姆贡群山。",
   },
+  "essaouira-atlantic-coast-ramparts-trek": {
+    en: "A local guide leading trekkers along a rocky Atlantic cliffside balcony trail overlooking a deserted golden beach and rolling ocean waves south of Essaouira.",
+    fr: "Un guide local menant les randonneurs sur un sentier en balcon au-dessus d'une plage dorée déserte et des vagues de l'Atlantique au sud d'Essaouira.",
+    de: "Ein lokaler Guide führt Wanderer auf einem felsigen Klippenpfad hoch über einem einsamen goldenen Strand und den Wellen des Atlantiks südlich von Essaouira.",
+    es: "Un guía local liderando a los senderistas por un camino en balcón sobre acantilados atlánticos con vistas a una playa dorada desierta al sur de Essaouira.",
+    zh: "当地向导引领徒步者穿行在索维拉以南的大西洋岩石崖壁步道上，俯瞰静谧金色沙滩与翻涌海浪。",
+  },
 };
 
 const rawGalleryItems: RawGalleryItem[] = [
@@ -908,7 +915,7 @@ const rawGalleryItems: RawGalleryItem[] = [
     category: "multiday-tours",
     location: LOC_ATLANTIC,
     orientation: "landscape",
-    excursionSlug: "grand-morocco-private-expedition-8-days",
+    excursionSlug: "essaouira-atlantic-coast-ramparts-trek",
     title: {
       en: "Coastal Dune Bivouac Breakfast on Woven Carpets",
       fr: "Petit-Déjeuner au Bivouac Côtier sur Tapis Tissés",
@@ -1108,7 +1115,7 @@ const rawGalleryItems: RawGalleryItem[] = [
     category: "multiday-tours",
     location: LOC_ATLANTIC,
     orientation: "landscape",
-    excursionSlug: "grand-morocco-private-expedition-8-days",
+    excursionSlug: "essaouira-atlantic-coast-ramparts-trek",
     title: {
       en: "Atlantic Coastal Cliff Trekking",
       fr: "Randonnée sur les Falaises Atlantiques",
@@ -1130,7 +1137,7 @@ const rawGalleryItems: RawGalleryItem[] = [
     category: "multiday-tours",
     location: LOC_ATLANTIC,
     orientation: "landscape",
-    excursionSlug: "grand-morocco-private-expedition-8-days",
+    excursionSlug: "essaouira-atlantic-coast-ramparts-trek",
     title: {
       en: "Cliffside Pause Overlooking the Ocean",
       fr: "Pause Panoramique au-dessus de l'Océan",
@@ -1152,7 +1159,7 @@ const rawGalleryItems: RawGalleryItem[] = [
     category: "multiday-tours",
     location: LOC_ATLANTIC,
     orientation: "landscape",
-    excursionSlug: "grand-morocco-private-expedition-8-days",
+    excursionSlug: "essaouira-atlantic-coast-ramparts-trek",
     title: {
       en: "Traditional Caidal & Expedition Camp",
       fr: "Campement Caïdal et Tentes d'Expédition",

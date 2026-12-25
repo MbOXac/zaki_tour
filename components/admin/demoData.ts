@@ -1,8 +1,10 @@
 import { getLocalizedExcursions } from "@/data/excursions";
 import { getLocalizedTestimonials } from "@/data/testimonials";
+import { locales, type Locale } from "@/lib/i18n/config";
 import type {
   AdminBooking,
   AdminExcursion,
+  AdminExcursionLocalizedMap,
   AdminExpense,
   AdminInquiry,
   AdminTeamMember,
@@ -98,29 +100,68 @@ export const demoBookings: AdminBooking[] = [
   },
 ];
 
+const demoByLocale = Object.fromEntries(
+  locales.map((loc) => [
+    loc,
+    Object.fromEntries(getLocalizedExcursions(loc).map((it) => [it.slug, it])),
+  ])
+) as Record<
+  Locale,
+  Record<string, ReturnType<typeof getLocalizedExcursions>[number]>
+>;
+
 export const demoExcursions: AdminExcursion[] = getLocalizedExcursions("en").map(
-  (item, idx) => ({
-    id: item.slug,
-    slug: item.slug,
-    title: item.title,
-    category: item.category,
-    categoryLabel: item.categoryLabel,
-    duration: item.duration,
-    location: item.location,
-    groupType: item.groupType,
-    difficulty: item.difficulty,
-    difficultyLevel: item.difficultyLevel,
-    maxAltitudeMeters: item.maxAltitudeMeters,
-    bestSeasons: item.bestSeasons,
-    gearChecklist: item.gearChecklist,
-    priceEur: item.priceEur,
-    image: item.image,
-    summary: item.summary,
-    highlights: item.highlights,
-    active: true,
-    featured: Boolean(item.featured),
-    order: idx + 1,
-  })
+  (item, idx) => {
+    const localized = {} as AdminExcursionLocalizedMap;
+    for (const loc of locales) {
+      const l = demoByLocale[loc][item.slug] || item;
+      localized[loc] = {
+        title: l.title,
+        duration: l.duration,
+        location: l.location,
+        groupType: l.groupType,
+        difficulty: l.difficulty,
+        overnightStyle: l.overnightStyle || "",
+        summary: l.summary,
+        highlights: l.highlights || [],
+        itinerary: l.itinerary || [],
+        included: l.included || [],
+        excluded: l.excluded || [],
+        goodToKnow: l.goodToKnow || [],
+        gearChecklist: l.gearChecklist || [],
+      };
+    }
+
+    return {
+      id: item.slug,
+      slug: item.slug,
+      title: item.title,
+      category: item.category,
+      categoryLabel: item.categoryLabel,
+      duration: item.duration,
+      location: item.location,
+      groupType: item.groupType,
+      difficulty: item.difficulty,
+      difficultyLevel: item.difficultyLevel,
+      overnightStyle: item.overnightStyle || "",
+      maxAltitudeMeters: item.maxAltitudeMeters,
+      bestSeasons: item.bestSeasons,
+      gearChecklist: item.gearChecklist,
+      priceEur: item.priceEur,
+      image: item.image,
+      galleryImages: item.galleryImages || [],
+      summary: item.summary,
+      highlights: item.highlights,
+      itinerary: item.itinerary || [],
+      included: item.included || [],
+      excluded: item.excluded || [],
+      goodToKnow: item.goodToKnow || [],
+      localized,
+      active: true,
+      featured: Boolean(item.featured),
+      order: idx + 1,
+    };
+  }
 );
 
 export const demoTeam: AdminTeamMember[] = [

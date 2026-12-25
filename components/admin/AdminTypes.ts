@@ -1,5 +1,33 @@
 import type { DifficultyLevel, SeasonKey } from "@/lib/readiness";
 import type { ContactPreference, CustomTripSpec } from "@/lib/mailer";
+import type { Locale } from "@/lib/i18n/config";
+
+export interface AdminItineraryStep {
+  step: string;
+  title: string;
+  detail: string;
+}
+
+export interface AdminExcursionLocaleFields {
+  title: string;
+  duration: string;
+  location: string;
+  groupType: string;
+  difficulty: string;
+  overnightStyle: string;
+  summary: string;
+  highlights: string[];
+  itinerary: AdminItineraryStep[];
+  included: string[];
+  excluded: string[];
+  goodToKnow: string[];
+  gearChecklist: string[];
+}
+
+export type AdminExcursionLocalizedMap = Record<
+  Locale,
+  AdminExcursionLocaleFields
+>;
 
 export type InquiryStatus = "new" | "contacted" | "confirmed" | "archived";
 export type BookingStatus =
@@ -60,6 +88,7 @@ export interface AdminExcursion {
   groupType: string;
   difficulty: string;
   difficultyLevel?: DifficultyLevel;
+  overnightStyle?: string;
   maxAltitudeMeters?: number;
   bestSeasons?: SeasonKey[];
   gearChecklist?: string[];
@@ -68,6 +97,11 @@ export interface AdminExcursion {
   galleryImages?: string[];
   summary: string;
   highlights: string[];
+  itinerary?: AdminItineraryStep[];
+  included?: string[];
+  excluded?: string[];
+  goodToKnow?: string[];
+  localized?: AdminExcursionLocalizedMap;
   active: boolean;
   featured: boolean;
   order: number;
