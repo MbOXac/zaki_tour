@@ -25,6 +25,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { getWhatsAppUrl } from "@/data/siteConfig";
+import { trackCustomTripSubmit, trackWhatsAppClick } from "@/lib/analytics";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { getGrowthDict } from "@/lib/i18n/growthFeatures";
 import type { ContactPreference } from "@/lib/mailer";
@@ -430,8 +431,18 @@ export default function CustomTripBuilder({
         throw new Error(data.error || dict.inquiry.genericError);
       }
 
+      const ref = data.reference || "ZAKI-CUSTOM";
+      trackCustomTripSubmit({
+        durationDays,
+        travelers: adults + children,
+        estimatedMinEur: estimate.minEur,
+        estimatedMaxEur: estimate.maxEur,
+        contactMethod: data.preferredContactMethod || contactMethod,
+        reference: ref,
+      });
+
       setSuccess({
-        reference: data.reference || "ZAKI-CUSTOM",
+        reference: ref,
         whatsappUrl: data.whatsappUrl || getWhatsAppUrl(),
         travelerEmailed: Boolean(data.travelerEmailed),
         pdfUrl: data.pdfUrl || null,
@@ -588,6 +599,7 @@ export default function CustomTripBuilder({
             href={success.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick("custom_trip_success", "Custom Trip Builder")}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold transition hover:bg-forest-deep"
           >
             <MessageCircle className="h-4 w-4" />

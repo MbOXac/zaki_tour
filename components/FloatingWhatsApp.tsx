@@ -1,6 +1,7 @@
 import { Mail, MessageCircle } from "lucide-react";
 import { getGmailUrl, getWhatsAppUrl } from "@/data/siteConfig";
 import type { Dictionary } from "@/lib/i18n";
+import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 
 interface FloatingWhatsAppProps {
   dict: Dictionary;
@@ -20,7 +21,8 @@ export default function FloatingWhatsApp({ dict }: FloatingWhatsAppProps) {
         <span className="hidden sm:inline">{dict.floatingGmail.label}</span>
       </a>
 
-      <a
+      <TrackedWhatsAppLink
+        source="floating_whatsapp"
         href={getWhatsAppUrl()}
         target="_blank"
         rel="noopener noreferrer"
@@ -33,7 +35,7 @@ export default function FloatingWhatsApp({ dict }: FloatingWhatsAppProps) {
         </span>
         <MessageCircle className="h-4 w-4 text-gold" />
         <span className="hidden sm:inline">{dict.floatingWhatsApp.label}</span>
-      </a>
+      </TrackedWhatsAppLink>
     </div>
   );
 }

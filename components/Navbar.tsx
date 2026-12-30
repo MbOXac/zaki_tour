@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, Menu, MessageCircle, X } from "lucide-react";
 import { getGmailUrl, getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
+import { trackWhatsAppClick } from "@/lib/analytics";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import CurrencySwitcher from "@/components/CurrencySwitcher";
@@ -62,6 +63,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick("navbar_top")}
               className="inline-flex items-center gap-1.5 whitespace-nowrap transition hover:text-gold"
             >
               <MessageCircle className="h-3.5 w-3.5 text-gold" />
@@ -219,6 +221,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("navbar_mobile")}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-gold/40 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-sand transition hover:bg-white/10"
               >
                 <MessageCircle className="h-4 w-4 text-gold" />

@@ -5,24 +5,10 @@ import {
   verifyPinMatch,
 } from "@/lib/bookingSession";
 import { getAdminDb } from "@/lib/firebaseAdmin";
+import { consumeRateLimit } from "@/lib/rateLimit";
 
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const MAX_ATTEMPTS_PER_WINDOW = 6;
-const ipHits = new Map<string, { count: number; resetAt: number }>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = ipHits.get(ip);
-  if (!entry || now > entry.resetAt) {
-    ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-    return false;
-  }
-  if (entry.count >= MAX_ATTEMPTS_PER_WINDOW) {
-    return true;
-  }
-  entry.count += 1;
-  return false;
-}
 
 function safeEqualStrings(aRaw: string, bRaw: string): boolean {
   const a = Buffer.from(aRaw.trim().toLowerCase());
@@ -38,7 +24,13 @@ export async function POST(request: NextRequest) {
       request.headers.get("x-real-ip") ||
       "local";
 
-    if (isRateLimited(ip)) {
+    const { limited } = await consumeRateLimit({
+      namespace: "reviews",
+      key: ip,
+      maxRequests: MAX_ATTEMPTS_PER_WINDOW,
+      windowMs: RATE_WINDOW_MS,
+    });
+    if (limited) {
       return NextResponse.json(
         { error: "Too many attempts. Please wait 15 minutes before trying again." },
         { status: 429 }

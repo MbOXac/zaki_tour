@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
       request.headers.get("x-real-ip") ||
       "local";
 
-    if (isPinRateLimited(ip, code)) {
+    if (await isPinRateLimited(ip, code)) {
       return NextResponse.json(
         { error: "RATE_LIMITED" },
         { status: 429 }
@@ -45,14 +45,14 @@ export async function POST(request: NextRequest) {
 
     const record = await findBookingRecordByCode(code);
     if (!record || !record.pin || !verifyPinMatch(pin, record.pin)) {
-      recordFailedPinAttempt(ip, code);
+      await recordFailedPinAttempt(ip, code);
       return NextResponse.json(
         { error: "INVALID_PIN" },
         { status: 401 }
       );
     }
 
-    clearPinAttempts(ip, code);
+    await clearPinAttempts(ip, code);
     const portalData = await buildPortalBookingData(record, locale);
     const sessionToken = createBookingSessionToken(record.code);
 

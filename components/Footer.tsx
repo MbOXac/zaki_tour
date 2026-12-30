@@ -5,6 +5,7 @@ import type { ExperiencePillar } from "@/data/excursions";
 import { getLegalContent } from "@/data/legal";
 import { getGmailUrl, getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 
 interface FooterProps {
   locale: Locale;
@@ -158,7 +159,8 @@ export default function Footer({ locale, dict, pillars }: FooterProps) {
                 </a>
               </li>
               <li className="flex flex-wrap gap-2 pt-1">
-                <a
+                <TrackedWhatsAppLink
+                  source="footer_concierge"
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -166,7 +168,7 @@ export default function Footer({ locale, dict, pillars }: FooterProps) {
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   {dict.footer.whatsappConcierge}
-                </a>
+                </TrackedWhatsAppLink>
                 <a
                   href={getGmailUrl()}
                   target="_blank"

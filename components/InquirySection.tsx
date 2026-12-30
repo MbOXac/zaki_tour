@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { ExperiencePillar } from "@/data/excursions";
 import { getGmailUrl, getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
+import { trackLeadSubmission, trackWhatsAppClick } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/i18n";
 import AmazighDivider from "@/components/AmazighDivider";
 
@@ -88,8 +89,16 @@ export default function InquirySection({
         throw new Error(data.error || dict.inquiry.genericError);
       }
 
+      const ref = data.reference || "ZAKI-TRIP";
+      trackLeadSubmission({
+        category,
+        tripTitle: selectedTitle || undefined,
+        travelers: Number(travelers) || 2,
+        reference: ref,
+      });
+
       setSuccess({
-        reference: data.reference || "ZAKI-TRIP",
+        reference: ref,
         whatsappUrl: data.whatsappUrl || getWhatsAppUrl(),
       });
       setFullName("");
@@ -199,6 +208,9 @@ export default function InquirySection({
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick("inquiry_sidebar", selectedTitle || undefined)
+                    }
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold bg-gold/10 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold transition hover:bg-gold hover:text-forest"
                   >
                     <MessageCircle className="h-4 w-4" />
@@ -249,6 +261,9 @@ export default function InquirySection({
                       href={success.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackWhatsAppClick("inquiry_success", selectedTitle || undefined)
+                      }
                       className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold transition hover:bg-forest-deep"
                     >
                       <MessageCircle className="h-4 w-4" />

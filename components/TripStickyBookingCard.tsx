@@ -13,6 +13,7 @@ import {
   Share2,
 } from "lucide-react";
 import { getWhatsAppUrl } from "@/data/siteConfig";
+import { trackWhatsAppClick } from "@/lib/analytics";
 import { getGrowthDict } from "@/lib/i18n/growthFeatures";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import PriceDisplay from "@/components/PriceDisplay";
@@ -200,6 +201,7 @@ export default function TripStickyBookingCard({
             href={whatsappDirectUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick("trip_sticky_card", title)}
             className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/45 bg-white/5 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:border-gold hover:bg-white/10"
           >
             <MessageCircle className="h-4 w-4 text-gold" />

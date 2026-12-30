@@ -3,6 +3,7 @@ import { getWhatsAppUrl } from "@/data/siteConfig";
 import { getAdminDb } from "@/lib/firebaseAdmin";
 import { getSiteUrl } from "@/lib/i18n/config";
 import { generateCustomTripPdf } from "@/lib/customTripPdf";
+import { consumeRateLimit } from "@/lib/rateLimit";
 import {
   sendInquiryNotification,
   sendTravelerProposalEmail,
@@ -12,24 +13,6 @@ import {
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 5;
-const ipHits = new Map<string, { count: number; resetAt: number }>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = ipHits.get(ip);
-
-  if (!entry || now > entry.resetAt) {
-    ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-    return false;
-  }
-
-  if (entry.count >= MAX_REQUESTS_PER_WINDOW) {
-    return true;
-  }
-
-  entry.count += 1;
-  return false;
-}
 
 function generateReference(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -47,7 +30,13 @@ export async function POST(request: NextRequest) {
       request.headers.get("x-real-ip") ||
       "local";
 
-    if (isRateLimited(ip)) {
+    const { limited } = await consumeRateLimit({
+      namespace: "inquiry",
+      key: ip,
+      maxRequests: MAX_REQUESTS_PER_WINDOW,
+      windowMs: RATE_WINDOW_MS,
+    });
+    if (limited) {
       return NextResponse.json(
         {
           error:

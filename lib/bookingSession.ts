@@ -2,6 +2,11 @@ import crypto from "node:crypto";
 import { getAdminDb } from "@/lib/firebaseAdmin";
 import { getExcursions } from "@/lib/excursionsRepo";
 import { getDefaultGearChecklist } from "@/lib/readiness";
+import {
+  checkRateLimit,
+  clearRateLimit,
+  recordRateLimitHit,
+} from "@/lib/rateLimit";
 import { normalizeMoroccanPhone, siteConfig } from "@/data/siteConfig";
 import { demoBookings, demoTeam } from "@/components/admin/demoData";
 import type { Locale } from "@/lib/i18n/config";
@@ -11,34 +16,38 @@ import type { BookingStatus } from "@/components/admin/AdminTypes";
 export const BOOKING_COOKIE_NAME = "zaki_booking_session";
 const SESSION_TTL_SECONDS = 6 * 60 * 60; // 6 hours
 
-// Simple in-memory brute-force rate limiter (8 attempts / 15 min per IP + code)
+// Serverless-safe Firestore brute-force rate limiter (8 attempts / 15 min per IP + code)
 const PIN_WINDOW_MS = 15 * 60 * 1000;
 const MAX_PIN_ATTEMPTS = 8;
-const pinAttempts = new Map<string, { count: number; resetAt: number }>();
 
-export function isPinRateLimited(ip: string, code: string): boolean {
-  const key = `${ip}:${code.toUpperCase()}`;
-  const now = Date.now();
-  const entry = pinAttempts.get(key);
-  if (!entry || now > entry.resetAt) {
-    return false;
-  }
-  return entry.count >= MAX_PIN_ATTEMPTS;
+export async function isPinRateLimited(
+  ip: string,
+  code: string
+): Promise<boolean> {
+  const { limited } = await checkRateLimit({
+    namespace: "booking_pin",
+    key: `${ip}:${code.toUpperCase()}`,
+    maxRequests: MAX_PIN_ATTEMPTS,
+  });
+  return limited;
 }
 
-export function recordFailedPinAttempt(ip: string, code: string): void {
-  const key = `${ip}:${code.toUpperCase()}`;
-  const now = Date.now();
-  const entry = pinAttempts.get(key);
-  if (!entry || now > entry.resetAt) {
-    pinAttempts.set(key, { count: 1, resetAt: now + PIN_WINDOW_MS });
-  } else {
-    entry.count += 1;
-  }
+export async function recordFailedPinAttempt(
+  ip: string,
+  code: string
+): Promise<void> {
+  await recordRateLimitHit({
+    namespace: "booking_pin",
+    key: `${ip}:${code.toUpperCase()}`,
+    windowMs: PIN_WINDOW_MS,
+  });
 }
 
-export function clearPinAttempts(ip: string, code: string): void {
-  pinAttempts.delete(`${ip}:${code.toUpperCase()}`);
+export async function clearPinAttempts(ip: string, code: string): Promise<void> {
+  await clearRateLimit({
+    namespace: "booking_pin",
+    key: `${ip}:${code.toUpperCase()}`,
+  });
 }
 
 function getSigningSecret(): string {

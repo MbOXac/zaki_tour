@@ -24,57 +24,6 @@ export interface GroupDeparture {
   notes?: string;
 }
 
-const DEFAULT_DEPARTURES: GroupDeparture[] = [
-  {
-    id: "dep-draa-spring",
-    excursionSlug: "draa-valley-dunes-oasis",
-    excursionTitle: "Draa Valley Dunes, Oasis & Kasbahs (6 Days)",
-    startDate: "2027-03-14",
-    endDate: "2027-03-19",
-    priceEur: 470,
-    maxSpots: 8,
-    spotsLeft: 4,
-    guaranteed: true,
-    active: true,
-  },
-  {
-    id: "dep-bougmez-spring",
-    excursionSlug: "ait-bougmez-valley-discovery",
-    excursionTitle: "Aït Bougmez Valley & Ouzoud Waterfalls – 5 Days",
-    startDate: "2027-04-18",
-    endDate: "2027-04-22",
-    priceEur: 490,
-    maxSpots: 10,
-    spotsLeft: 5,
-    guaranteed: true,
-    active: true,
-  },
-  {
-    id: "dep-mgoun-summer",
-    excursionSlug: "mgoun-7-day-trek",
-    excursionTitle: "7-Day M'Goun Trekking Adventure (4,071 m)",
-    startDate: "2027-06-12",
-    endDate: "2027-06-18",
-    priceEur: 520,
-    maxSpots: 10,
-    spotsLeft: 3,
-    guaranteed: true,
-    active: true,
-  },
-  {
-    id: "dep-mtb-autumn",
-    excursionSlug: "marrakech-high-atlas-8-day-mountain-biking",
-    excursionTitle: "8-Day Marrakech & High Atlas Mountain Biking Tour",
-    startDate: "2027-10-09",
-    endDate: "2027-10-16",
-    priceEur: 980,
-    maxSpots: 8,
-    spotsLeft: 5,
-    guaranteed: false,
-    active: true,
-  },
-];
-
 export async function getPublicGuides(): Promise<PublicGuide[]> {
   const db = getAdminDb();
   if (!db) return [];
@@ -106,13 +55,13 @@ export async function getPublicGuides(): Promise<PublicGuide[]> {
 
 export async function getOpenDepartures(): Promise<GroupDeparture[]> {
   const db = getAdminDb();
-  if (!db) return DEFAULT_DEPARTURES;
+  if (!db) return [];
 
   try {
     const snap = await db.collection("departures").get();
-    if (snap.empty) return DEFAULT_DEPARTURES;
+    if (snap.empty) return [];
 
-    const live = snap.docs
+    return snap.docs
       .filter((doc) => doc.data().active !== false)
       .map((doc) => {
         const d = doc.data();
@@ -131,10 +80,8 @@ export async function getOpenDepartures(): Promise<GroupDeparture[]> {
         } satisfies GroupDeparture;
       })
       .sort((a, b) => a.startDate.localeCompare(b.startDate));
-
-    return live.length > 0 ? live : DEFAULT_DEPARTURES;
   } catch (error) {
     console.warn("[guidesAndDeparturesRepo] Departures fallback:", error);
-    return DEFAULT_DEPARTURES;
+    return [];
   }
 }

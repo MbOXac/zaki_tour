@@ -84,7 +84,7 @@ export default function AdminLogin({ onEnterDemoMode }: AdminLoginProps) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@zakitours.ma"
+                placeholder="admin@zakitours.com"
                 className="mt-1.5 w-full rounded-xl border border-sand bg-sand-soft/50 px-4 py-3 text-sm text-forest focus:border-forest focus:bg-white focus:outline-none"
               />
             </div>

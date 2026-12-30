@@ -3,12 +3,25 @@ import {
   experienceCategorySlugs,
   getAllExcursionSlugs,
 } from "@/data/excursions";
+import { getExcursions } from "@/lib/excursionsRepo";
 import { getSiteUrl, locales } from "@/lib/i18n/config";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
   const now = new Date();
-  const excursionSlugs = getAllExcursionSlugs();
+
+  let excursionSlugs: string[] = [];
+  try {
+    const liveExcursions = await getExcursions("en");
+    excursionSlugs = Array.from(
+      new Set(liveExcursions.map((item) => item.slug).filter(Boolean))
+    );
+  } catch (error) {
+    console.warn("[sitemap] Live Firestore fetch failed, using static active slugs:", error);
+    excursionSlugs = getAllExcursionSlugs();
+  }
 
   const staticSubPaths = [
     "",

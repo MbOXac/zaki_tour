@@ -5,6 +5,7 @@ import { getWhatsAppUrl } from "@/data/siteConfig";
 import type { Locale } from "@/lib/i18n/config";
 import { getGrowthDict } from "@/lib/i18n/growthFeatures";
 import AmazighDivider from "@/components/AmazighDivider";
+import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 
 interface LocalGuidesSectionProps {
   locale: Locale;
@@ -103,7 +104,9 @@ export default function LocalGuidesSection({
                   )}
 
                   <div className="mt-auto pt-4">
-                    <a
+                    <TrackedWhatsAppLink
+                      source="our_story_guide"
+                      tripTitle={guide.name}
                       href={getWhatsAppUrl(
                         `Salam Zaki Tours! I would love to plan a trip with ${guide.name} (${guide.region}).`
                       )}
@@ -113,7 +116,7 @@ export default function LocalGuidesSection({
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       {t.chatGuideCta}
-                    </a>
+                    </TrackedWhatsAppLink>
                   </div>
                 </div>
               </article>
